@@ -1,0 +1,235 @@
+* {
+    border: 0;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --hue: 300;
+    --bg: hsl(var(--hue), 10%, 90%);
+    --fg: hsl(var(--hue), 10%, 10%);
+    --primary: hsl(var(--hue), 90%, 50%);
+
+    --trans-dur: 0.3s;
+    --knob-trans-dur: 0.8s;
+
+    --trans-timing: cubic-bezier(0.76, 0.05, 0.24, 0.95);
+    --trans-timing-in: cubic-bezier(0.76, 0.05, 0.86, 0.06);
+    --trans-timing-out: cubic-bezier(0.05, 0.76, 0.06, 0.86);
+
+    /* Responsive switch sizing */
+    --switch-width: 3.5rem;
+    --switch-height: 1.75rem;
+    --switch-knob: calc(var(--switch-height) - 0.3rem);
+    --switch-inset: 0.15rem;
+    --switch-icon-size: 0.85rem;
+}
+
+/* Header buttons wrapper */
+#header-buttons {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Switch wrapper */
+.switch {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin: auto;
+    padding: 0.25rem;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Switch icons */
+.switch__icon,
+.switch__input {
+    display: block;
+}
+
+.switch__icon {
+    position: absolute;
+    top: 50%;
+    right: calc(var(--switch-inset) + 0.55rem);
+
+    width: var(--switch-icon-size);
+    height: var(--switch-icon-size);
+
+    transform: translateY(-50%);
+    pointer-events: none;
+
+    transition:
+        opacity calc(var(--trans-dur) / 2),
+        transform calc(var(--trans-dur) / 2);
+}
+
+.switch__icon polyline {
+    transition:
+        stroke-dashoffset calc(var(--trans-dur) / 2);
+}
+
+.switch__icon--light,
+.switch__icon--light polyline {
+    transition-delay: calc(var(--trans-dur) / 2);
+    transition-timing-function: var(--trans-timing-out);
+}
+
+.switch__icon--dark {
+    opacity: 0;
+
+    transform: translate(-1.125rem, -50%) rotate(30deg) scale(0.75);
+
+    transition-timing-function: var(--trans-timing-in);
+}
+
+/* Main switch track */
+.switch__input {
+    position: relative;
+    display: block;
+
+    width: var(--switch-width);
+    height: var(--switch-height);
+
+    background-color: hsl(210, 90%, 70%);
+    border-radius: 50rem;
+
+    box-shadow:
+        0 0 0 0.125rem hsla(var(--hue), 90%, 50%, 0),
+        0.125rem 0.125rem 0.25rem hsla(var(--hue), 90%, 10%, 0.2);
+
+    outline: transparent;
+    cursor: pointer;
+
+    -webkit-appearance: none;
+    appearance: none;
+    -webkit-tap-highlight-color: transparent;
+
+    transition:
+        background-color var(--trans-dur) var(--trans-timing),
+        box-shadow 0.15s linear;
+}
+
+/* Keyboard focus */
+.switch__input:focus-visible {
+    box-shadow:
+        0 0 0 0.125rem hsl(var(--hue), 90%, 50%),
+        0.125rem 0.125rem 0.25rem hsla(var(--hue), 90%, 10%, 0.2);
+}
+
+/* Background overlay */
+.switch__input::before,
+.switch__input::after {
+    content: "";
+    display: block;
+    position: absolute;
+}
+
+/* Track overlay */
+.switch__input::before {
+    inset: 0;
+
+    background-color: hsl(50, 90%, 50%);
+    border-radius: inherit;
+
+    mask-image: linear-gradient(
+        120deg,
+        hsl(0, 0%, 0%) 20%,
+        hsla(0, 0%, 0%, 0) 80%
+    );
+
+    -webkit-mask-image: linear-gradient(
+        120deg,
+        hsl(0, 0%, 0%) 20%,
+        hsla(0, 0%, 0%, 0) 80%
+    );
+
+    transition:
+        background-color var(--trans-dur) var(--trans-timing);
+}
+
+/* Sliding knob */
+.switch__input::after {
+    top: var(--switch-inset);
+    left: var(--switch-inset);
+
+    width: var(--switch-knob);
+    height: var(--switch-knob);
+
+    background-color: hsl(0, 0%, 100%);
+    border-radius: 50%;
+
+    box-shadow:
+        0.05rem 0.05rem 0.1rem hsla(var(--hue), 90%, 10%, 0.15);
+
+    transition:
+        background-color var(--trans-dur) var(--trans-timing),
+        transform var(--knob-trans-dur) var(--trans-timing);
+
+    z-index: 1;
+}
+
+/* Dark mode */
+.switch__input:checked {
+    background-color: hsl(290, 90%, 40%);
+}
+
+.switch__input:checked::before {
+    background-color: hsl(220, 90%, 40%);
+}
+
+.switch__input:checked::after {
+    background-color: hsl(0, 0%, 0%);
+
+    transform: translateX(
+        calc(
+            var(--switch-width) -
+            var(--switch-knob) -
+            (2 * var(--switch-inset))
+        )
+    );
+}
+
+/* Sun icon animation */
+.switch__input:checked ~ .switch__icon--light,
+.switch__input:checked ~ .switch__icon--light polyline {
+    transition-delay: 0s;
+    transition-timing-function: var(--trans-timing-in);
+}
+
+.switch__input:checked ~ .switch__icon--light {
+    opacity: 0;
+
+    transform: translate(-0.55rem, -50%) rotate(-30deg) scale(0.75);
+}
+
+.switch__input:checked ~ .switch__icon--light polyline {
+    stroke-dashoffset: 1.5;
+}
+
+/* Moon icon animation */
+.switch__input:checked ~ .switch__icon--dark {
+    opacity: 1;
+
+    transform: translate(-1.9rem, -50%);
+
+    transition-delay: calc(var(--trans-dur) / 2);
+    transition-timing-function: var(--trans-timing-out);
+}
+
+/* Screen reader text */
+.switch__sr {
+    overflow: hidden;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+}
+
+.switch__input::after {
+    transition: transform 0.3s ease-in-out !important;
+}

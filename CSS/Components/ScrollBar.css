@@ -1,0 +1,84 @@
+@import url(/CSS/Colors.css/LightTheme.css);
+/* =========================================
+   TOP SCROLL PROGRESS BAR
+========================================= */
+
+/* =========================================
+   TOP SCROLL PROGRESS BAR
+========================================= */
+
+/* LIGHT THEME */
+
+#scroll-progress {
+    position: fixed !important;
+    top: 0;
+    left: 0;
+
+    width: 0%;
+    height: 3px;
+
+    background: linear-gradient(
+        90deg,
+        #28b278 0%,
+        #1d895f 35%,
+        #067A55 70%,
+        #1a422e 100%
+    ) !important;
+
+    z-index: 99999;
+    pointer-events: none;
+}
+
+
+/* DARK THEME */
+
+[data-theme="dark"] #scroll-progress {
+    background: linear-gradient(
+        90deg,
+        #28b278 0%,
+        #1d895f 35%,
+        #067A55 70%,
+        #1a422e 100%
+    ) !important;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 768px) {
+    .back-top {
+        right: 24px;
+        bottom: 24px;
+        width: 44px;
+        height: 44px;
+    }
+
+    .back-top-arrow {
+        width: 15px;
+        height: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .back-top {
+        right: 18px;
+        bottom: 18px;
+        width: 42px;
+        height: 42px;
+    }
+}
+
+
+/* =========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .back-top,
+    .back-top.visible,
+    .ring-progress,
+    #scroll-progress {
+        transition: none;
+    }
+}

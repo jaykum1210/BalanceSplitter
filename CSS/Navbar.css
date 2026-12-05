@@ -1,0 +1,706 @@
+
+@import url(/CSS/Colors.css/LightTheme.css);
+
+
+/* GLOBAL SETTINGS */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Html */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Body */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    /* background-color: var(--background-color); */
+}
+
+
+/* HEADER */
+header {
+    /* width: 100%; */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 10px 0;
+
+    position: sticky;
+    top: 0;
+    z-index: 1300;
+
+    background: transparent;
+    isolation: isolate;
+}
+
+/* Liquid Glass Header */
+header::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+
+    /* background: rgba(255, 255, 255, 0.78); */
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    border-bottom: 1px solid var(--border);
+}
+
+
+/* HEADER MAIN BOX */
+#header-box {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+
+    position: relative;
+
+    gap: clamp(15px, 10vw, 50px);
+    margin: auto 0;
+
+}
+
+
+/* Logo */
+#header-left-box {
+    margin: 0 10px;
+    flex-shrink: 0;
+}
+
+/* Header Logo Box */
+#header-logo-box {
+    display: flex;
+    align-items: center;
+
+    text-decoration: none;
+    color: var(--black);
+
+    cursor: pointer;
+}
+
+/* Header Logo Image */
+#header-logo-image {
+    height: 30px;
+    display: flex;
+    align-items: center;
+}
+
+/* Header Icon */
+#header-icon {
+    height: 30px;
+    width: 30px;
+    object-fit: contain;
+}
+
+/* Header Logo Name Box */
+#header-logo-name-box {
+    margin-left: 5px;
+
+    font-size: 24px;
+    font-weight: 700;
+
+    white-space: nowrap;
+}
+
+/* Header Logo Last Name */
+#header-logo-last-name {
+    color: var(--text-emerald-color);
+}
+
+/* DESKTOP MENU CONTENT */
+#header-menu-content {
+    display: contents;
+}
+
+/* NavBar */
+#header-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: clamp(4px, 0.8vw, 10px);
+}
+
+/* Nav Links */
+.nav-links {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    line-height: 1;
+    padding: 9px 15px 11px;
+
+    border: 1px solid transparent;
+    border-radius: 20px;
+
+    text-decoration: none;
+    cursor: pointer;
+
+    color: var(--light-gray-text);
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+
+    transition: color 0.4s ease;
+}
+
+/* Underline */
+.nav-links::after {
+    content: "";
+    position: absolute;
+
+    left: 15px;
+    bottom: 4px;
+
+    width: 0%;
+    height: 2px;
+
+    background-color: var(--dark-gray-text);
+    border-radius: 10px;
+
+    transition: width 0.3s ease-in-out;
+}
+
+/* Mouse enters */
+.nav-links:hover::after {
+    width: calc(100% - 30px);
+}
+
+/* Text hover */
+.nav-links:hover {
+    color: var(--dark-gray-text);
+}
+
+/* DESKTOP RIGHT SECTION */
+#header-right-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 20px;
+
+    flex-shrink: 0;
+}
+
+
+/* Login Container */
+.header-login-box {
+    display: flex;
+    align-items: center;
+}
+
+
+/* Login Button */
+.header-login-button {
+    padding: 5px 20px 9px;
+
+    cursor: pointer;
+
+    background-color: transparent;
+    color: var(--black);
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+
+    border: none;
+    border-radius: 30px;
+
+    white-space: nowrap;
+
+    transition: background-color 0.25s ease;
+}
+
+/* Header Login Button Hover */
+.header-login-button:hover {
+    background-color: var(--button-light-gray-background);
+}
+
+/* Get Started Container */
+.header-get-started-box {
+    display: flex;
+    align-items: center;
+}
+
+/* Get Started Button */
+.header-get-started-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    padding: 10px 20px;
+
+    background-color: var(--black);
+    color: white;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+
+    border: none;
+    border-radius: 10px;
+
+    cursor: pointer;
+    white-space: nowrap;
+
+    transition: background-color 0.25s ease;
+}
+
+/* Header Get Satrted Button Hover */
+.header-get-started-button:hover {
+    background-color: var(--dark-emerald-color);
+}
+
+/* Arrow Icon */
+.up-right-arrow {
+    width: 18px;
+    height: 18px;
+
+    display: block;
+    flex-shrink: 0;
+}
+
+/* RESPONSIVE VISIBLE ACTIONS */
+#header-visible-actions {
+    display: none;
+    align-items: center;
+    justify-content: center;
+
+    gap: 15px;
+    flex-shrink: 0;
+}
+
+/* HAMBURGER BUTTON */
+.hamburger-button {
+    display: none;
+
+    width: 40px;
+    height: 40px;
+
+    padding: 8px;
+
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 5px;
+
+    background: transparent;
+
+    border: 1px solid var(--border);
+    border-radius: 10px;
+
+    cursor: pointer;
+    flex-shrink: 0;
+
+    position: relative;
+    z-index: 1210;
+}
+
+/* Hamburger Button Lines */
+.hamburger-button span {
+    display: block;
+
+    width: 20px;
+    height: 2px;
+
+    background-color: var(--black);
+    border-radius: 5px;
+
+    transition:
+        transform 0.3s ease,
+        opacity 0.3s ease;
+}
+
+/* Hamburger to Cross */
+.hamburger-button.active span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+}
+
+.hamburger-button.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.hamburger-button.active span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+}
+
+/* BACKGROUND OVERLAY */
+#menu-overlay {
+    position: fixed;
+    inset: 0;
+
+    background: rgba(15, 17, 20, 0.30);
+
+    backdrop-filter: blur(0);
+    -webkit-backdrop-filter: blur(0);
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transition:
+        opacity 0.3s ease,
+        visibility 0.3s ease,
+        backdrop-filter 0.3s ease;
+
+    z-index: 1200;
+}
+
+
+/* Active Overlay */
+#menu-overlay.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+}
+
+/* ORIGINAL ELEMENTS HOLDER */
+#header-buttons {
+    display: none;
+}
+
+/* Big Screen */
+@media screen and (max-width: 1200px) {
+    #header-box {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+        position: relative;
+
+        gap: 10px;
+        margin: auto 0;
+    }
+}
+
+/* TABLET SIDEBAR */
+
+/* TABLET HEADER */
+@media screen and (max-width: 1100px) {
+
+    /* Header Layout */
+    #header-box {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+        position: relative;
+        gap: 20px;
+        margin: auto 0;
+        width: 85vw;
+    }
+
+    /* Logo and Name */
+    #header-left-box {
+        display: flex;
+        align-items: center;
+        flex-shrink: 0;
+    }
+
+    /* Hide Desktop Actions */
+    #header-right-box,
+    #header-visible-actions {
+        display: none;
+    }
+
+    /* Hamburger */
+    .hamburger-button {
+        display: flex;
+        flex-shrink: 0;
+        margin-left: auto;
+    }
+
+    /* TABLET SIDEBAR */
+    #header-menu-content {
+        position: fixed;
+
+        top: 0;
+        right: 0;
+        left: auto;
+        bottom: 0;
+
+        width: min(380px, 38vw);
+        min-width: 240px;
+
+        height: 100vh;
+        height: 100dvh;
+
+        padding: 90px 24px 24px;
+
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+
+        gap: 20px;
+
+        background: var(--background-color);
+
+        border-left: 1px solid var(--border);
+
+        box-shadow: -10px 0 35px rgba(0, 0, 0, 0.12);
+
+        overflow: hidden;
+        overscroll-behavior: none;
+
+        transform: translate3d(100%, 0, 0);
+
+        visibility: hidden;
+        pointer-events: none;
+
+        transition:
+            transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+            visibility 0.35s ease;
+
+        z-index: 1205;
+    }
+
+    /* Open Sidebar */
+    #header-menu-content.active {
+        transform: translate3d(0, 0, 0);
+
+        visibility: visible;
+        pointer-events: auto;
+    }
+
+    /* Navigation */
+    #header-nav {
+        width: 100%;
+
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+
+        gap: 8px;
+        flex-shrink: 0;
+    }
+
+    /* Navigation Links */
+    #header-nav .nav-links {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+
+        width: 100%;
+        min-height: 44px;
+
+        padding: 13px 15px;
+        font-size: 15px;
+
+        border-radius: 10px;
+    }
+
+    /* Navigation Underline */
+    #header-nav .nav-links::after {
+        left: 15px;
+        bottom: 5px;
+    }
+
+    #header-nav .nav-links:hover::after {
+        width: calc(100% - 30px);
+    }
+
+    /* SIDEBAR FOOTER */
+    #menu-footer {
+        width: 100%;
+
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+
+        gap: 16px;
+
+        margin-top: auto;
+        flex-shrink: 0;
+    }
+
+    /* Theme Toggle */
+    #menu-footer .switch {
+        display: block;
+        align-self: flex-start;
+        flex-shrink: 0;
+    }
+
+    /* Login and Get Started */
+    #menu-footer .header-login-box,
+    #menu-footer .header-get-started-box {
+        display: flex;
+        width: 100%;
+    }
+
+    #menu-footer .header-login-button,
+    #menu-footer .header-get-started-button {
+        width: 100%;
+        min-height: 44px;
+    }
+}
+
+/* TABLET LOGO */
+@media screen and (min-width: 651px) and (max-width: 1100px) {
+
+    #header-logo-name-box {
+        display: flex;
+    }
+
+}
+
+/* MOBILE LAYOUT */
+@media screen and (max-width: 400px) {
+
+    /* Hide Logo Name */
+    #header-logo-name-box {
+        font-size: 22px;
+    }
+
+    /* Smaller Header Width */
+    #header-box {
+        width: 90vw;
+        gap: 10px;
+    }
+
+    /* Mobile Sidebar */
+    #header-menu-content {
+        width: 68vw;
+        min-width: 0;
+
+        padding: 85px 18px 24px;
+
+        gap: 18px;
+    }
+
+    /* Mobile Navigation */
+    #header-nav {
+        gap: 6px;
+    }
+
+    #header-nav .nav-links {
+        min-height: 42px;
+
+        padding: 12px;
+
+        font-size: 14px;
+    }
+
+    /* Mobile Footer */
+    #menu-footer {
+        gap: 14px;
+    }
+
+    /* Mobile Login Button */
+    #header-visible-actions {
+        gap: 10px;
+    }
+
+    #header-visible-actions .header-login-button {
+        padding: 9px 14px;
+        font-size: 13px;
+    }
+
+    /* Mobile Theme Switch is in Sidebar */
+    #menu-footer .switch {
+        display: block;
+    }
+
+    /* Mobile Sidebar Get Started */
+    #menu-footer .header-get-started-button {
+        min-height: 42px;
+        font-size: 14px;
+    }
+
+    /* Mobile Hamburger */
+    .hamburger-button {
+        width: 38px;
+        height: 38px;
+    }
+
+}
+
+/* SMALL MOBILE */
+@media screen and (max-width: 380px) {
+
+    #header-box {
+        width: 92vw;
+    }
+
+    #header-menu-content {
+        width: 78vw;
+
+        padding-left: 14px;
+        padding-right: 14px;
+    }
+
+    .hamburger-button {
+        width: 36px;
+        height: 36px;
+    }
+
+}
+
+/* ACCESSIBILITY */
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+
+}
+
+/* EXTRA SMALL MOBILE */
+@media screen and (max-width: 300px) {
+
+    #header-logo-name-box {
+        display: none !important;
+    }
+
+    #header-logo-image {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    #header-icon {
+        display: block;
+    }
+
+}
+
+/* NAV LINK UNDERLINE ANIMATION FIX */
+#header-nav .nav-links {
+    position: relative !important;
+    overflow: visible !important;
+}
+
+#header-nav .nav-links::after {
+    content: "" !important;
+    position: absolute !important;
+    left: 15px !important;
+    bottom: 4px !important;
+    width: 0 !important;
+    height: 2px !important;
+    background-color: var(--dark-gray-text) !important;
+    border-radius: 10px;
+    transition: width 0.3s ease-in-out !important;
+}
+
+#header-nav .nav-links:hover::after {
+    width: calc(100% - 30px) !important;
+}

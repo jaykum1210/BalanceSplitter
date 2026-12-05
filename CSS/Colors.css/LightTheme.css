@@ -1,0 +1,25 @@
+:root{
+    --black : #000000;
+    --white : #FFFFFF;
+
+    --light-emerald-color : #28b278;
+    --dark-emerald-color : #1d895f;
+    --text-emerald-color : #067A55;
+    --dark-text-emerald-color : #1a422e;
+
+    --light-gray-text: #6E6E6E;
+    --dark-gray-text: #0D0D0D;
+
+    --light-border-emerald-color : #59b58c;
+
+    --light-gray-background-color : #F6F6F6;
+
+    --background-color : #F5F6F8;
+    --button-light-gray-background : #E8E8E8;
+
+    --opacity-white : rgba(255, 255, 255, 0.9);
+
+    --box-shadows : 0 4px 20px rgba(28, 31, 36, 0.3);
+
+    --box-shadow-hover: 0 8px 32px rgba(16, 185, 129, 1);
+}

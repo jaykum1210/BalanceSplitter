@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- Character Encoding & Responsive Viewport -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="format-detection" content="telephone=no">
+
+    <!-- Security & Referrer Policy -->
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+
+    <!-- SEO Metadata -->
+    <title>Split Group Expenses Easily | BalanceSplitter</title>
+
+    <meta name="description"
+        content="Split group expenses effortlessly with BalanceSplitter. Manage shared bills, track balances, organize groups, analyze spending and settle expenses with ease.">
+
+    <meta name="author" content="BalanceSplitter">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://YOUR-DOMAIN.com/">
+
+    <!-- Browser Appearance -->
+    <meta name="theme-color" content="#067A55">
+    <meta name="color-scheme" content="light">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/Assets/Logos/Icon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/Assets/Logos/Icon.png">
+
+    <!-- Open Graph Metadata -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BalanceSplitter">
+    <meta property="og:title" content="BalanceSplitter – Manage Shared Expenses Effortlessly">
+    <meta property="og:description"
+        content="Simplify shared expenses with BalanceSplitter. Manage groups, split bills, track balances and keep everyone's expenses organized in one place.">
+
+    <meta property="og:url" content="https://YOUR-DOMAIN.com/">
+    <meta property="og:image" content="https://YOUR-DOMAIN.com/Asset/Images/balancesplitter-social-preview.png">
+
+    <meta property="og:image:alt"
+        content="BalanceSplitter dashboard showing shared group expenses, balances and spending analytics">
+
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:locale" content="en_US">
+
+    <!-- Twitter / X Metadata -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="BalanceSplitter - Smart Group Expense Sharing">
+
+    <!-- PWA Metadata -->
+    <meta name="application-name" content="BalanceSplitter">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="BalanceSplitter">
+    <meta name="msapplication-TileColor" content="#067A55">
+
+    <!-- PWA Manifest -->
+    <!-- <link rel="manifest" href="/manifest.json"> -->
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "WebSite",
+                "@id": "https://YOUR-DOMAIN.com/#website",
+                "url": "https://YOUR-DOMAIN.com/",
+                "name": "BalanceSplitter",
+                "description": "A platform for managing and sharing group expenses.",
+                "inLanguage": "en"
+            },
+            {
+                "@type": "SoftwareApplication",
+                "@id": "https://YOUR-DOMAIN.com/#application",
+                "name": "BalanceSplitter",
+                "url": "https://YOUR-DOMAIN.com/",
+                "description": "BalanceSplitter helps users split group expenses, manage shared balances, track spending and organize expense sharing.",
+                "applicationCategory": "FinanceApplication",
+                "operatingSystem": "Web",
+                "browserRequirements": "Requires JavaScript and a modern web browser",
+                "offers": {
+                    "@type": "Offer",
+                    "price": "0",
+                    "priceCurrency": "USD"
+                }
+            }
+        ]
+    }
+    </script>
+
+    <!-- CSS Links -->
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css"
+        integrity="sha512-x9WwyMYBnlXMNQ6kQ/Lyzu1NqIhLQKL5Oq6xByfXuRj7s9CskyCbLv/1IjqzJmXwFXWr0ov6jBV7Qbc0hh9nHg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer">
+
+    <!-- Theme Switch CSS -->
+    <link rel="stylesheet" href="/CSS/Components/ToogleButton.css">
+
+    <!-- Navbar CSS -->
+    <link rel="stylesheet" href="/CSS/Navbar.css">
+
+    <!-- Back to Top and Scroll Bar CSS -->
+    <link rel="stylesheet" href="/CSS/Components/ScrollBar.css">
+    <link rel="stylesheet" href="/CSS/Components/Back-toTop.css">
+
+    <style>
+        #scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 2px;
+            background: var(--black);
+            width: 0%;
+            z-index: 9999;
+            transition:
+                width 0.1s linear,
+                background 0.4s ease;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="scroll-progress"></div>
+
+    <!-- HEADER -->
+    <header>
+
+        <div id="header-box">
+
+            <!-- LOGO -->
+            <div id="header-left-box">
+
+                <a href="#" id="header-logo-box">
+
+                    <div id="header-logo-image">
+                        <img src="/Assets/Logos/Icon.png" alt="BalanceSplitter Logo" id="header-icon">
+                    </div>
+
+                    <div id="header-logo-name-box">
+                        <span id="header-logo-first-name">Balance</span>
+                        <span id="header-logo-last-name">Splitter</span>
+                    </div>
+
+                </a>
+
+            </div>
+
+
+            <!-- RESPONSIVE MENU CONTENT -->
+            <div id="header-menu-content">
+
+                <!-- NAVIGATION LINKS -->
+                <nav id="header-nav">
+
+                    <a href="#feature" class="nav-links">Feature</a>
+
+                    <a href="#how-it-works" class="nav-links">
+                        How It Works
+                    </a>
+
+                    <a href="#use-cases" class="nav-links">
+                        Use Cases
+                    </a>
+
+                    <a href="#analytics" class="nav-links">
+                        Analytics
+                    </a>
+
+                    <a href="#FAQ" class="nav-links">FAQ</a>
+
+                </nav>
+
+
+                <!-- SIDEBAR FOOTER -->
+                <div id="menu-footer"></div>
+
+            </div>
+
+
+            <!-- DESKTOP RIGHT SECTION -->
+            <div id="header-right-box"></div>
+
+
+            <!-- TABLET / MOBILE VISIBLE ACTIONS -->
+            <div id="header-visible-actions"></div>
+
+
+            <!-- HAMBURGER BUTTON -->
+            <button type="button" id="hamburger-button" class="hamburger-button" aria-label="Open navigation menu"
+                aria-expanded="false" aria-controls="header-menu-content">
+
+                <span></span>
+                <span></span>
+                <span></span>
+
+            </button>
+
+        </div>
+
+
+        <!-- BACKGROUND OVERLAY -->
+        <div id="menu-overlay"></div>
+
+        <!-- Header Buttons -->
+        <div id="header-buttons">
+
+            <!-- ORIGINAL THEME SWITCH -->
+            <label class="switch">
+                <input class="switch__input" type="checkbox" role="switch">
+                <svg class="switch__icon switch__icon--light" viewBox="0 0 12 12" width="12px" height="12px"
+                    aria-hidden="true">
+                    <g fill="none" stroke="#fff" stroke-width="1" stroke-linecap="round">
+                        <circle cx="6" cy="6" r="2" />
+                        <g stroke-dasharray="1.5 1.5">
+                            <polyline points="6 10,6 11.5" transform="rotate(0,6,6)" />
+                            <polyline points="6 10,6 11.5" transform="rotate(45,6,6)" />
+                            <polyline points="6 10,6 11.5" transform="rotate(90,6,6)" />
+                            <polyline points="6 10,6 11.5" transform="rotate(135,6,6)" />
+                            <polyline points="6 10,6 11.5" transform="rotate(180,6,6)" />
+                            <polyline points="6 10,6 11.5" transform="rotate(225,6,6)" />
+                            <polyline points="6 10,6 11.5" transform="rotate(270,6,6)" />
+                            <polyline points="6 10,6 11.5" transform="rotate(315,6,6)" />
+                        </g>
+                    </g>
+                </svg>
+                <svg class="switch__icon switch__icon--dark" viewBox="0 0 12 12" width="12px" height="12px"
+                    aria-hidden="true">
+                    <g fill="none" stroke="#fff" stroke-width="1" stroke-linejoin="round" transform="rotate(-45,6,6)">
+                        <path
+                            d="m9,10c-2.209,0-4-1.791-4-4s1.791-4,4-4c.304,0,.598.041.883.105-.995-.992-2.367-1.605-3.883-1.605C2.962.5.5,2.962.5,6s2.462,5.5,5.5,5.5c1.516,0,2.888-.613,3.883-1.605-.285.064-.578.105-.883.105Z" />
+                    </g>
+                </svg>
+                <span class="switch__sr">Dark Mode</span>
+            </label>
+
+
+
+            <!-- LOGIN BUTTON -->
+            <div class="header-login-box">
+                <button type="button" class="header-login-button" id="header-login-button">
+                    Login
+                </button>
+            </div>
+
+
+            <!-- GET STARTED BUTTON -->
+
+            <div class="header-get-started-box">
+
+                <!-- Get Started Button -->
+                <button type="button" class="header-get-started-button" id="header-get-started-button">
+                    Get Started
+                    <svg class="up-right-arrow" xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" aria-hidden="true">
+
+                        <path d="M7 17L17 7" />
+                        <path d="M7 7H17V17" />
+
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+    <main>
+
+    </main>
+
+    <footer>
+        <p style="font-size: 2200px;">sjsjasd</p>
+    </footer>
+
+    <!-- Scroll Progress Bar -->
+    <div id="scroll-progress" aria-hidden="true"></div>
+
+    <!-- Back to Top Button -->
+    <button class="back-top" id="backTop" type="button" aria-label="Back to top">
+        <svg class="back-top-ring" viewBox="0 0 44 44" aria-hidden="true">
+            <circle class="ring-track" cx="22" cy="22" r="18" />
+            <circle class="ring-progress" id="ringProgress" cx="22" cy="22" r="18" />
+        </svg>
+
+        <svg class="back-top-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            aria-hidden="true">
+            <polyline points="18 15 12 9 6 15" />
+        </svg>
+    </button>
+</body>
+
+<!-- JS Links -->
+
+<script src="/JS/Navbar.js"></script>
+<script src="/JS/Components/BackToTop.js"></script>
+<script src="/JS/Components/Scrollbar.js"></script>
+
+</html>
