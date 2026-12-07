@@ -1,0 +1,142 @@
+/* PAGE LOAD ANIMATIONS */
+.page-fade-in {
+    animation: pageFadeIn 0.8s ease both;
+}
+
+.page-fade-up {
+    animation: pageFadeUp 0.8s ease both;
+}
+
+.page-slide-right {
+    animation: pageSlideRight 0.8s ease both;
+}
+
+/* Page load keyframes */
+@keyframes pageFadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes pageFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pageSlideRight {
+    from {
+        opacity: 0;
+        transform: translateX(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* COMMON SCROLL REVEAL */
+.scroll-reveal {
+    opacity: 0;
+    transition:
+        opacity 0.7s ease,
+        transform 0.7s ease;
+}
+
+/* Reveal from bottom to top */
+.scroll-reveal-up {
+    transform: translateY(50px);
+}
+
+/* Reveal from top to bottom */
+.scroll-reveal-down {
+    transform: translateY(-50px);
+}
+
+/* Reveal from left to right */
+.scroll-reveal-left {
+    transform: translateX(-50px);
+}
+
+/* Reveal from right to left */
+.scroll-reveal-right {
+    transform: translateX(50px);
+}
+
+/* Zoom reveal */
+.scroll-reveal-zoom {
+    transform: scale(0.85);
+}
+
+/* Normal fade reveal */
+.scroll-reveal-fade {
+    transform: none;
+}
+
+/* DIRECTION-AWARE SCROLL REVEAL
+   Scroll down: element enters from bottom.
+   Scroll up: element enters from top. */
+.scroll-reveal-directional[data-direction="down"] {
+    transform: translateY(50px);
+}
+
+.scroll-reveal-directional[data-direction="up"] {
+    transform: translateY(-50px);
+}
+
+/* ACTIVE STATE */
+.scroll-reveal.active {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* ANIMATION DELAYS
+   Can be used with page-load or scroll classes. */
+.reveal-delay-100 {
+    transition-delay: 0.1s;
+    animation-delay: 0.1s;
+}
+
+.reveal-delay-200 {
+    transition-delay: 0.2s;
+    animation-delay: 0.2s;
+}
+
+.reveal-delay-300 {
+    transition-delay: 0.3s;
+    animation-delay: 0.3s;
+}
+
+.reveal-delay-400 {
+    transition-delay: 0.4s;
+    animation-delay: 0.4s;
+}
+
+.reveal-delay-500 {
+    transition-delay: 0.5s;
+    animation-delay: 0.5s;
+}
+
+/* ACCESSIBILITY
+   Respect reduced-motion preferences. */
+@media (prefers-reduced-motion: reduce) {
+    .page-fade-in,
+    .page-fade-up,
+    .page-slide-right {
+        animation: none;
+    }
+
+    .scroll-reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}

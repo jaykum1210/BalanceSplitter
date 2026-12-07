@@ -1,0 +1,905 @@
+@import url(/CSS/Colors.css/LightTheme.css);
+
+/* GLOBAL & BASE */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* HTML */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Body */
+body {
+    min-height: 100vh;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--background-color);
+    color: var(--dark-gray-text);
+    overflow-x: hidden;
+}
+
+html, body {
+    overflow-x: clip;
+}
+
+/* HERO LAYOUT */
+main {
+    width: 85vw;
+    max-width: 1320px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Hero Section */
+#hero-section {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: clamp(2.5rem, 5vw, 5.5rem);
+    padding: 24px 4% 48px;
+}
+
+/* Hero Left */
+.hero-left {
+    flex: 1.15;
+    max-width: 580px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+}
+
+/* Hero Right */
+.hero-right {
+    flex: 0.85;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 12px;
+    max-width: 100%;
+}
+
+/* Hero Heading Box */
+.hero-heading-box {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+}
+
+/* Hero Eyebrow and feature Heading */
+.hero-eyebrow,
+.hero-feature-heading {
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--light-gray-text);
+}
+
+/* Hero Heading */
+.hero-heading {
+    display: flex;
+    flex-direction: column;
+    font-size: clamp(3.25rem, 5.2vw, 4.75rem);
+    font-weight: 800;
+    line-height: 0.96;
+    letter-spacing: -0.03em;
+}
+
+/* Hero Heading First and Second */
+.hero-heading-first,
+.hero-heading-second {
+    color: var(--dark-gray-text);
+}
+
+/* Hero Heading Third */
+.hero-heading-third {
+    color: var(--text-emerald-color);
+}
+
+/* Hero Subtitle */
+.hero-subheading {
+    font-size: 1.05rem;
+    line-height: 1.65;
+    color: var(--light-gray-text);
+    max-width: 490px;
+    margin-top: 6px;
+}
+
+/* Hero Button Box */
+.hero-button-box {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 28px;
+    margin-top: 32px;
+}
+
+/* Hero Buttons */
+.btn-primary,
+.btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+/* Hero Primary Button */
+.btn-primary {
+    justify-content: center;
+    gap: 10px;
+    padding: 15px 30px;
+    border: none;
+    border-radius: 999px;
+    background-color: var(--dark-gray-text);
+    color: var(--white);
+}
+
+/* Hero Primary Button Hover */
+.btn-primary:hover {
+    background-color: var(--text-emerald-color);
+    box-shadow: 0 8px 24px rgba(6, 122, 85, 0.28);
+}
+
+/* Hero Primary Button Icon */
+.btn-primary i {
+    font-size: 0.85rem;
+    transition: transform 0.2s ease;
+}
+
+/* Hero Primary Button Icon Hover */
+.btn-primary:hover i {
+    transform: translateX(3px);
+}
+
+/* Hero Secondary Button */
+.btn-secondary {
+    gap: 8px;
+    padding: 6px 0;
+    border: none;
+    border-bottom: 1.5px solid var(--light-gray-text);
+    background: transparent;
+    color: var(--dark-gray-text);
+}
+
+/* Hero Secondary Button Hover */
+.btn-secondary:hover {
+    color: var(--text-emerald-color);
+    border-bottom-color: var(--text-emerald-color);
+}
+
+/* Hero Secondary Button Icon */
+.btn-secondary i {
+    font-size: 0.8rem;
+    transition: transform 0.3s ease;
+}
+
+/* Hero Secondary Button Icon Hover */
+.btn-secondary:hover i {
+    transform: translateY(2px);
+}
+
+/* Horizontal Line */
+.horizontal-line {
+    width: 100%;
+    border: none;
+    border-top: 1px solid var(--light-gray-text);
+    margin: 44px 0 26px;
+}
+
+/* Hero Section Feature Box */
+.hero-section-feature-box {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+/* Hero Section Features */
+.hero-section-features {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    gap: 8px;
+}
+
+/* Hero Section Feature Description */
+.hero-section-description {
+    font-size: 0.88rem;
+    line-height: 1.5;
+    color: var(--dark-gray-text);
+}
+
+/* RECEIPT COMPONENT */
+.receipt-wrapper {
+    position: relative;
+    transform: rotate(-1.6deg);
+    filter: drop-shadow(0 16px 28px rgba(28, 31, 36, 0.16));
+    max-width: 100%;
+}
+
+/* Receipt */
+.receipt {
+    position: relative;
+    width: 390px;
+    background-color: var(--white);
+    padding: 34px 30px 36px;
+    font-family: inherit;
+    font-size: 11.5px;
+    letter-spacing: 0.04em;
+}
+
+.receipt::before,
+.receipt::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 8px;
+    background-size: 14px 8px;
+    background-repeat: repeat-x;
+    background-position: 0 0, 7px 0;
+}
+
+.receipt::before {
+    top: -8px;
+    background-image: linear-gradient(135deg, transparent 50%, var(--white) 50%),
+        linear-gradient(225deg, transparent 50%, var(--white) 50%);
+}
+
+.receipt::after {
+    bottom: -8px;
+    background-image: linear-gradient(45deg, transparent 50%, var(--white) 50%),
+        linear-gradient(315deg, transparent 50%, var(--white) 50%);
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.logo-img {
+    width: 36px;
+    height: 36px;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto 12px;
+    border-radius: 7px;
+}
+
+.brand-title {
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    margin-bottom: 4px;
+}
+
+.brand-subtitle,
+.meta-row,
+.item-qty,
+.paid-by,
+.member-tags,
+.settle-sub,
+.thank-you {
+    color: var(--light-gray-text);
+}
+
+.brand-subtitle {
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+}
+
+.row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+.meta-row,
+.paid-by,
+.member-info {
+    font-size: 11px;
+}
+
+.meta-row {
+    margin-bottom: 6px;
+}
+
+.leader {
+    flex: 1;
+    border-bottom: 1px dotted var(--button-light-gray-background);
+    margin: 0 8px;
+    position: relative;
+    top: -3px;
+}
+
+.item-name,
+.split-title,
+.member-name,
+.receipt-number {
+    font-weight: 700;
+}
+
+.item-qty {
+    font-weight: 400;
+    margin-left: 4px;
+}
+
+.item-price,
+.member-amount {
+    font-weight: 500;
+}
+
+.dashed-divider {
+    border: none;
+    border-top: 1px dashed var(--button-light-gray-background);
+    margin: 16px 0;
+}
+
+.double-divider {
+    height: 4px;
+    border-top: 1px solid var(--light-gray-text);
+    border-bottom: 1px solid var(--light-gray-text);
+    margin: 16px 0 18px;
+}
+
+.total-row {
+    margin: 4px 0 6px;
+}
+
+.total-label,
+.total-amount {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--black);
+}
+
+.split-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+}
+
+.split-tabs {
+    display: flex;
+    gap: 6px;
+}
+
+.split-btn {
+    font-family: inherit;
+    font-size: 10.5px;
+    background: transparent;
+    color: var(--light-gray-text);
+    border: 1px solid transparent;
+    padding: 4px 8px;
+    cursor: pointer;
+    letter-spacing: 0.04em;
+    transition: all 0.15s ease;
+}
+
+.split-btn:hover:not(.active) {
+    color: var(--dark-gray-text);
+    background-color: var(--light-gray-background-color);
+}
+
+.split-btn.active {
+    background-color: var(--dark-gray-text);
+    color: var(--white);
+    font-weight: 700;
+    outline: 1.5px solid var(--text-emerald-color);
+    outline-offset: 2px;
+}
+
+.owed-row {
+    margin-bottom: 4px;
+}
+
+.owed-text {
+    font-weight: 800;
+    color: var(--text-emerald-color);
+}
+
+.settle-sub {
+    font-size: 10.5px;
+    margin-bottom: 22px;
+}
+
+.barcode-section {
+    position: relative;
+    text-align: center;
+    margin-top: 10px;
+}
+
+.barcode-img {
+    display: block;
+    width: 84%;
+    height: 38px;
+    object-fit: cover;
+    object-position: top center;
+    margin: 0 auto 8px;
+    mix-blend-mode: multiply;
+}
+
+.receipt-number {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    margin-bottom: 16px;
+}
+
+.thank-you {
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+}
+
+.stamp {
+    position: absolute;
+    right: -24px;
+    bottom: 24px;
+    transform: rotate(-10deg);
+    border: 1.5px solid var(--dark-emerald-color);
+    border-radius: 6px;
+    padding: 2px;
+    background-color: rgba(255, 255, 255, 0.25);
+    pointer-events: none;
+}
+
+.stamp-inner {
+    border: 1px solid var(--light-border-emerald-color);
+    border-radius: 4px;
+    padding: 6px 20px 5px;
+    text-align: center;
+}
+
+.stamp-main {
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    line-height: 1.1;
+    color: var(--text-emerald-color);
+}
+
+.stamp-sub {
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    margin-top: 2px;
+    color: var(--dark-text-emerald-color);
+}
+
+/* 1. LAPTOP (max 1200px) — Compact Receipt with Reduced Gaps, Margins & Padding */
+@media (max-width: 1200px) {
+    main {
+        width: 92vw;
+    }
+
+    #hero-section {
+        padding: 20px 2% 36px;
+        gap: 2.25rem;
+    }
+
+    .hero-heading {
+        font-size: clamp(2.85rem, 4.6vw, 3.8rem);
+    }
+
+    .hero-subheading {
+        font-size: 0.98rem;
+    }
+
+    .horizontal-line {
+        margin: 32px 0 20px;
+    }
+
+    .hero-section-feature-box {
+        gap: 16px;
+    }
+
+    .hero-right {
+        padding: 8px;
+    }
+
+    /* Reduced Receipt Sizing & Spacing */
+    .receipt {
+        width: 280px;
+        padding: 18px 16px 20px;
+        font-size: 9.5px;
+        letter-spacing: 0.02em;
+    }
+
+    .header {
+        margin-bottom: 12px;
+    }
+
+    .logo-img {
+        width: 24px;
+        height: 24px;
+        margin-bottom: 6px;
+    }
+
+    .brand-title {
+        font-size: 11px;
+    }
+
+    .brand-subtitle {
+        font-size: 8.5px;
+    }
+
+    .row {
+        margin-bottom: 4px;
+    }
+
+    .meta-row,
+    .paid-by,
+    .member-info {
+        font-size: 9px;
+    }
+
+    .meta-row {
+        margin-bottom: 3px;
+    }
+
+    .leader {
+        margin: 0 5px;
+    }
+
+    .dashed-divider {
+        margin: 8px 0;
+    }
+
+    .double-divider {
+        margin: 8px 0 10px;
+    }
+
+    .total-label,
+    .total-amount {
+        font-size: 10.5px;
+    }
+
+    .split-header {
+        margin-bottom: 7px;
+    }
+
+    .split-btn {
+        font-size: 8.5px;
+        padding: 2px 5px;
+    }
+
+    .settle-sub {
+        font-size: 8.5px;
+        margin-bottom: 10px;
+    }
+
+    .barcode-section {
+        margin-top: 6px;
+    }
+
+    .barcode-img {
+        height: 24px;
+        margin-bottom: 4px;
+    }
+
+    .receipt-number {
+        font-size: 9px;
+        margin-bottom: 8px;
+    }
+
+    .thank-you {
+        font-size: 8.5px;
+    }
+
+    .stamp {
+        right: -12px;
+        bottom: 12px;
+    }
+
+    .stamp-inner {
+        padding: 3px 11px 3px;
+    }
+
+    .stamp-main {
+        font-size: 12px;
+    }
+
+    .stamp-sub {
+        font-size: 6px;
+    }
+}
+
+/* 2. TABLET (max 900px) — 1 Row: Compact Left Text + Compact Receipt on Right */
+@media (max-width: 900px) {
+    main {
+        width: 94vw;
+    }
+
+    #hero-section {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        padding: 16px 1% 28px;
+        gap: 1.25rem;
+    }
+
+    /* Compact Left Side */
+    .hero-left {
+        flex: 1;
+        min-width: 0;
+        align-items: flex-start;
+        text-align: left;
+    }
+
+    .hero-heading-box {
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .hero-eyebrow {
+        font-size: 0.66rem;
+        letter-spacing: 0.1em;
+    }
+
+    .hero-heading {
+        font-size: clamp(2rem, 4.4vw, 2.55rem);
+    }
+
+    .hero-subheading {
+        font-size: 0.82rem;
+        line-height: 1.45;
+        margin-top: 2px;
+    }
+
+    .hero-button-box {
+        justify-content: flex-start;
+        gap: 14px;
+        margin-top: 18px;
+    }
+
+    .btn-primary {
+        padding: 10px 18px;
+        font-size: 0.8rem;
+        gap: 6px;
+    }
+
+    .btn-secondary {
+        font-size: 0.8rem;
+        padding: 4px 0;
+    }
+
+    .horizontal-line {
+        margin: 20px 0 12px;
+    }
+
+    .hero-section-feature-box {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .hero-section-features {
+        align-items: flex-start;
+        text-align: left;
+        gap: 4px;
+    }
+
+    .hero-feature-heading {
+        font-size: 0.64rem;
+        letter-spacing: 0.08em;
+    }
+
+    .hero-section-description {
+        font-size: 0.72rem;
+        line-height: 1.35;
+    }
+
+    /* Compact Receipt on Right Side */
+    .hero-right {
+        flex: 0 0 auto;
+        justify-content: flex-end;
+        padding: 4px 8px 4px 0;
+    }
+
+    .receipt-wrapper {
+        transform: rotate(-1.2deg);
+    }
+
+    .receipt {
+        width: 235px;
+        padding: 14px 12px 16px;
+        font-size: 8.2px;
+        letter-spacing: 0.01em;
+    }
+
+    .header {
+        margin-bottom: 9px;
+    }
+
+    .logo-img {
+        width: 20px;
+        height: 20px;
+        margin-bottom: 4px;
+    }
+
+    .brand-title {
+        font-size: 9.5px;
+    }
+
+    .brand-subtitle {
+        font-size: 7.5px;
+    }
+
+    .row {
+        margin-bottom: 3px;
+    }
+
+    .meta-row,
+    .paid-by,
+    .member-info {
+        font-size: 7.8px;
+    }
+
+    .meta-row {
+        margin-bottom: 2px;
+    }
+
+    .leader {
+        margin: 0 4px;
+    }
+
+    .dashed-divider {
+        margin: 6px 0;
+    }
+
+    .double-divider {
+        margin: 6px 0 8px;
+    }
+
+    .total-label,
+    .total-amount {
+        font-size: 9px;
+    }
+
+    .split-header {
+        margin-bottom: 6px;
+    }
+
+    .split-btn {
+        font-size: 7.5px;
+        padding: 2px 4px;
+    }
+
+    .settle-sub {
+        font-size: 7.5px;
+        margin-bottom: 8px;
+    }
+
+    .barcode-section {
+        margin-top: 4px;
+    }
+
+    .barcode-img {
+        height: 20px;
+        margin-bottom: 3px;
+    }
+
+    .receipt-number {
+        font-size: 8px;
+        margin-bottom: 6px;
+    }
+
+    .thank-you {
+        font-size: 7.5px;
+    }
+
+    .stamp {
+        right: -8px;
+        bottom: 10px;
+    }
+
+    .stamp-inner {
+        padding: 2px 8px;
+    }
+
+    .stamp-main {
+        font-size: 10px;
+    }
+
+    .stamp-sub {
+        font-size: 5px;
+    }
+}
+
+/* 3. MOBILE (max 600px) — Remove Receipt, Keep Text Left-Aligned & Features in a Row */
+@media (max-width: 600px) {
+    main {
+        width: 94vw;
+    }
+
+    #hero-section {
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: flex-start;
+        padding: 12px 4px 28px;
+        gap: 0;
+    }
+
+    /* Completely remove receipt */
+    .hero-right {
+        display: none;
+    }
+
+    .hero-left {
+        width: 100%;
+        align-items: flex-start;
+        text-align: left;
+    }
+
+    .hero-heading-box {
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .hero-eyebrow {
+        font-size: 0.68rem;
+    }
+
+    .hero-heading {
+        font-size: clamp(2.2rem, 8.5vw, 2.75rem);
+    }
+
+    .hero-subheading {
+        font-size: 0.88rem;
+        line-height: 1.5;
+    }
+
+    .hero-button-box {
+        justify-content: flex-start;
+        gap: 14px;
+        margin-top: 20px;
+    }
+
+    .btn-primary {
+        padding: 11px 20px;
+        font-size: 0.84rem;
+    }
+
+    .btn-secondary {
+        font-size: 0.84rem;
+    }
+
+    .horizontal-line {
+        margin: 22px 0 14px;
+    }
+
+    /* Keep all 3 features in a single horizontal row */
+    .hero-section-feature-box {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .hero-section-features {
+        align-items: flex-start;
+        text-align: left;
+        gap: 4px;
+    }
+
+    .hero-feature-heading {
+        font-size: 0.65rem;
+        letter-spacing: 0.08em;
+    }
+
+    .hero-section-description {
+        font-size: 0.74rem;
+        line-height: 1.35;
+    }
+}

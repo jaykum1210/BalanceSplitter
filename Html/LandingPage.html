@@ -59,9 +59,6 @@
     <meta name="apple-mobile-web-app-title" content="BalanceSplitter">
     <meta name="msapplication-TileColor" content="#067A55">
 
-    <!-- PWA Manifest -->
-    <!-- <link rel="manifest" href="/manifest.json"> -->
-
     <!-- Structured Data -->
     <script type="application/ld+json">
     {
@@ -94,25 +91,21 @@
     }
     </script>
 
-    <!-- CSS Links -->
-
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css"
         integrity="sha512-x9WwyMYBnlXMNQ6kQ/Lyzu1NqIhLQKL5Oq6xByfXuRj7s9CskyCbLv/1IjqzJmXwFXWr0ov6jBV7Qbc0hh9nHg=="
         crossorigin="anonymous" referrerpolicy="no-referrer">
 
-    <!-- Theme Switch CSS -->
+    <!-- Component & Page CSS -->
     <link rel="stylesheet" href="/CSS/Components/ToogleButton.css">
-
-    <!-- Navbar CSS -->
     <link rel="stylesheet" href="/CSS/Navbar.css">
-
-    <!-- Back to Top and Scroll Bar CSS -->
     <link rel="stylesheet" href="/CSS/Components/ScrollBar.css">
     <link rel="stylesheet" href="/CSS/Components/Back-toTop.css">
+    <link rel="stylesheet" href="/CSS/Components/Reveal.css">
+    <link rel="stylesheet" href="/CSS/Pages/LandingPage/LandingPage.css">
 
-    <!-- Landing Page CSS -->
-    <link rel="stylesheet" href="/CSS/LandingPage.css">
+    <script src="/JS/Components/Reveal.js"></script>
+
 
     <style>
         #scroll-progress {
@@ -131,18 +124,16 @@
 </head>
 
 <body>
-    <div id="scroll-progress"></div>
+    <!-- Scroll Progress Bar -->
+    <div id="scroll-progress" aria-hidden="true"></div>
 
     <!-- HEADER -->
     <header>
-
         <div id="header-box">
 
             <!-- LOGO -->
             <div id="header-left-box">
-
                 <a href="#" id="header-logo-box">
-
                     <div id="header-logo-image">
                         <img src="/Assets/Logos/Icon.png" alt="BalanceSplitter Logo" id="header-icon">
                     </div>
@@ -151,63 +142,39 @@
                         <span id="header-logo-first-name">Balance</span>
                         <span id="header-logo-last-name">Splitter</span>
                     </div>
-
                 </a>
-
             </div>
-
 
             <!-- RESPONSIVE MENU CONTENT -->
             <div id="header-menu-content">
-
                 <!-- NAVIGATION LINKS -->
                 <nav id="header-nav">
-
                     <a href="#feature" class="nav-links">Feature</a>
-
-                    <a href="#how-it-works" class="nav-links">
-                        How It Works
-                    </a>
-
-                    <a href="#use-cases" class="nav-links">
-                        Use Cases
-                    </a>
-
-                    <a href="#analytics" class="nav-links">
-                        Analytics
-                    </a>
-
+                    <a href="#how-it-works" class="nav-links">How It Works</a>
+                    <a href="#use-cases" class="nav-links">Use Cases</a>
+                    <a href="#analytics" class="nav-links">Analytics</a>
                     <a href="#FAQ" class="nav-links">FAQ</a>
-
                 </nav>
-
 
                 <!-- SIDEBAR FOOTER -->
                 <div id="menu-footer"></div>
-
             </div>
-
 
             <!-- DESKTOP RIGHT SECTION -->
             <div id="header-right-box"></div>
 
-
             <!-- TABLET / MOBILE VISIBLE ACTIONS -->
             <div id="header-visible-actions"></div>
-
 
             <!-- HAMBURGER BUTTON -->
             <button type="button" id="hamburger-button" class="hamburger-button" aria-label="Open navigation menu"
                 aria-expanded="false" aria-controls="header-menu-content">
-
                 <span></span>
                 <span></span>
                 <span></span>
-
             </button>
 
         </div>
-
 
         <!-- BACKGROUND OVERLAY -->
         <div id="menu-overlay"></div>
@@ -215,7 +182,7 @@
         <!-- Header Buttons -->
         <div id="header-buttons">
 
-            <!-- ORIGINAL THEME SWITCH -->
+            <!-- THEME SWITCH -->
             <label class="switch">
                 <input class="switch__input" type="checkbox" role="switch">
                 <svg class="switch__icon switch__icon--light" viewBox="0 0 12 12" width="12px" height="12px"
@@ -244,8 +211,6 @@
                 <span class="switch__sr">Dark Mode</span>
             </label>
 
-
-
             <!-- LOGIN BUTTON -->
             <div class="header-login-box">
                 <button type="button" class="header-login-button" id="header-login-button">
@@ -253,39 +218,190 @@
                 </button>
             </div>
 
-
             <!-- GET STARTED BUTTON -->
-
             <div class="header-get-started-box">
-
-                <!-- Get Started Button -->
                 <button type="button" class="header-get-started-button" id="header-get-started-button">
                     Get Started
                     <svg class="up-right-arrow" xmlns="http://www.w3.org/2000/svg" width="20" height="20"
                         viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                         stroke-linejoin="round" aria-hidden="true">
-
                         <path d="M7 17L17 7" />
                         <path d="M7 7H17V17" />
-
                     </svg>
                 </button>
             </div>
         </div>
     </header>
 
-
     <!-- MAIN CONTENT -->
     <main>
+        <!-- Hero Section -->
+        <div id="hero-section" class="page-fade-in">
 
+            <!-- Hero Section Left Box -->
+            <div class="hero-left">
+
+                <div class="hero-heading-box">
+                    <p class="hero-eyebrow page-fade-in">
+                        Track Every Share
+                    </p>
+
+                    <div class="hero-heading page-fade-in reveal-delay-200">
+                        <span class="hero-heading-first">Together.</span>
+                        <span class="hero-heading-second">Settled.</span>
+                        <span class="hero-heading-third">Transparent.</span>
+                    </div>
+
+                    <div class="hero-subheading page-fade-in reveal-delay-300">
+                        Turn shared expenses into simple, clear splits. See who paid, who owes, and how much everyone
+                        needs to settle.
+                    </div>
+                </div>
+
+                <!-- Hero Section Button Box -->
+                <div class="hero-button-box page-fade-in reveal-delay-200">
+                    <button class="btn-primary" type="button">
+                        Get Started
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+
+                    <button class="btn-secondary" type="button">
+                        Explore Features
+                        <i class="fa-solid fa-arrow-down"></i>
+                    </button>
+                </div>
+
+                <!-- Horizontal Boundary Line -->
+                <hr class="horizontal-line">
+
+                <!-- Hero Section Feature Box -->
+                <div class="hero-section-feature-box page-fade-in reveal-delay-300">
+                    <div class="hero-section-features reveal-delay-400">
+                        <div class="hero-feature-heading">Split</div>
+                        <div class="hero-section-description">
+                            Equal, percentage, custom or item-wise splits.
+                        </div>
+                    </div>
+
+                    <div class="hero-section-features reveal-delay-400">
+                        <div class="hero-feature-heading">Simplify</div>
+                        <div class="hero-section-description">
+                            Find out who owes whom with fewer payments.
+                        </div>
+                    </div>
+
+                    <div class="hero-section-features reveal-delay-400">
+                        <div class="hero-feature-heading">Settle</div>
+                        <div class="hero-section-description">
+                            Pay everything at once or in parts.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hero Section Right Box -->
+            <div class="hero-right page-fade-in">
+
+                <div class="receipt-wrapper">
+                    <div class="receipt">
+
+                        <!-- Header -->
+                        <div class="header">
+                            <img src="/Assets/Logos/Icon.png" alt="BalanceSplitter Logo" class="logo-img" />
+                            <div class="brand-title">BALANCESPLITTER</div>
+                            <div class="brand-subtitle">SHARED EXPENSE RECEIPT</div>
+                        </div>
+
+                        <!-- Trip & Restaurant Info -->
+                        <div class="row meta-row">
+                            <span>JAIPUR TRIP</span>
+                            <span>TABLE 6</span>
+                        </div>
+                        <div class="row meta-row">
+                            <span>CHOKHI DHANI</span>
+                            <span>04.18.26 20:14</span>
+                        </div>
+
+                        <hr class="dashed-divider" />
+
+                        <!-- Simple Line Items -->
+                        <div class="row">
+                            <span class="item-name">DAL BAATI <span class="item-qty">×4</span></span>
+                            <span class="leader"></span>
+                            <span class="item-price">120.00</span>
+                        </div>
+                        <div class="row">
+                            <span class="item-name">LASSI <span class="item-qty">×3</span></span>
+                            <span class="leader"></span>
+                            <span class="item-price">42.00</span>
+                        </div>
+                        <div class="row">
+                            <span class="item-name">MASALA CHAI <span class="item-qty">×4</span></span>
+                            <span class="leader"></span>
+                            <span class="item-price">24.00</span>
+                        </div>
+
+                        <hr class="dashed-divider" />
+
+                        <!-- Total -->
+                        <div class="row total-row">
+                            <span class="total-label">TOTAL</span>
+                            <span class="leader"></span>
+                            <span class="total-amount">186.00</span>
+                        </div>
+                        <div class="row paid-by">
+                            <span>PAID BY</span>
+                            <span>RIYANSHI</span>
+                        </div>
+
+                        <div class="double-divider"></div>
+
+                        <!-- Split Mode Controls -->
+                        <div class="split-header">
+                            <span class="split-title">SPLIT</span>
+                            <div class="split-tabs">
+                                <button type="button" class="split-btn" data-mode="equal">[EQUAL]</button>
+                                <button type="button" class="split-btn active" data-mode="item">[BY ITEM]</button>
+                            </div>
+                        </div>
+
+                        <!-- Dynamic Member Breakdown Container -->
+                        <div id="members-list"></div>
+
+                        <hr class="dashed-divider" />
+
+                        <!-- Settlement -->
+                        <div class="row owed-row">
+                            <span class="owed-text">RIYANSHI IS OWED</span>
+                            <span class="leader"></span>
+                            <span class="owed-text" id="owed-amount">+150.00</span>
+                        </div>
+                        <div class="settle-sub">SETTLE IN 3 TRANSFERS</div>
+
+                        <!-- Custom Barcode & Stamp -->
+                        <div class="barcode-section">
+                            <img src="/Assets/Logos/barcode.gif" alt="BalanceSplitter Barcode" class="barcode-img" />
+                            <div class="receipt-number">BalanceSplitter</div>
+                            <div class="thank-you">THANK YOU FOR SPLITTING FAIRLY</div>
+
+                            <div class="stamp">
+                                <div class="stamp-inner">
+                                    <div class="stamp-main">Balanced</div>
+                                    <div class="stamp-sub">To the cent · 04.18.26</div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        
     </main>
 
-    <footer>
-        
-    </footer>
-
-    <!-- Scroll Progress Bar -->
-    <div id="scroll-progress" aria-hidden="true"></div>
+    <footer></footer>
 
     <!-- Back to Top Button -->
     <button class="back-top" id="backTop" type="button" aria-label="Back to top">
@@ -299,12 +415,14 @@
             <polyline points="18 15 12 9 6 15" />
         </svg>
     </button>
+
+    <!-- JS Links (Inside <body>) -->
+    <script src="/JS/Navbar.js"></script>
+    <script src="/JS/Components/BackToTop.js"></script>
+    <script src="/JS/Components/Scrollbar.js"></script>
+
+    <!-- Receipt Split Logic -->
+    <script src="/JS/Pages/LandingPage/LandingPage.js"></script>
 </body>
-
-<!-- JS Links -->
-
-<script src="/JS/Navbar.js"></script>
-<script src="/JS/Components/BackToTop.js"></script>
-<script src="/JS/Components/Scrollbar.js"></script>
 
 </html>
