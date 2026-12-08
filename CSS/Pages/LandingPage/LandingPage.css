@@ -14,16 +14,11 @@ html {
 
 /* Body */
 body {
-    min-height: 100vh;
+    /* min-height: 100vh; */
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     background-color: var(--background-color);
     color: var(--dark-gray-text);
     overflow-x: hidden;
-}
-
-html,
-body {
-    overflow-x: clip;
 }
 
 /* HERO LAYOUT */
@@ -3967,5 +3962,412 @@ main {
     #feature .bar-val,
     #feature .bar-lbl {
         font-size: 0.52rem;
+    }
+}
+
+/* ==========================================================================
+   2. MAIN SECTION CONTAINER
+   Centers the comparison section within <main> and sets base typography.
+   ========================================================================== */
+.ovb-stage-section {
+    width: 100%;
+    max-width: 1320px;
+    margin: 88px auto;
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+    color: var(--dark-gray-text);
+    line-height: 1.5;
+}
+
+/* ==========================================================================
+   3. TOP EYEBROW BAR & SECTION HEADER
+   Architectural top border, section index label, and asymmetric 2-column intro.
+   ========================================================================== */
+.ovb-eyebrow-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 18px;
+    border-top: 1.5px solid var(--dark-gray-text);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.13em;
+    color: var(--light-gray-text);
+    text-transform: uppercase;
+    margin-bottom: 36px;
+}
+
+.ovb-eyebrow-bar strong {
+    color: var(--text-emerald-color);
+}
+
+/* Two-column editorial heading layout */
+.ovb-heading-grid {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 48px;
+    align-items: end;
+    margin-bottom: 56px;
+}
+
+/* Display title with emerald accent span */
+.ovb-main-heading {
+    font-size: clamp(2.35rem, 4.1vw, 3.6rem);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1.05;
+    color: var(--dark-gray-text);
+}
+
+.ovb-main-heading span {
+    color: var(--text-emerald-color);
+}
+
+/* Right-aligned introductory paragraph */
+.ovb-intro-copy {
+    font-size: 1rem;
+    color: var(--light-gray-text);
+    max-width: 410px;
+    justify-self: end;
+    line-height: 1.62;
+}
+
+/* ==========================================================================
+   4. SPLIT WORKBENCH LAYOUT
+   Pairs the left 340px step rail with the right dual-half comparison canvas.
+   ========================================================================== */
+.ovb-workbench {
+    display: grid;
+    grid-template-columns: 340px minmax(0, 1fr);
+    gap: 44px;
+    align-items: start;
+}
+
+/* ==========================================================================
+   5. LEFT STEP NAVIGATION RAIL
+   Vertical list of 5 interactive stages with an animated emerald indicator bar.
+   ========================================================================== */
+.step-rail-list {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--button-light-gray-background);
+}
+
+/* Individual step trigger button */
+.step-rail-btn {
+    position: relative;
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--button-light-gray-background);
+    padding: 20px 18px 20px 24px;
+    cursor: pointer;
+    font-family: inherit;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: background-color 0.22s ease;
+}
+
+/* Vertical emerald accent bar on the left edge of the active step */
+.step-rail-btn::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: var(--text-emerald-color);
+    transform: scaleY(0);
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.step-rail-btn:hover {
+    background-color: var(--light-gray-background-color);
+}
+
+.step-rail-btn.active {
+    background-color: var(--soft-emerald-background-color);
+}
+
+.step-rail-btn.active::before {
+    transform: scaleY(1);
+}
+
+/* Step number and title alignment */
+.step-rail-left {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+}
+
+.step-idx {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.72rem;
+    color: var(--muted-subtitle-text);
+    transition: color 0.2s ease;
+}
+
+.step-rail-btn.active .step-idx {
+    color: var(--text-emerald-color);
+    font-weight: 700;
+}
+
+.step-label {
+    font-size: 1.06rem;
+    font-weight: 500;
+    color: var(--light-gray-text);
+    transition: color 0.2s ease;
+}
+
+.step-rail-btn.active .step-label {
+    color: var(--dark-gray-text);
+    font-weight: 700;
+}
+
+/* Right arrow indicator */
+.step-chevron {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.85rem;
+    color: var(--muted-subtitle-text);
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s ease;
+}
+
+.step-rail-btn.active .step-chevron {
+    color: var(--text-emerald-color);
+    transform: translateX(3px);
+}
+
+/* ==========================================================================
+   6. RIGHT COMPARISON CANVAS (OLD WAY VS. BALANCED WAY)
+   Split 2-column framed container contrasting paper receipt vs. crisp ledger.
+   ========================================================================== */
+.comparison-canvas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border: 1.5px solid var(--dark-gray-text);
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 24px 60px -16px var(--subtle-gray-shadow-color);
+    min-height: 430px;
+}
+
+/* Left Half: Warm paper receipt surface ("The Old Way") */
+.canvas-old-half {
+    background: var(--warm-paper-background-color);
+    padding: 32px 28px;
+    border-right: 1px dashed var(--medium-border-gray-color);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+/* Right Half: Clean white ledger surface ("The Balanced Way") */
+.canvas-bal-half {
+    background: var(--white);
+    padding: 32px 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+/* ==========================================================================
+   7. CANVAS HEADERS, BADGES & CONTENT REVEAL ANIMATION
+   Top metadata headers and smooth fade-up transitions when switching steps.
+   ========================================================================== */
+.half-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--subtle-hairline-divider);
+}
+
+.half-tag {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.half-tag.old {
+    color: var(--light-gray-text);
+}
+
+.half-tag.old i {
+    font-style: normal;
+    color: var(--danger-red-color);
+    margin-right: 5px;
+}
+
+.half-tag.bal {
+    color: var(--text-emerald-color);
+}
+
+/* Context pill badges in top-right of each half */
+.half-badge {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.68rem;
+    padding: 3px 9px;
+    border-radius: 999px;
+}
+
+.half-badge.old {
+    background: var(--subtle-danger-background-color);
+    color: var(--danger-red-color);
+    font-weight: 600;
+}
+
+.half-badge.bal {
+    background: var(--soft-emerald-background-color);
+    color: var(--text-emerald-color);
+    font-weight: 700;
+}
+
+/* Smooth fade-in animation triggered on step change */
+.half-content-fade {
+    animation: ovbPanelReveal 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes ovbPanelReveal {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Stage headings and descriptions inside each half */
+.half-title {
+    font-size: 1.32rem;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.22;
+    margin-bottom: 10px;
+}
+
+.canvas-old-half .half-title {
+    color: var(--charcoal-black-color);
+}
+
+.canvas-bal-half .half-title {
+    color: var(--dark-gray-text);
+}
+
+.half-desc {
+    font-size: 0.88rem;
+    color: var(--light-gray-text);
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+/* ==========================================================================
+   8. RECEIPT / LEDGER ARTIFACT PREVIEW BOXES & FOOTERS
+   Monospace line-item breakdowns and bottom outcome strips for each half.
+   ========================================================================== */
+.artifact-box {
+    border-radius: 14px;
+    padding: 16px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.78rem;
+}
+
+.canvas-old-half .artifact-box {
+    background: var(--white);
+    border: 1px dashed var(--medium-border-gray-color);
+    color: var(--light-gray-text);
+}
+
+.canvas-bal-half .artifact-box {
+    background: var(--soft-emerald-background-color);
+    border: 1px solid var(--soft-emerald-border-color);
+    color: var(--dark-gray-text);
+}
+
+/* Key-value rows inside the artifact preview box */
+.artifact-line {
+    display: flex;
+    justify-content: space-between;
+    padding: 5px 0;
+    border-bottom: 1px solid var(--subtle-hairline-divider);
+}
+
+.artifact-line:last-child {
+    border-bottom: none;
+}
+
+.err-highlight {
+    color: var(--danger-red-color);
+    font-weight: 700;
+}
+
+.ok-highlight {
+    color: var(--text-emerald-color);
+    font-weight: 700;
+}
+
+/* Bottom outcome summary footer inside each half */
+.half-footer {
+    padding-top: 14px;
+    border-top: 1px solid var(--subtle-hairline-divider);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.8rem;
+}
+
+.canvas-old-half .half-footer {
+    color: var(--light-gray-text);
+}
+
+.canvas-old-half .half-footer strong {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    color: var(--danger-red-color);
+}
+
+.canvas-bal-half .half-footer {
+    color: var(--text-emerald-color);
+    font-weight: 600;
+}
+
+.canvas-bal-half .half-footer strong {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    color: var(--dark-gray-text);
+}
+
+/* ==========================================================================
+   9. RESPONSIVE BREAKPOINTS
+   Stacks header and workbench on tablets (<= 1024px) and halves on mobile (<= 720px).
+   ========================================================================== */
+@media (max-width: 1024px) {
+    .ovb-stage-section {
+        margin: 56px auto;
+    }
+
+    .ovb-heading-grid,
+    .ovb-workbench {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    .ovb-intro-copy {
+        justify-self: start;
+    }
+}
+
+@media (max-width: 720px) {
+    .comparison-canvas {
+        grid-template-columns: 1fr;
+    }
+
+    .canvas-old-half {
+        border-right: none;
+        border-bottom: 1px dashed var(--medium-border-gray-color);
     }
 }

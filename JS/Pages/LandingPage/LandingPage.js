@@ -412,3 +412,201 @@ document.addEventListener("DOMContentLoaded", () => {
         movePillSlider(modePillSlider, document.querySelector(".mode-pill.active"));
     });
 });
+
+document.addEventListener("DOMContentLoaded", () => {
+    // Scope queries to the comparison section so it won't conflict with other page components
+    const ovbSection = document.getElementById("old-vs-balanced");
+    if (!ovbSection) return;
+
+    // =========================================================================
+    // 1. COMPARISON STAGE DATA (5 Stages: Old Way vs. The Balanced Way)
+    // =========================================================================
+    const stages = [
+        {
+            oldBadge: "Chat & Notes",
+            oldTitle: "Totals typed hurriedly in a group chat",
+            oldDesc: "Someone drops a raw number without mentioning who joined, whether tax was included, or which currency was used.",
+            oldLines: [
+                { left: "Alex (in chat)", right: "\"dinner was 186 btw\"" },
+                { left: "Maya", right: "\"wait did that include drinks?\"" },
+                { left: "Status", right: "Unverified · No breakdown", err: true }
+            ],
+            oldStat: "Context lost immediately",
+
+            balBadge: "Shared Ledger",
+            balTitle: "Structured entry visible to everyone at once",
+            balDesc: "Payer, participants, split rule, and timestamp are recorded in one clean ledger entry that syncs across the whole group.",
+            balLines: [
+                { left: "Kaiseki Dinner", right: "$186.00" },
+                { left: "Paid by Leo", right: "4 members" },
+                { left: "Ledger State", right: "Synced · Live", ok: true }
+            ],
+            balStat: "Logged in 8 seconds"
+        },
+        {
+            oldBadge: "Calculator Math",
+            oldTitle: "Manual rounding & broken spreadsheet formulas",
+            oldDesc: "Dividing shared appetizers while excluding one person's drinks quickly turns into rough guesses and #REF! errors.",
+            oldLines: [
+                { left: "Ramen + Gyoza", right: "$96.40 / 4 ?" },
+                { left: "Spreadsheet cell", right: "#VALUE! error", err: true },
+                { left: "Rounding gap", right: "Off by $4.30", err: true }
+            ],
+            oldStat: "Math rarely adds up",
+
+            balBadge: "6 Split Modes",
+            balTitle: "Item-by-item, shares, exact, or percentage math",
+            balDesc: "Assign individual dishes to specific friends and split shared plates equally—totals balance to the exact cent automatically.",
+            balLines: [
+                { left: "Alex (Ramen + shared)", right: "$33.50" },
+                { left: "Maya (Karaage + shared)", right: "$27.90" },
+                { left: "Leo & Priya", right: "$35.00", ok: true }
+            ],
+            balStat: "Balanced to $0.00"
+        },
+        {
+            oldBadge: "Camera Roll",
+            oldTitle: "Scrolling through 200 messages for one receipt",
+            oldDesc: "Days later, nobody can find the photo of the itemized bill buried beneath trip selfies and memes.",
+            oldLines: [
+                { left: "IMG_4829.jpg", right: "Buried in chat" },
+                { left: "Tax & service line", right: "Unreadable" },
+                { left: "Dispute risk", right: "High", err: true }
+            ],
+            oldStat: "5+ mins of scrolling",
+
+            balBadge: "Inline Proof",
+            balTitle: "Receipts & notes attached right to the expense",
+            balDesc: "Open any transaction in the activity feed to inspect the attached receipt and line-item breakdown in one tap.",
+            balLines: [
+                { left: "Receipt · #042", right: "Attached" },
+                { left: "Itemized lines", right: "6 verified" },
+                { left: "Visibility", right: "All members", ok: true }
+            ],
+            balStat: "1-tap verification"
+        },
+        {
+            oldBadge: "6 Circular IOUs",
+            oldTitle: "Everyone paying everyone else back and forth",
+            oldDesc: "Sam owes Maya, You owe Maya, Leo owes You, Sam owes Leo—six separate transfers moving the same money twice.",
+            oldLines: [
+                { left: "Sam → Maya → Leo", right: "6 transfers" },
+                { left: "Total cash moved", right: "$226.50", err: true },
+                { left: "Redundant churn", right: "+$96.00 extra", err: true }
+            ],
+            oldStat: "6 messy payments",
+
+            balBadge: "Auto-Netting",
+            balTitle: "Debt simplification collapses tangled chains",
+            balDesc: "BalanceSplitter nets overlapping balances automatically so the entire group settles in the fewest direct payouts.",
+            balLines: [
+                { left: "Sam → Maya (Direct)", right: "$86.50" },
+                { left: "Priya → Maya (Direct)", right: "$44.00" },
+                { left: "Transfers saved", right: "6 → 2 payouts", ok: true }
+            ],
+            balStat: "-$96.00 cash churn"
+        },
+        {
+            oldBadge: "Manual Nudges",
+            oldTitle: "Tracking partial payments in a notes app",
+            oldDesc: "When someone pays half now and half next week, you're left subtracting numbers manually and sending awkward reminders.",
+            oldLines: [
+                { left: "Notes app entry", right: "\"paid 50 so far?\"" },
+                { left: "Remaining owed", right: "Unclear", err: true },
+                { left: "Follow-up", right: "3 reminder texts", err: true }
+            ],
+            oldStat: "Days of chasing",
+
+            balBadge: "Partial Settle-Up",
+            balTitle: "Full or partial settlements tracked in real time",
+            balDesc: "Record partial payments in one click—remaining balances recalculate immediately for everyone in the group.",
+            balLines: [
+                { left: "Partial payment", right: "-$50.00 logged" },
+                { left: "Updated balance", right: "$36.50 left" },
+                { left: "Group status", right: "Synced live", ok: true }
+            ],
+            balStat: "Zero awkward texts"
+        }
+    ];
+
+    // =========================================================================
+    // 2. DOM ELEMENT REFERENCES
+    // =========================================================================
+    const railBtns = ovbSection.querySelectorAll(".step-rail-btn");
+    const oldBadge = document.getElementById("oldBadge");
+    const balBadge = document.getElementById("balBadge");
+    const oldContentArea = document.getElementById("oldContentArea");
+    const balContentArea = document.getElementById("balContentArea");
+    const oldFooterStat = document.getElementById("oldFooterStat");
+    const balFooterStat = document.getElementById("balFooterStat");
+
+    // =========================================================================
+    // 3. RENDER FUNCTION (Updates Both Halves of the Comparison Canvas)
+    // =========================================================================
+    function renderStage(index) {
+        const s = stages[index];
+        if (!s || !oldContentArea || !balContentArea) return;
+
+        // Update top pill badges and bottom footer metrics
+        oldBadge.textContent = s.oldBadge;
+        balBadge.textContent = s.balBadge;
+        oldFooterStat.textContent = s.oldStat;
+        balFooterStat.textContent = s.balStat;
+
+        // Force CSS animation restart via reflow when switching stages
+        oldContentArea.classList.remove("half-content-fade");
+        balContentArea.classList.remove("half-content-fade");
+        void oldContentArea.offsetWidth;
+        oldContentArea.classList.add("half-content-fade");
+        balContentArea.classList.add("half-content-fade");
+
+        // Populate "The Old Way" (left half) HTML
+        oldContentArea.innerHTML = `
+            <h3 class="half-title">${s.oldTitle}</h3>
+            <p class="half-desc">${s.oldDesc}</p>
+            <div class="artifact-box">
+                ${s.oldLines.map((line) => `
+                    <div class="artifact-line">
+                        <span>${line.left}</span>
+                        <span class="${line.err ? "err-highlight" : ""}">${line.right}</span>
+                    </div>
+                `).join("")}
+            </div>
+        `;
+
+        // Populate "The Balanced Way" (right half) HTML
+        balContentArea.innerHTML = `
+            <h3 class="half-title">${s.balTitle}</h3>
+            <p class="half-desc">${s.balDesc}</p>
+            <div class="artifact-box">
+                ${s.balLines.map((line) => `
+                    <div class="artifact-line">
+                        <span>${line.left}</span>
+                        <span class="${line.ok ? "ok-highlight" : ""}">${line.right}</span>
+                    </div>
+                `).join("")}
+            </div>
+        `;
+    }
+
+    // =========================================================================
+    // 4. EVENT LISTENERS & INITIALIZATION
+    // =========================================================================
+    railBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+            // Reset active state and ARIA attributes across all step tabs
+            railBtns.forEach((b) => {
+                b.classList.remove("active");
+                b.setAttribute("aria-selected", "false");
+            });
+
+            // Activate clicked tab and render its comparison stage
+            btn.classList.add("active");
+            btn.setAttribute("aria-selected", "true");
+            renderStage(Number(btn.dataset.step));
+        });
+    });
+
+    // Render stage 01 ("Logging the bill") by default on page load
+    renderStage(0);
+});

@@ -45,4 +45,13 @@
     --medium-emerald-shadow-color: rgba(6, 122, 85, 0.22);
     --emerald-shadow-color: rgba(6, 122, 85, 0.28);
     --box-shadow-hover: 0 8px 32px rgba(16, 185, 129, 1);
+
+    /* ADD THESE TO YOUR EXISTING :root */
+    --danger-red-color: #C93B2B;
+    --subtle-danger-background-color: rgba(201, 59, 43, 0.08);
+    --soft-emerald-background-color: rgba(6, 122, 85, 0.08);
+    --soft-emerald-border-color: rgba(6, 122, 85, 0.25);
+    --warm-paper-background-color: #F6F5F2;
+    --muted-subtitle-text: #999999;
+    --subtle-hairline-divider: rgba(0, 0, 0, 0.08);
 }

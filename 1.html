@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BalanceSplitter — The Old Way vs. The Balanced Way</title>
+    <style>
+        :root {
+            --emerald: #067A55;
+            --emerald-bright: #28B278;
+            --emerald-soft: rgba(6, 122, 85, 0.08);
+            --emerald-border: rgba(6, 122, 85, 0.25);
+            --ink: #0D0D0D;
+            --ink-body: #242424;
+            --ink-muted: #666666;
+            --ink-subtle: #999999;
+            --danger: #C93B2B;
+            --danger-soft: rgba(201, 59, 43, 0.08);
+            --border: #E5E5E5;
+            --paper: #F6F5F2;
+            --white: #FFFFFF;
+            --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+            --font-sans: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+            --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--white);
+            color: var(--ink);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* =========================================
+           SECTION WRAPPER & EDITORIAL HEADER
+           ========================================= */
+        .ovb-stage-section {
+            width: 82vw;
+            max-width: 1260px;
+            margin: 88px auto;
+        }
+
+        .ovb-eyebrow-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 18px;
+            border-top: 1.5px solid var(--ink);
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            letter-spacing: 0.13em;
+            color: var(--ink-muted);
+            text-transform: uppercase;
+            margin-bottom: 36px;
+        }
+
+        .ovb-eyebrow-bar strong {
+            color: var(--emerald);
+        }
+
+        .ovb-heading-grid {
+            display: grid;
+            grid-template-columns: 1.35fr 1fr;
+            gap: 48px;
+            align-items: end;
+            margin-bottom: 56px;
+        }
+
+        .ovb-main-heading {
+            font-size: clamp(2.35rem, 4.1vw, 3.6rem);
+            font-weight: 700;
+            letter-spacing: -0.04em;
+            line-height: 1.05;
+        }
+
+        .ovb-main-heading span {
+            color: var(--emerald);
+        }
+
+        .ovb-intro-copy {
+            font-size: 1rem;
+            color: var(--ink-muted);
+            max-width: 410px;
+            justify-self: end;
+            line-height: 1.62;
+        }
+
+        /* =========================================
+           INTERACTIVE SPLIT WORKBENCH
+           ========================================= */
+        .ovb-workbench {
+            display: grid;
+            grid-template-columns: 340px minmax(0, 1fr);
+            gap: 44px;
+            align-items: start;
+        }
+
+        /* Left Step Index Rail */
+        .step-rail-list {
+            display: flex;
+            flex-direction: column;
+            border-top: 1px solid var(--border);
+        }
+
+        .step-rail-btn {
+            position: relative;
+            width: 100%;
+            text-align: left;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid var(--border);
+            padding: 20px 18px 20px 24px;
+            cursor: pointer;
+            font-family: inherit;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: background-color 0.22s ease;
+        }
+
+        .step-rail-btn::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: var(--emerald);
+            transform: scaleY(0);
+            transition: transform 0.28s var(--ease-spring);
+        }
+
+        .step-rail-btn:hover {
+            background-color: #FAFAFA;
+        }
+
+        .step-rail-btn.active {
+            background-color: var(--emerald-soft);
+        }
+
+        .step-rail-btn.active::before {
+            transform: scaleY(1);
+        }
+
+        .step-rail-left {
+            display: flex;
+            align-items: baseline;
+            gap: 14px;
+        }
+
+        .step-idx {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            color: var(--ink-subtle);
+            transition: color 0.2s ease;
+        }
+
+        .step-rail-btn.active .step-idx {
+            color: var(--emerald);
+            font-weight: 700;
+        }
+
+        .step-label {
+            font-size: 1.06rem;
+            font-weight: 500;
+            color: var(--ink-muted);
+            transition: color 0.2s ease;
+        }
+
+        .step-rail-btn.active .step-label {
+            color: var(--ink);
+            font-weight: 700;
+        }
+
+        .step-chevron {
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            color: var(--ink-subtle);
+            transition: transform 0.25s var(--ease-spring), color 0.2s ease;
+        }
+
+        .step-rail-btn.active .step-chevron {
+            color: var(--emerald);
+            transform: translateX(3px);
+        }
+
+        /* =========================================
+           RIGHT COMPARISON CANVAS (OLD VS BALANCED)
+           ========================================= */
+        .comparison-canvas {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            border: 1.5px solid var(--ink);
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 24px 60px -16px rgba(13, 13, 13, 0.09);
+            min-height: 430px;
+        }
+
+        /* Left Half: Paper Receipt (The Old Way) */
+        .canvas-old-half {
+            background: var(--paper);
+            padding: 32px 28px;
+            border-right: 1px dashed #C8C6BF;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 24px;
+        }
+
+        /* Right Half: Crisp Ledger (The Balanced Way) */
+        .canvas-bal-half {
+            background: var(--white);
+            padding: 32px 28px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 24px;
+        }
+
+        .half-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 14px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+        }
+
+        .half-tag {
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        .half-tag.old {
+            color: var(--ink-muted);
+        }
+
+        .half-tag.old i {
+            font-style: normal;
+            color: var(--danger);
+            margin-right: 5px;
+        }
+
+        .half-tag.bal {
+            color: var(--emerald);
+        }
+
+        .half-badge {
+            font-family: var(--font-mono);
+            font-size: 0.68rem;
+            padding: 3px 9px;
+            border-radius: 999px;
+        }
+
+        .half-badge.old {
+            background: var(--danger-soft);
+            color: var(--danger);
+            font-weight: 600;
+        }
+
+        .half-badge.bal {
+            background: var(--emerald-soft);
+            color: var(--emerald);
+            font-weight: 700;
+        }
+
+        .half-content-fade {
+            animation: panelReveal 0.34s var(--ease-spring);
+        }
+
+        @keyframes panelReveal {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .half-title {
+            font-size: 1.32rem;
+            font-weight: 700;
+            letter-spacing: -0.025em;
+            line-height: 1.22;
+            margin-bottom: 10px;
+        }
+
+        .canvas-old-half .half-title {
+            color: var(--ink-body);
+        }
+
+        .canvas-bal-half .half-title {
+            color: var(--ink);
+        }
+
+        .half-desc {
+            font-size: 0.88rem;
+            color: var(--ink-muted);
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        /* Artifact Preview Box inside each half */
+        .artifact-box {
+            border-radius: 14px;
+            padding: 16px;
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+        }
+
+        .canvas-old-half .artifact-box {
+            background: var(--white);
+            border: 1px dashed #C8C6BF;
+            color: var(--ink-muted);
+        }
+
+        .canvas-bal-half .artifact-box {
+            background: var(--emerald-soft);
+            border: 1px solid var(--emerald-border);
+            color: var(--ink);
+        }
+
+        .artifact-line {
+            display: flex;
+            justify-content: space-between;
+            padding: 5px 0;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .artifact-line:last-child {
+            border-bottom: none;
+        }
+
+        .err-highlight {
+            color: var(--danger);
+            font-weight: 700;
+        }
+
+        .ok-highlight {
+            color: var(--emerald);
+            font-weight: 700;
+        }
+
+        .half-footer {
+            padding-top: 14px;
+            border-top: 1px solid rgba(0, 0, 0, 0.08);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.8rem;
+        }
+
+        .canvas-old-half .half-footer {
+            color: var(--ink-muted);
+        }
+
+        .canvas-old-half .half-footer strong {
+            font-family: var(--font-mono);
+            color: var(--danger);
+        }
+
+        .canvas-bal-half .half-footer {
+            color: var(--emerald);
+            font-weight: 600;
+        }
+
+        .canvas-bal-half .half-footer strong {
+            font-family: var(--font-mono);
+            color: var(--ink);
+        }
+
+        /* =========================================
+           RESPONSIVE BREAKPOINTS
+           ========================================= */
+        @media (max-width: 1024px) {
+            .ovb-stage-section {
+                width: 92vw;
+                margin: 56px auto;
+            }
+
+            .ovb-heading-grid,
+            .ovb-workbench {
+                grid-template-columns: 1fr;
+                gap: 28px;
+            }
+
+            .ovb-intro-copy {
+                justify-self: start;
+            }
+        }
+
+        @media (max-width: 720px) {
+            .comparison-canvas {
+                grid-template-columns: 1fr;
+            }
+
+            .canvas-old-half {
+                border-right: none;
+                border-bottom: 1px dashed #C8C6BF;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <section class="ovb-stage-section" id="old-vs-balanced">
+        <!-- Editorial Top Rule -->
+        <div class="ovb-eyebrow-bar">
+            <span><strong>02</strong> / THE OLD WAY VS. THE BALANCED WAY</span>
+            <span>SELECT A STAGE TO COMPARE</span>
+        </div>
+
+        <!-- Asymmetric Header -->
+        <div class="ovb-heading-grid">
+            <h2 class="ovb-main-heading">
+                The old way vs.<br>
+                <span>the balanced way.</span>
+            </h2>
+            <p class="ovb-intro-copy">
+                Walk through five everyday moments where group expenses usually fall apart—and see how BalanceSplitter keeps the numbers clean.
+            </p>
+        </div>
+
+        <!-- Split Workbench: Left Step Rail + Right Dual-Half Canvas -->
+        <div class="ovb-workbench">
+
+            <!-- Left Navigation Steps -->
+            <div class="step-rail-list" role="tablist" aria-label="Comparison stages">
+                <button type="button" class="step-rail-btn active" data-step="0" role="tab" aria-selected="true">
+                    <div class="step-rail-left">
+                        <span class="step-idx">01</span>
+                        <span class="step-label">Logging the bill</span>
+                    </div>
+                    <span class="step-chevron">→</span>
+                </button>
+
+                <button type="button" class="step-rail-btn" data-step="1" role="tab" aria-selected="false">
+                    <div class="step-rail-left">
+                        <span class="step-idx">02</span>
+                        <span class="step-label">Splitting uneven items</span>
+                    </div>
+                    <span class="step-chevron">→</span>
+                </button>
+
+                <button type="button" class="step-rail-btn" data-step="2" role="tab" aria-selected="false">
+                    <div class="step-rail-left">
+                        <span class="step-idx">03</span>
+                        <span class="step-label">Finding receipt proof</span>
+                    </div>
+                    <span class="step-chevron">→</span>
+                </button>
+
+                <button type="button" class="step-rail-btn" data-step="3" role="tab" aria-selected="false">
+                    <div class="step-rail-left">
+                        <span class="step-idx">04</span>
+                        <span class="step-label">Simplifying group debts</span>
+                    </div>
+                    <span class="step-chevron">→</span>
+                </button>
+
+                <button type="button" class="step-rail-btn" data-step="4" role="tab" aria-selected="false">
+                    <div class="step-rail-left">
+                        <span class="step-idx">05</span>
+                        <span class="step-label">Closing out balances</span>
+                    </div>
+                    <span class="step-chevron">→</span>
+                </button>
+            </div>
+
+            <!-- Right Dual-Half Comparison Sheet -->
+            <div class="comparison-canvas">
+                <!-- Left Half: The Old Way -->
+                <div class="canvas-old-half">
+                    <div>
+                        <div class="half-header">
+                            <span class="half-tag old"><i>✕</i> THE OLD WAY</span>
+                            <span class="half-badge old" id="oldBadge">Chat &amp; Notes</span>
+                        </div>
+
+                        <div class="half-content-fade" id="oldContentArea"></div>
+                    </div>
+
+                    <div class="half-footer">
+                        <span>Friction cost</span>
+                        <strong id="oldFooterStat">~10 mins lost</strong>
+                    </div>
+                </div>
+
+                <!-- Right Half: The Balanced Way -->
+                <div class="canvas-bal-half">
+                    <div>
+                        <div class="half-header">
+                            <span class="half-tag bal">✓ THE BALANCED WAY</span>
+                            <span class="half-badge bal" id="balBadge">BalanceSplitter</span>
+                        </div>
+
+                        <div class="half-content-fade" id="balContentArea"></div>
+                    </div>
+
+                    <div class="half-footer">
+                        <span>✓ Reconciled automatically</span>
+                        <strong id="balFooterStat">0.00 discrepancy</strong>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const stages = [
+                {
+                    oldBadge: "Chat & Notes",
+                    oldTitle: "Totals typed hurriedly in a group chat",
+                    oldDesc: "Someone drops a raw number without mentioning who joined, whether tax was included, or which currency was used.",
+                    oldLines: [
+                        { left: "Alex (in chat)", right: "\"dinner was 186 btw\"" },
+                        { left: "Maya", right: "\"wait did that include drinks?\"" },
+                        { left: "Status", right: "Unverified · No breakdown", err: true }
+                    ],
+                    oldStat: "Context lost immediately",
+
+                    balBadge: "Shared Ledger",
+                    balTitle: "Structured entry visible to everyone at once",
+                    balDesc: "Payer, participants, split rule, and timestamp are recorded in one clean ledger entry that syncs across the whole group.",
+                    balLines: [
+                        { left: "Kaiseki Dinner", right: "$186.00" },
+                        { left: "Paid by Leo", right: "4 members" },
+                        { left: "Ledger State", right: "Synced · Live", ok: true }
+                    ],
+                    balStat: "Logged in 8 seconds"
+                },
+                {
+                    oldBadge: "Calculator Math",
+                    oldTitle: "Manual rounding & broken spreadsheet formulas",
+                    oldDesc: "Dividing shared appetizers while excluding one person's drinks quickly turns into rough guesses and #REF! errors.",
+                    oldLines: [
+                        { left: "Ramen + Gyoza", right: "$96.40 / 4 ?" },
+                        { left: "Spreadsheet cell", right: "#VALUE! error", err: true },
+                        { left: "Rounding gap", right: "Off by $4.30", err: true }
+                    ],
+                    oldStat: "Math rarely adds up",
+
+                    balBadge: "6 Split Modes",
+                    balTitle: "Item-by-item, shares, exact, or percentage math",
+                    balDesc: "Assign individual dishes to specific friends and split shared plates equally—totals balance to the exact cent automatically.",
+                    balLines: [
+                        { left: "Alex (Ramen + shared)", right: "$33.50" },
+                        { left: "Maya (Karaage + shared)", right: "$27.90" },
+                        { left: "Leo & Priya", right: "$35.00", ok: true }
+                    ],
+                    balStat: "Balanced to $0.00"
+                },
+                {
+                    oldBadge: "Camera Roll",
+                    oldTitle: "Scrolling through 200 messages for one receipt",
+                    oldDesc: "Days later, nobody can find the photo of the itemized bill buried beneath trip selfies and memes.",
+                    oldLines: [
+                        { left: "IMG_4829.jpg", right: "Buried in chat" },
+                        { left: "Tax & service line", right: "Unreadable" },
+                        { left: "Dispute risk", right: "High", err: true }
+                    ],
+                    oldStat: "5+ mins of scrolling",
+
+                    balBadge: "Inline Proof",
+                    balTitle: "Receipts & notes attached right to the expense",
+                    balDesc: "Open any transaction in the activity feed to inspect the attached receipt and line-item breakdown in one tap.",
+                    balLines: [
+                        { left: "Receipt · #042", right: "Attached" },
+                        { left: "Itemized lines", right: "6 verified" },
+                        { left: "Visibility", right: "All members", ok: true }
+                    ],
+                    balStat: "1-tap verification"
+                },
+                {
+                    oldBadge: "6 Circular IOUs",
+                    oldTitle: "Everyone paying everyone else back and forth",
+                    oldDesc: "Sam owes Maya, You owe Maya, Leo owes You, Sam owes Leo—six separate transfers moving the same money twice.",
+                    oldLines: [
+                        { left: "Sam → Maya → Leo", right: "6 transfers" },
+                        { left: "Total cash moved", right: "$226.50", err: true },
+                        { left: "Redundant churn", right: "+$96.00 extra", err: true }
+                    ],
+                    oldStat: "6 messy payments",
+
+                    balBadge: "Auto-Netting",
+                    balTitle: "Debt simplification collapses tangled chains",
+                    balDesc: "BalanceSplitter nets overlapping balances automatically so the entire group settles in the fewest direct payouts.",
+                    balLines: [
+                        { left: "Sam → Maya (Direct)", right: "$86.50" },
+                        { left: "Priya → Maya (Direct)", right: "$44.00" },
+                        { left: "Transfers saved", right: "6 → 2 payouts", ok: true }
+                    ],
+                    balStat: "-$96.00 cash churn"
+                },
+                {
+                    oldBadge: "Manual Nudges",
+                    oldTitle: "Tracking partial payments in a notes app",
+                    oldDesc: "When someone pays half now and half next week, you're left subtracting numbers manually and sending awkward reminders.",
+                    oldLines: [
+                        { left: "Notes app entry", right: "\"paid 50 so far?\"" },
+                        { left: "Remaining owed", right: "Unclear", err: true },
+                        { left: "Follow-up", right: "3 reminder texts", err: true }
+                    ],
+                    oldStat: "Days of chasing",
+
+                    balBadge: "Partial Settle-Up",
+                    balTitle: "Full or partial settlements tracked in real time",
+                    balDesc: "Record partial payments in one click—remaining balances recalculate immediately for everyone in the group.",
+                    balLines: [
+                        { left: "Partial payment", right: "-$50.00 logged" },
+                        { left: "Updated balance", right: "$36.50 left" },
+                        { left: "Group status", right: "Synced live", ok: true }
+                    ],
+                    balStat: "Zero awkward texts"
+                }
+            ];
+
+            const railBtns = document.querySelectorAll(".step-rail-btn");
+            const oldBadge = document.getElementById("oldBadge");
+            const balBadge = document.getElementById("balBadge");
+            const oldContentArea = document.getElementById("oldContentArea");
+            const balContentArea = document.getElementById("balContentArea");
+            const oldFooterStat = document.getElementById("oldFooterStat");
+            const balFooterStat = document.getElementById("balFooterStat");
+
+            function renderStage(index) {
+                const s = stages[index];
+                if (!s) return;
+
+                oldBadge.textContent = s.oldBadge;
+                balBadge.textContent = s.balBadge;
+                oldFooterStat.textContent = s.oldStat;
+                balFooterStat.textContent = s.balStat;
+
+                oldContentArea.classList.remove("half-content-fade");
+                balContentArea.classList.remove("half-content-fade");
+                void oldContentArea.offsetWidth;
+                oldContentArea.classList.add("half-content-fade");
+                balContentArea.classList.add("half-content-fade");
+
+                oldContentArea.innerHTML = `
+                    <h3 class="half-title">${s.oldTitle}</h3>
+                    <p class="half-desc">${s.oldDesc}</p>
+                    <div class="artifact-box">
+                        ${s.oldLines.map((line) => `
+                            <div class="artifact-line">
+                                <span>${line.left}</span>
+                                <span class="${line.err ? "err-highlight" : ""}">${line.right}</span>
+                            </div>
+                        `).join("")}
+                    </div>
+                `;
+
+                balContentArea.innerHTML = `
+                    <h3 class="half-title">${s.balTitle}</h3>
+                    <p class="half-desc">${s.balDesc}</p>
+                    <div class="artifact-box">
+                        ${s.balLines.map((line) => `
+                            <div class="artifact-line">
+                                <span>${line.left}</span>
+                                <span class="${line.ok ? "ok-highlight" : ""}">${line.right}</span>
+                            </div>
+                        `).join("")}
+                    </div>
+                `;
+            }
+
+            railBtns.forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    railBtns.forEach((b) => {
+                        b.classList.remove("active");
+                        b.setAttribute("aria-selected", "false");
+                    });
+                    btn.classList.add("active");
+                    btn.setAttribute("aria-selected", "true");
+                    renderStage(Number(btn.dataset.step));
+                });
+            });
+
+            renderStage(0);
+        });
+    </script>
+</body>
+</html>

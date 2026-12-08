@@ -101,10 +101,8 @@
     <link rel="stylesheet" href="/CSS/Navbar.css">
     <link rel="stylesheet" href="/CSS/Components/ScrollBar.css">
     <link rel="stylesheet" href="/CSS/Components/Back-toTop.css">
-    <link rel="stylesheet" href="/CSS/Components/Reveal.css">
     <link rel="stylesheet" href="/CSS/Pages/LandingPage/LandingPage.css">
-
-    <script src="/JS/Components/Reveal.js"></script>
+    <link rel="stylesheet" href="/CSS/Components/Reveal.css">
 
 </head>
 
@@ -135,9 +133,9 @@
                 <!-- NAVIGATION LINKS -->
                 <nav id="header-nav">
                     <a href="#feature" class="nav-links">Feature</a>
+                    <a href="#old-vs-balanced" class="nav-links">Comparison</a>
                     <a href="#how-it-works" class="nav-links">How It Works</a>
                     <a href="#use-cases" class="nav-links">Use Cases</a>
-                    <a href="#analytics" class="nav-links">Analytics</a>
                     <a href="#FAQ" class="nav-links">FAQ</a>
                 </nav>
 
@@ -220,62 +218,62 @@
 
     <!-- MAIN CONTENT -->
     <main>
-        <!-- Hero Section -->
-        <div id="hero-section" class="page-fade-in">
+        <!-- Hero Section (Unchanged) -->
+        <div id="hero-section">
 
             <!-- Hero Section Left Box -->
             <div class="hero-left">
 
                 <div class="hero-heading-box">
-                    <p class="hero-eyebrow page-fade-in">
+                    <p class="hero-eyebrow page-fade-up">
                         Track Every Share
                     </p>
 
-                    <div class="hero-heading page-fade-in reveal-delay-200">
-                        <span class="hero-heading-first">Together.</span>
-                        <span class="hero-heading-second">Settled.</span>
-                        <span class="hero-heading-third">Transparent.</span>
+                    <div class="hero-heading">
+                        <span class="hero-heading-first page-fade-up reveal-delay-100">Together.</span>
+                        <span class="hero-heading-second page-fade-up reveal-delay-200">Settled.</span>
+                        <span class="hero-heading-third page-fade-up reveal-delay-300">Transparent.</span>
                     </div>
 
-                    <div class="hero-subheading page-fade-in reveal-delay-300">
+                    <div class="hero-subheading page-fade-up reveal-delay-400">
                         Turn shared expenses into simple, clear splits. See who paid, who owes, and how much everyone
                         needs to settle.
                     </div>
                 </div>
 
                 <!-- Hero Section Button Box -->
-                <div class="hero-button-box page-fade-in reveal-delay-200">
-                    <button class="btn-primary reveal-delay-500" type="button">
+                <div class="hero-button-box page-fade-up reveal-delay-500">
+                    <button class="btn-primary" type="button">
                         Get Started
                         <i class="fa-solid fa-arrow-right"></i>
                     </button>
 
-                    <button class="btn-secondary reveal-delay-500" type="button">
+                    <button class="btn-secondary" type="button">
                         Explore Features
                         <i class="fa-solid fa-arrow-down"></i>
                     </button>
                 </div>
 
                 <!-- Horizontal Boundary Line -->
-                <hr class="horizontal-line">
+                <hr class="horizontal-line page-fade-in reveal-delay-500">
 
                 <!-- Hero Section Feature Box -->
-                <div class="hero-section-feature-box page-fade-in reveal-delay-300">
-                    <div class="hero-section-features reveal-delay-400">
+                <div class="hero-section-feature-box">
+                    <div class="hero-section-features page-fade-up reveal-delay-400">
                         <div class="hero-feature-heading">Split</div>
                         <div class="hero-section-description">
                             Equal, percentage, custom or item-wise splits.
                         </div>
                     </div>
 
-                    <div class="hero-section-features reveal-delay-400">
+                    <div class="hero-section-features page-fade-up reveal-delay-500">
                         <div class="hero-feature-heading">Simplify</div>
                         <div class="hero-section-description">
                             Find out who owes whom with fewer payments.
                         </div>
                     </div>
 
-                    <div class="hero-section-features reveal-delay-400">
+                    <div class="hero-section-features page-fade-up reveal-delay-600">
                         <div class="hero-feature-heading">Settle</div>
                         <div class="hero-section-description">
                             Pay everything at once or in parts.
@@ -285,7 +283,7 @@
             </div>
 
             <!-- Hero Section Right Box -->
-            <div class="hero-right page-fade-in">
+            <div class="hero-right page-slide-right reveal-delay-300">
 
                 <div class="receipt-wrapper">
                     <div class="receipt">
@@ -383,12 +381,11 @@
             </div>
         </div>
 
-        <!-- Stats Strip Section -->
-        <!-- Stats Strip Section -->
-        <section class="stats-strip-section" id="stats-strip-section">
+        <!-- Stats Strip Section (Whole Section Scroll Reveal) -->
+        <section class="stats-strip-section scroll-reveal scroll-reveal-up" id="stats-strip-section">
 
             <!-- Stats Grid Box -->
-            <div class="stats-grid-box reveal-delay-400 page-fade-up" id="stats-grid-box">
+            <div class="stats-grid-box" id="stats-grid-box">
 
                 <!-- Stats 1st Card -->
                 <div class="stats-card">
@@ -470,8 +467,8 @@
 
         </section>
 
-        <!-- Feature Section -->
-        <section class="core-features-section" id="feature">
+        <!-- Feature Section (Whole Section Scroll Reveal) -->
+        <section class="core-features-section scroll-reveal scroll-reveal-up" id="feature">
             <!-- Top Eyebrow Bar -->
             <div class="cf-top-bar">
                 <div class="cf-eyebrow">
@@ -658,8 +655,7 @@
 
                                 <!-- Center: Interactive Toggle Button -->
                                 <div class="reconcile-center-bridge">
-                                    <button type="button" class="engine-pill-btn" id="toggleCancelHighlightBtn"
-                                        title="Toggle cancelled intermediate chains">
+                                    <button type="button" class="engine-pill-btn" id="toggleCancelHighlightBtn">
                                         <span class="arrow-icon">⚡</span>
                                         <span>AUTO-NET</span>
                                         <span>6 → 2</span>
@@ -824,7 +820,7 @@
                     </div>
 
                     <!-- SPENDING ANALYTICS -->
-                    <div class="cf-panel" data-panel="3" role="tabpanel">
+                    <div class="cf-panel" data-panel="3" role="tabpanel" id="panel-analytics">
                         <div class="cf-panel-topbar">
                             <div class="cf-panel-label">
                                 <span class="cf-num-accent">04</span> — SPENDING ANALYTICS
@@ -951,6 +947,112 @@
                 </div>
             </div>
         </section>
+
+        <!-- The Old Way vs. The Balanced Way Section (Whole Section Scroll Reveal) -->
+        <section class="ovb-stage-section scroll-reveal scroll-reveal-up" id="old-vs-balanced">
+            <!-- Editorial Top Rule -->
+            <div class="ovb-eyebrow-bar">
+                <span><strong>02</strong> / THE OLD WAY VS. THE BALANCED WAY</span>
+                <span>SELECT A STAGE TO COMPARE</span>
+            </div>
+
+            <!-- Asymmetric Header -->
+            <div class="ovb-heading-grid">
+                <h2 class="ovb-main-heading">
+                    The old way vs.<br>
+                    <span>the balanced way.</span>
+                </h2>
+                <p class="ovb-intro-copy">
+                    Walk through five everyday moments where group expenses usually fall apart—and see how
+                    BalanceSplitter keeps the numbers clean.
+                </p>
+            </div>
+
+            <!-- Split Workbench: Left Step Rail + Right Dual-Half Canvas -->
+            <div class="ovb-workbench">
+
+                <!-- Left Navigation Steps -->
+                <div class="step-rail-list" role="tablist" aria-label="Comparison stages">
+                    <button type="button" class="step-rail-btn active" data-step="0" role="tab" aria-selected="true">
+                        <div class="step-rail-left">
+                            <span class="step-idx">01</span>
+                            <span class="step-label">Logging the bill</span>
+                        </div>
+                        <span class="step-chevron">→</span>
+                    </button>
+
+                    <button type="button" class="step-rail-btn" data-step="1" role="tab" aria-selected="false">
+                        <div class="step-rail-left">
+                            <span class="step-idx">02</span>
+                            <span class="step-label">Splitting uneven items</span>
+                        </div>
+                        <span class="step-chevron">→</span>
+                    </button>
+
+                    <button type="button" class="step-rail-btn" data-step="2" role="tab" aria-selected="false">
+                        <div class="step-rail-left">
+                            <span class="step-idx">03</span>
+                            <span class="step-label">Finding receipt proof</span>
+                        </div>
+                        <span class="step-chevron">→</span>
+                    </button>
+
+                    <button type="button" class="step-rail-btn" data-step="3" role="tab" aria-selected="false">
+                        <div class="step-rail-left">
+                            <span class="step-idx">04</span>
+                            <span class="step-label">Simplifying group debts</span>
+                        </div>
+                        <span class="step-chevron">→</span>
+                    </button>
+
+                    <button type="button" class="step-rail-btn" data-step="4" role="tab" aria-selected="false">
+                        <div class="step-rail-left">
+                            <span class="step-idx">05</span>
+                            <span class="step-label">Closing out balances</span>
+                        </div>
+                        <span class="step-chevron">→</span>
+                    </button>
+                </div>
+
+                <!-- Right Dual-Half Comparison Sheet -->
+                <div class="comparison-canvas">
+                    <!-- Left Half: The Old Way -->
+                    <div class="canvas-old-half">
+                        <div>
+                            <div class="half-header">
+                                <span class="half-tag old"><i>✕</i> THE OLD WAY</span>
+                                <span class="half-badge old" id="oldBadge">Chat &amp; Notes</span>
+                            </div>
+
+                            <div class="half-content-fade" id="oldContentArea"></div>
+                        </div>
+
+                        <div class="half-footer">
+                            <span>Friction cost</span>
+                            <strong id="oldFooterStat">~10 mins lost</strong>
+                        </div>
+                    </div>
+
+                    <!-- Right Half: The Balanced Way -->
+                    <div class="canvas-bal-half">
+                        <div>
+                            <div class="half-header">
+                                <span class="half-tag bal">✓ THE BALANCED WAY</span>
+                                <span class="half-badge bal" id="balBadge">BalanceSplitter</span>
+                            </div>
+
+                            <div class="half-content-fade" id="balContentArea"></div>
+                        </div>
+
+                        <div class="half-footer">
+                            <span>✓ Reconciled automatically</span>
+                            <strong id="balFooterStat">0.00 discrepancy</strong>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
     </main>
 
     <footer></footer>
@@ -968,13 +1070,14 @@
         </svg>
     </button>
 
+    <!-- Receipt Split Logic -->
+    <script src="/JS/Pages/LandingPage/LandingPage.js"></script>
+    
+    <!-- JS Links (Inside <body>) -->
+    <script src="/JS/Navbar.js"></script>
+    <script src="/JS/Components/BackToTop.js"></script>
+    <script src="/JS/Components/Scrollbar.js"></script>
+    <script src="/JS/Components/Reveal.js"></script>
 </body>
-<!-- JS Links (Inside <body>) -->
-<script src="/JS/Navbar.js"></script>
-<script src="/JS/Components/BackToTop.js"></script>
-<script src="/JS/Components/Scrollbar.js"></script>
-
-<!-- Receipt Split Logic -->
-<script src="/JS/Pages/LandingPage/LandingPage.js"></script>
 
 </html>
