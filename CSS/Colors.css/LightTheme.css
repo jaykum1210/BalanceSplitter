@@ -1,25 +1,48 @@
-:root{
-    --black : #000000;
-    --white : #FFFFFF;
+:root {
+    /* BASE & MONOCHROME */
+    --black: #000000;
+    --white: #FFFFFF;
+    --charcoal-black-color: #1C1C1E;
+    --slate-gray-color: #4A5568;
 
-    --light-emerald-color : #28b278;
-    --dark-emerald-color : #1d895f;
-    --text-emerald-color : #067A55;
-    --dark-text-emerald-color : #1a422e;
+    /* EMERALD BRAND PALETTE */
+    --light-emerald-color: #28b278;
+    --medium-emerald-color: #289972;
+    --dark-emerald-color: #1d895f;
+    --text-emerald-color: #067A55;
+    --dark-text-emerald-color: #1a422e;
 
-    --light-gray-text: #6E6E6E;
+    /* TEXT COLORS */
     --dark-gray-text: #0D0D0D;
+    --light-gray-text: #6E6E6E;
 
-    --light-border-emerald-color : #59b58c;
+    /* BACKGROUNDS & SURFACES */
+    --background-color: #F5F6F8;
+    --light-gray-background-color: #F6F6F6;
+    --button-light-gray-background: #E8E8E8;
+    --light-gray-track-color: #EFEFEF;
+    --disabled-gray-background-color: #D8D8D8;
+    --subtle-emerald-background-color: rgba(40, 178, 120, 0.03);
 
-    --light-gray-background-color : #F6F6F6;
+    /* TRANSLUCENT & GLASS SURFACES */
+    --opacity-white: rgba(255, 255, 255, 0.9);
+    --subtle-white-background-color: rgba(250, 250, 250, 0.65);
+    --light-opacity-white: rgba(255, 255, 255, 0.25);
 
-    --background-color : #F5F6F8;
-    --button-light-gray-background : #E8E8E8;
+    /* BORDERS & DIVIDERS */
+    --light-border-emerald-color: #59b58c;
+    --medium-light-border-gray-color: #D2D2D2;
+    --medium-border-gray-color: #CFCFCF;
 
-    --opacity-white : rgba(255, 255, 255, 0.9);
+    /* SHADOWS & ELEVATION */
+    --subtle-gray-shadow-color: rgba(13, 13, 13, 0.04);
+    --dark-gray-shadow-color: rgba(28, 31, 36, 0.16);
+    --medium-gray-shadow-color: rgba(13, 13, 13, 0.2);
+    --box-shadows: 0 4px 20px rgba(28, 31, 36, 0.3);
 
-    --box-shadows : 0 4px 20px rgba(28, 31, 36, 0.3);
-
+    /* Emerald Glows & Shadows */
+    --soft-emerald-shadow-color: rgba(6, 122, 85, 0.16);
+    --medium-emerald-shadow-color: rgba(6, 122, 85, 0.22);
+    --emerald-shadow-color: rgba(6, 122, 85, 0.28);
     --box-shadow-hover: 0 8px 32px rgba(16, 185, 129, 1);
 }

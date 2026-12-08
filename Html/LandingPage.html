@@ -106,21 +106,6 @@
 
     <script src="/JS/Components/Reveal.js"></script>
 
-
-    <style>
-        #scroll-progress {
-            position: fixed;
-            top: 0;
-            left: 0;
-            height: 2px;
-            background: var(--black);
-            width: 0%;
-            z-index: 9999;
-            transition:
-                width 0.1s linear,
-                background 0.4s ease;
-        }
-    </style>
 </head>
 
 <body>
@@ -260,12 +245,12 @@
 
                 <!-- Hero Section Button Box -->
                 <div class="hero-button-box page-fade-in reveal-delay-200">
-                    <button class="btn-primary" type="button">
+                    <button class="btn-primary reveal-delay-500" type="button">
                         Get Started
                         <i class="fa-solid fa-arrow-right"></i>
                     </button>
 
-                    <button class="btn-secondary" type="button">
+                    <button class="btn-secondary reveal-delay-500" type="button">
                         Explore Features
                         <i class="fa-solid fa-arrow-down"></i>
                     </button>
@@ -398,7 +383,574 @@
             </div>
         </div>
 
-        
+        <!-- Stats Strip Section -->
+        <!-- Stats Strip Section -->
+        <section class="stats-strip-section" id="stats-strip-section">
+
+            <!-- Stats Grid Box -->
+            <div class="stats-grid-box reveal-delay-400 page-fade-up" id="stats-grid-box">
+
+                <!-- Stats 1st Card -->
+                <div class="stats-card">
+                    <div class="stats-card-number">6</div>
+                    <div class="stats-card-heading">Ways to split expenses</div>
+                    <div class="stats-card-subheading">
+                        Equal · Unequal · Percentage · Shares · Exact · By item
+                    </div>
+                </div>
+
+                <!-- Stats 2nd Card -->
+                <div class="stats-card">
+                    <div class="stats-card-number">5</div>
+                    <div class="stats-card-heading">Made for every kind of group</div>
+                    <div class="stats-card-subheading">
+                        Friends · Roommates · Couples · Trips · Teams
+                    </div>
+                </div>
+
+                <!-- Stats 3rd Card -->
+                <div class="stats-card">
+                    <div class="stats-card-number">2</div>
+                    <div class="stats-card-heading">Ways to settle up</div>
+                    <div class="stats-card-subheading">
+                        Full payments · Partial payments
+                    </div>
+                </div>
+
+                <!-- Stats 4th Card -->
+                <div class="stats-card">
+                    <div class="stats-card-number">1</div>
+                    <div class="stats-card-heading">One shared expense record</div>
+                    <div class="stats-card-subheading">
+                        Everyone sees the same balances and transactions.
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Feature Pill Scroll Bar -->
+            <div class="stats-marquee-strip">
+                <div class="marquee-track">
+
+                    <!-- Set 1 -->
+                    <span class="marquee-label">Everything in one place:</span>
+                    <span class="marquee-item">Equal &amp; Unequal Splits</span>
+                    <span class="marquee-separator">·</span>
+                    <span class="marquee-item">Percentage &amp; Share Splits</span>
+                    <span class="marquee-separator">·</span>
+                    <span class="marquee-item">Item-wise Splitting</span>
+                    <span class="marquee-separator">·</span>
+                    <span class="marquee-item">Group Expense Tracking</span>
+                    <span class="marquee-separator">·</span>
+                    <span class="marquee-item">Automatic Balance Calculation</span>
+                    <span class="marquee-separator">·</span>
+                    <span class="marquee-item">Debt Simplification</span>
+                    <span class="marquee-separator">·</span>
+                    <span class="marquee-item">Full &amp; Partial Settlements</span>
+                    <span class="marquee-separator">|</span>
+
+                    <!-- Set 2 (Exact duplicate for seamless -50% loop) -->
+                    <span class="marquee-label">Everything in one place:</span>
+                    <span class="marquee-item">Equal &amp; Unequal Splits</span>
+                    <span class="marquee-separator">·</span>
+                    <span class="marquee-item">Percentage &amp; Share Splits</span>
+                    <span class="marquee-separator">·</span>
+                    <span class="marquee-item">Item-wise Splitting</span>
+                    <span class="marquee-separator">·</span>
+                    <span class="marquee-item">Group Expense Tracking</span>
+                    <span class="marquee-separator">·</span>
+                    <span class="marquee-item">Automatic Balance Calculation</span>
+                    <span class="marquee-separator">·</span>
+                    <span class="marquee-item">Debt Simplification</span>
+                    <span class="marquee-separator">·</span>
+                    <span class="marquee-item">Full &amp; Partial Settlements</span>
+                    <span class="marquee-separator">|</span>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Feature Section -->
+        <section class="core-features-section" id="feature">
+            <!-- Top Eyebrow Bar -->
+            <div class="cf-top-bar">
+                <div class="cf-eyebrow">
+                    <span>CORE FEATURES</span>
+                </div>
+                <div>CHOOSE A FEATURE TO EXPLORE</div>
+            </div>
+
+            <!-- Section Heading -->
+            <div class="cf-header-grid">
+                <h2 class="cf-main-title">Split it any way you like.</h2>
+                <p class="cf-main-subtitle">
+                    One shared ledger for the details that matter, from the first bill to the final balance.
+                </p>
+            </div>
+
+            <!-- Interactive 2-Column Showcase -->
+            <div class="cf-showcase-grid">
+
+                <!-- Left Column: 4 Interactive Feature Tabs -->
+                <div class="cf-tabs-list" role="tablist" aria-label="Core Features">
+                    <button type="button" class="cf-tab-item active" data-tab="0" role="tab" aria-selected="true">
+                        <div class="cf-tab-header">
+                            <span class="cf-tab-number">01</span>
+                            <span class="cf-tab-title">Flexible splitting modes</span>
+                        </div>
+                        <div class="cf-tab-body">
+                            <p>Equal, exact, percentage, shares or by item — split a restaurant bill line-by-line among
+                                four friends and watch the totals balance to the cent.</p>
+                        </div>
+                    </button>
+
+                    <button type="button" class="cf-tab-item" data-tab="1" role="tab" aria-selected="false">
+                        <div class="cf-tab-header">
+                            <span class="cf-tab-number">02</span>
+                            <span class="cf-tab-title">Smart debt simplification</span>
+                        </div>
+                        <div class="cf-tab-body">
+                            <p>Tangled group debts reduce to the fewest direct transfers, automatically, as expenses
+                                land.</p>
+                        </div>
+                    </button>
+
+                    <button type="button" class="cf-tab-item" data-tab="2" role="tab" aria-selected="false">
+                        <div class="cf-tab-header">
+                            <span class="cf-tab-number">03</span>
+                            <span class="cf-tab-title">Group chat &amp; activity</span>
+                        </div>
+                        <div class="cf-tab-body">
+                            <p>Live expense logs, inline messages and receipt uploads — all in the same place as the
+                                money.</p>
+                        </div>
+                    </button>
+
+                    <button type="button" class="cf-tab-item" data-tab="3" role="tab" aria-selected="false">
+                        <div class="cf-tab-header">
+                            <span class="cf-tab-number">04</span>
+                            <span class="cf-tab-title">Spending analytics</span>
+                        </div>
+                        <div class="cf-tab-body">
+                            <p>Where the group's money actually went — categories, trends and monthly reports.</p>
+                        </div>
+                    </button>
+                </div>
+
+                <!-- Right Column: Smooth Crossfade Preview Card -->
+                <div class="cf-preview-card">
+
+                    <!-- FLEXIBLE SPLITTING MODES -->
+                    <div class="cf-panel active" data-panel="0" role="tabpanel">
+                        <div class="cf-panel-topbar">
+                            <div class="cf-panel-label">
+                                <span class="cf-num-accent">01</span> — FLEXIBLE SPLITTING MODES
+                            </div>
+                            <div class="cf-live-badge">
+                                <span class="cf-live-dot"></span> Interactive preview
+                            </div>
+                        </div>
+
+                        <div class="cf-panel-content">
+                            <div class="split-toolbar">
+                                <div class="split-mode-pills" id="splitModePills">
+                                    <div class="mode-pill-slider" id="modePillSlider"></div>
+                                    <button type="button" class="mode-pill" data-mode="equal">Equal</button>
+                                    <button type="button" class="mode-pill" data-mode="exact">Exact</button>
+                                    <button type="button" class="mode-pill" data-mode="percent">%</button>
+                                    <button type="button" class="mode-pill" data-mode="shares">Shares</button>
+                                    <button type="button" class="mode-pill active" data-mode="item">By Item</button>
+                                </div>
+                                <div class="bill-meta">
+                                    Ichiran Ramen · <strong>$96.40</strong>
+                                </div>
+                            </div>
+
+                            <div class="split-workspace">
+                                <div class="bill-items-box" id="billItemsBox"></div>
+                                <div class="member-cards-stack" id="memberCardsStack"></div>
+                            </div>
+
+                            <div class="split-footer-bar">
+                                <div class="segmented-progress" id="segmentedProgress">
+                                    <span class="seg-fill" style="width: 35%; background: #067A55;"></span>
+                                    <span class="seg-fill" style="width: 29%; background: #1E9E72;"></span>
+                                    <span class="seg-fill" style="width: 20%; background: #64C3A0;"></span>
+                                    <span class="seg-fill" style="width: 16%; background: #B8E5D4;"></span>
+                                </div>
+                                <div class="balanced-status">✓ Balanced to the cent</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SMART DEBT SIMPLIFICATION -->
+                    <div class="cf-panel" data-panel="1" role="tabpanel">
+                        <div class="cf-panel-topbar">
+                            <div class="cf-panel-label">
+                                <span class="cf-num-accent">02</span> — SMART DEBT SIMPLIFICATION
+                            </div>
+                            <div class="cf-live-badge">
+                                <span class="cf-live-dot"></span> Interactive preview
+                            </div>
+                        </div>
+
+                        <div class="cf-panel-content">
+                            <!-- Top Net Balance Summary Strip -->
+                            <div class="net-positions-strip">
+                                <div class="net-user-chip creditor">
+                                    <div class="net-chip-top">
+                                        <span>Maya</span>
+                                        <span class="net-chip-badge">OWED</span>
+                                    </div>
+                                    <div class="net-chip-val pos">+$130.50</div>
+                                </div>
+                                <div class="net-user-chip">
+                                    <div class="net-chip-top">
+                                        <span>Sam</span>
+                                        <span class="net-chip-badge">OWES</span>
+                                    </div>
+                                    <div class="net-chip-val neg">-$86.50</div>
+                                </div>
+                                <div class="net-user-chip">
+                                    <div class="net-chip-top">
+                                        <span>Priya</span>
+                                        <span class="net-chip-badge">OWES</span>
+                                    </div>
+                                    <div class="net-chip-val neg">-$44.00</div>
+                                </div>
+                                <div class="net-user-chip">
+                                    <div class="net-chip-top">
+                                        <span>Leo</span>
+                                        <span class="net-chip-badge">EVEN</span>
+                                    </div>
+                                    <div class="net-chip-val zero">$0.00</div>
+                                </div>
+                            </div>
+
+                            <!-- 3-Column Reconciliation Pipeline -->
+                            <div class="reconcile-pipeline">
+                                <!-- Left: 6 Raw Debts -->
+                                <div class="reconcile-box">
+                                    <div>
+                                        <div class="reconcile-box-head">
+                                            <span>RAW GROUP DEBTS</span>
+                                            <span>6 ENTRIES</span>
+                                        </div>
+                                        <div class="raw-debt-list" id="rawDebtList">
+                                            <div class="raw-debt-item"><span>Sam → Maya</span><span>$29.00</span></div>
+                                            <div class="raw-debt-item is-cancelled"><span>You →
+                                                    Maya</span><span>$38.50</span></div>
+                                            <div class="raw-debt-item is-cancelled"><span>Leo →
+                                                    You</span><span>$38.50</span></div>
+                                            <div class="raw-debt-item is-cancelled"><span>Sam →
+                                                    Leo</span><span>$38.50</span></div>
+                                            <div class="raw-debt-item"><span>Priya → Maya</span><span>$63.00</span>
+                                            </div>
+                                            <div class="raw-debt-item is-cancelled"><span>Sam →
+                                                    Priya</span><span>$19.00</span></div>
+                                        </div>
+                                    </div>
+                                    <div class="reconcile-box-foot">
+                                        <span>Gross volume</span>
+                                        <strong>$226.50</strong>
+                                    </div>
+                                </div>
+
+                                <!-- Center: Interactive Toggle Button -->
+                                <div class="reconcile-center-bridge">
+                                    <button type="button" class="engine-pill-btn" id="toggleCancelHighlightBtn"
+                                        title="Toggle cancelled intermediate chains">
+                                        <span class="arrow-icon">⚡</span>
+                                        <span>AUTO-NET</span>
+                                        <span>6 → 2</span>
+                                    </button>
+                                </div>
+
+                                <!-- Right: 2 Simplified Payouts -->
+                                <div class="reconcile-box optimized-box">
+                                    <div>
+                                        <div class="reconcile-box-head">
+                                            <span class="emerald-text">SIMPLIFIED PAYOUTS</span>
+                                            <span class="emerald-text">2 TRANSFERS</span>
+                                        </div>
+                                        <div class="final-payouts-stack">
+                                            <div class="payout-action-card">
+                                                <div class="payout-route">
+                                                    <span class="payout-names">Sam → Maya</span>
+                                                    <span class="payout-note">Combines 3 paths into 1 payment</span>
+                                                </div>
+                                                <span class="payout-value">$86.50</span>
+                                            </div>
+
+                                            <div class="payout-action-card">
+                                                <div class="payout-route">
+                                                    <span class="payout-names">Priya → Maya</span>
+                                                    <span class="payout-note">Net after Sam's $19 offset</span>
+                                                </div>
+                                                <span class="payout-value">$44.00</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="reconcile-box-foot">
+                                        <span>Net volume moving</span>
+                                        <strong class="emerald-text">$130.50</strong>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Bottom Impact Summary -->
+                            <div class="savings-strip-banner">
+                                <span>4 intermediate transfers eliminated automatically</span>
+                                <strong>-$96.00 less cash moved</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- GROUP CHAT & ACTIVITY -->
+                    <div class="cf-panel" data-panel="2" role="tabpanel">
+                        <div class="cf-panel-topbar">
+                            <div class="cf-panel-label">
+                                <span class="cf-num-accent">03</span> — GROUP CHAT &amp; ACTIVITY
+                            </div>
+                            <div class="cf-live-badge">
+                                <span class="cf-live-dot"></span> Interactive preview
+                            </div>
+                        </div>
+
+                        <div class="cf-panel-content chat-activity-grid">
+                            <div class="activity-feed-col">
+                                <div class="subcol-header">
+                                    <strong>Activity</strong>
+                                    <span class="mono-muted">KYOTO TRIP 2026</span>
+                                </div>
+
+                                <div class="activity-list">
+                                    <div class="activity-item">
+                                        <div class="avatar-circle bg-b">M</div>
+                                        <div class="activity-info">
+                                            <div class="activity-title">Maya added</div>
+                                            <div class="activity-sub">Ryokan, 3 nights</div>
+                                        </div>
+                                        <div class="activity-amount">$540.00</div>
+                                        <div class="activity-time">2m</div>
+                                    </div>
+
+                                    <div class="activity-item">
+                                        <div class="avatar-circle bg-c">L</div>
+                                        <div class="activity-info">
+                                            <div class="activity-title">Leo paid</div>
+                                            <div class="activity-sub">Kaiseki dinner</div>
+                                        </div>
+                                        <div class="activity-amount">$186.00</div>
+                                        <div class="activity-time">1h</div>
+                                    </div>
+
+                                    <div class="activity-item">
+                                        <div class="avatar-circle bg-d">P</div>
+                                        <div class="activity-info">
+                                            <div class="activity-title">Priya paid</div>
+                                            <div class="activity-sub">Kinkaku-ji tickets</div>
+                                        </div>
+                                        <div class="activity-amount">$32.00</div>
+                                        <div class="activity-time">3h</div>
+                                    </div>
+
+                                    <div class="activity-item">
+                                        <div class="avatar-circle bg-a">S</div>
+                                        <div class="activity-info">
+                                            <div class="activity-title">Sam paid</div>
+                                            <div class="activity-sub">Shinkansen</div>
+                                        </div>
+                                        <div class="activity-amount">$87.00</div>
+                                        <div class="activity-time">5h</div>
+                                    </div>
+
+                                    <div class="activity-item">
+                                        <div class="avatar-circle bg-c">L</div>
+                                        <div class="activity-info">
+                                            <div class="activity-title">Leo settled up</div>
+                                            <div class="activity-sub">with Maya</div>
+                                        </div>
+                                        <span class="settled-pill">Settled</span>
+                                        <div class="activity-time">6h</div>
+                                    </div>
+                                </div>
+                                <div class="activity-footer">6 recent updates</div>
+                            </div>
+
+                            <div class="group-chat-col">
+                                <div class="subcol-header">
+                                    <strong>Group chat</strong>
+                                    <span class="cf-live-badge"><span class="cf-live-dot"></span> Preview</span>
+                                </div>
+
+                                <div class="chat-messages-box" id="chatMessagesBox">
+                                    <div class="chat-msg-left">
+                                        <div class="chat-bubble-light">Settling my share tonight — one tap.</div>
+                                        <div class="chat-meta">Leo · 18:42</div>
+                                    </div>
+
+                                    <div class="chat-msg-right">
+                                        <div class="chat-bubble-dark">Uploaded the dinner receipt — split by item.</div>
+                                        <div class="chat-receipt-card">
+                                            <div class="receipt-card-head">
+                                                <span>Receipt · Kaiseki dinner</span>
+                                                <strong>$186.00</strong>
+                                            </div>
+                                            <div class="receipt-card-line"><span>Kaiseki set ×
+                                                    4</span><span>$120.00</span></div>
+                                            <div class="receipt-card-line"><span>Sake pairing</span><span>$42.00</span>
+                                            </div>
+                                            <div class="receipt-card-line"><span>Tea service</span><span>$24.00</span>
+                                            </div>
+                                        </div>
+                                        <div class="chat-meta">You · 18:45</div>
+                                    </div>
+
+                                    <div class="chat-msg-left">
+                                        <div class="chat-bubble-light">Perfect, balances just updated.</div>
+                                        <div class="chat-meta">Maya · 18:47</div>
+                                    </div>
+                                </div>
+
+                                <form class="chat-input-form" id="chatPreviewForm">
+                                    <input type="text" id="chatPreviewInput" placeholder="Write a preview message..."
+                                        autocomplete="off">
+                                    <button type="submit" id="chatSubmitBtn" aria-label="Send message"
+                                        disabled>→</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SPENDING ANALYTICS -->
+                    <div class="cf-panel" data-panel="3" role="tabpanel">
+                        <div class="cf-panel-topbar">
+                            <div class="cf-panel-label">
+                                <span class="cf-num-accent">04</span> — SPENDING ANALYTICS
+                            </div>
+                            <div class="cf-live-badge">
+                                <span class="cf-live-dot"></span> Interactive preview
+                            </div>
+                        </div>
+
+                        <div class="cf-panel-content">
+                            <div class="analytics-kpi-grid">
+                                <div class="kpi-cell">
+                                    <div class="kpi-label" id="kpiMonthLabel">Group spend · March</div>
+                                    <div class="kpi-value" id="kpiTotalSpend">$1,720.00</div>
+                                </div>
+                                <div class="kpi-cell">
+                                    <div class="kpi-label">Your share · monthly avg</div>
+                                    <div class="kpi-value" id="kpiYourShare">$346.67</div>
+                                </div>
+                                <div class="kpi-cell">
+                                    <div class="kpi-label">Top category</div>
+                                    <div class="kpi-value" id="kpiTopCategory">Dining</div>
+                                </div>
+                            </div>
+
+                            <div class="analytics-charts-grid">
+                                <div class="donut-widget">
+                                    <div class="donut-svg-wrap">
+                                        <svg viewBox="0 0 120 120" class="donut-svg">
+                                            <circle class="donut-seg" data-cat="Transit" cx="60" cy="60" r="44"
+                                                fill="transparent" stroke="#CCE7DC" stroke-width="16"
+                                                stroke-dasharray="44.2 276.5" stroke-dashoffset="-232.3"
+                                                transform="rotate(-90 60 60)" />
+                                            <circle class="donut-seg" data-cat="Stays" cx="60" cy="60" r="44"
+                                                fill="transparent" stroke="#53A888" stroke-width="16"
+                                                stroke-dasharray="105.1 276.5" stroke-dashoffset="-127.2"
+                                                transform="rotate(-90 60 60)" />
+                                            <circle class="donut-seg active" data-cat="Dining" cx="60" cy="60" r="44"
+                                                fill="transparent" stroke="#067A55" stroke-width="16"
+                                                stroke-dasharray="127.2 276.5" stroke-dashoffset="0"
+                                                transform="rotate(-90 60 60)" />
+                                        </svg>
+                                        <div class="donut-center-text">
+                                            <strong id="donutCenterValue">$1,720</strong>
+                                            <span id="donutCenterSub">March</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="donut-legend" id="donutLegend">
+                                        <button type="button" class="legend-item active" data-cat="Dining">
+                                            <span class="legend-dot" style="background:#067A55;"></span>
+                                            <div class="legend-text">
+                                                <strong>Dining</strong>
+                                                <span>$791.20</span>
+                                            </div>
+                                            <span class="legend-pct">46%</span>
+                                        </button>
+                                        <button type="button" class="legend-item" data-cat="Stays">
+                                            <span class="legend-dot" style="background:#53A888;"></span>
+                                            <div class="legend-text">
+                                                <strong>Stays</strong>
+                                                <span>$653.60</span>
+                                            </div>
+                                            <span class="legend-pct">38%</span>
+                                        </button>
+                                        <button type="button" class="legend-item" data-cat="Transit">
+                                            <span class="legend-dot" style="background:#CCE7DC;"></span>
+                                            <div class="legend-text">
+                                                <strong>Transit</strong>
+                                                <span>$275.20</span>
+                                            </div>
+                                            <span class="legend-pct">16%</span>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="bar-widget">
+                                    <div class="bar-widget-head">
+                                        <strong>Your share by month</strong>
+                                        <span class="mono-muted">OCT — MAR</span>
+                                    </div>
+                                    <div class="bar-columns" id="monthlyBarColumns">
+                                        <button type="button" class="bar-col" data-month="Oct" data-share="412"
+                                            data-total="1890" data-top="Stays">
+                                            <span class="bar-val">$412</span>
+                                            <div class="bar-fill" style="height: 82%;"></div>
+                                            <span class="bar-lbl">Oct</span>
+                                        </button>
+                                        <button type="button" class="bar-col" data-month="Nov" data-share="298"
+                                            data-total="1410" data-top="Dining">
+                                            <span class="bar-val">$298</span>
+                                            <div class="bar-fill" style="height: 60%;"></div>
+                                            <span class="bar-lbl">Nov</span>
+                                        </button>
+                                        <button type="button" class="bar-col" data-month="Dec" data-share="446"
+                                            data-total="2150" data-top="Stays">
+                                            <span class="bar-val">$446</span>
+                                            <div class="bar-fill" style="height: 92%;"></div>
+                                            <span class="bar-lbl">Dec</span>
+                                        </button>
+                                        <button type="button" class="bar-col" data-month="Jan" data-share="262"
+                                            data-total="1280" data-top="Transit">
+                                            <span class="bar-val">$262</span>
+                                            <div class="bar-fill" style="height: 52%;"></div>
+                                            <span class="bar-lbl">Jan</span>
+                                        </button>
+                                        <button type="button" class="bar-col" data-month="Feb" data-share="304"
+                                            data-total="1520" data-top="Dining">
+                                            <span class="bar-val">$304</span>
+                                            <div class="bar-fill" style="height: 62%;"></div>
+                                            <span class="bar-lbl">Feb</span>
+                                        </button>
+                                        <button type="button" class="bar-col active" data-month="March" data-share="358"
+                                            data-total="1720" data-top="Dining">
+                                            <span class="bar-val">$358</span>
+                                            <div class="bar-fill" style="height: 74%;"></div>
+                                            <span class="bar-lbl">Mar</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
     </main>
 
     <footer></footer>
@@ -416,13 +968,13 @@
         </svg>
     </button>
 
-    <!-- JS Links (Inside <body>) -->
-    <script src="/JS/Navbar.js"></script>
-    <script src="/JS/Components/BackToTop.js"></script>
-    <script src="/JS/Components/Scrollbar.js"></script>
-
-    <!-- Receipt Split Logic -->
-    <script src="/JS/Pages/LandingPage/LandingPage.js"></script>
 </body>
+<!-- JS Links (Inside <body>) -->
+<script src="/JS/Navbar.js"></script>
+<script src="/JS/Components/BackToTop.js"></script>
+<script src="/JS/Components/Scrollbar.js"></script>
+
+<!-- Receipt Split Logic -->
+<script src="/JS/Pages/LandingPage/LandingPage.js"></script>
 
 </html>
