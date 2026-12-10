@@ -54,4 +54,12 @@
     --warm-paper-background-color: #F6F5F2;
     --muted-subtitle-text: #999999;
     --subtle-hairline-divider: rgba(0, 0, 0, 0.08);
+
+    /* HOW IT WORKS SECTION TOKENS */
+    --hiw-border-hairline: #e4e8e5;
+    --hiw-pill-muted: #d5dbd7;
+    --hiw-avatar-charcoal: #3b423e;
+    --hiw-avatar-sage: #74847b;
+    --hiw-avatar-terracotta: #9b5b3c;
+    --hiw-avatar-obsidian: #1e2421;
 }

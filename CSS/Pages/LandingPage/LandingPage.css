@@ -4371,3 +4371,292 @@ main {
         border-bottom: 1px dashed var(--medium-border-gray-color);
     }
 }
+
+/* HOW IT WORKS SECTION */
+#how-it-works *,
+#how-it-works *::before,
+#how-it-works *::after {
+    box-sizing: border-box;
+}
+
+/* 4-Column Grid with Top & Vertical Hairline Borders */
+#how-it-works .hiw-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    width: 100%;
+    border-top: 1px solid var(--hiw-border-hairline);
+}
+
+#how-it-works .hiw-col {
+    min-width: 0;
+    padding: 2.25rem 1.5rem 1.5rem;
+    border-right: 1px solid var(--hiw-border-hairline);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 2rem;
+}
+
+#how-it-works .hiw-col:first-child {
+    padding-left: 0;
+}
+
+#how-it-works .hiw-col:last-child {
+    border-right: none;
+    padding-right: 0;
+}
+
+/* Step Number & Icon Row */
+#how-it-works .hiw-col-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.35rem;
+}
+
+#how-it-works .hiw-step-num {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text-emerald-color);
+}
+
+#how-it-works .hiw-col-icon {
+    font-size: 0.92rem;
+    color: var(--light-gray-text);
+}
+
+#how-it-works .hiw-col h3 {
+    font-size: 1.15rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    color: var(--dark-gray-text);
+    margin: 0 0 0.7rem 0;
+}
+
+#how-it-works .hiw-col p {
+    font-size: 0.9rem;
+    line-height: 1.62;
+    color: var(--slate-gray-color);
+    margin: 0;
+}
+
+/* Bottom Rounded UI Preview Cards */
+#how-it-works .hiw-widget {
+    width: 100%;
+    min-width: 0;
+    background: var(--white);
+    border: 1px solid var(--hiw-border-hairline);
+    border-radius: 16px;
+    padding: 1.15rem 1.2rem;
+}
+
+/* Widget 01: Group Avatars */
+#how-it-works .w-avatars {
+    display: flex;
+    align-items: center;
+    margin-bottom: 0.85rem;
+}
+
+#how-it-works .w-av {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 2px solid var(--white);
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--white);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: -8px;
+    flex-shrink: 0;
+}
+
+#how-it-works .w-av:first-child {
+    margin-left: 0;
+}
+
+#how-it-works .w-av.c1 { background: var(--hiw-avatar-charcoal); }
+#how-it-works .w-av.c2 { background: var(--hiw-avatar-sage); }
+#how-it-works .w-av.c3 { background: var(--hiw-avatar-terracotta); }
+#how-it-works .w-av.c4 { background: var(--hiw-avatar-obsidian); }
+
+#how-it-works .w-group-title {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--dark-gray-text);
+    margin-bottom: 0.2rem;
+}
+
+#how-it-works .w-group-sub {
+    font-size: 0.75rem;
+    color: var(--light-gray-text);
+}
+
+/* Widget 02: Bill Line Items */
+#how-it-works .w-bill-widget {
+    padding: 0;
+    overflow: hidden;
+}
+
+#how-it-works .w-bill-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.85rem 1.1rem;
+    font-size: 0.82rem;
+}
+
+#how-it-works .w-bill-row + .w-bill-row {
+    border-top: 1px solid var(--hiw-border-hairline);
+}
+
+#how-it-works .w-bill-left {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--dark-gray-text);
+    font-weight: 500;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+#how-it-works .w-bill-left i {
+    color: var(--light-gray-text);
+    font-size: 0.82rem;
+    flex-shrink: 0;
+}
+
+#how-it-works .w-bill-amt {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--dark-gray-text);
+    flex-shrink: 0;
+}
+
+/* Widget 03: Debt Reduction Bar */
+#how-it-works .w-net-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.78rem;
+    margin-bottom: 0.9rem;
+}
+
+#how-it-works .w-net-muted {
+    color: var(--light-gray-text);
+}
+
+#how-it-works .w-net-emerald {
+    color: var(--text-emerald-color);
+    font-weight: 700;
+}
+
+#how-it-works .w-net-bars {
+    display: grid;
+    gap: 0.45rem;
+}
+
+#how-it-works .w-segments {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 0.35rem;
+}
+
+#how-it-works .w-seg {
+    height: 5px;
+    border-radius: 999px;
+    background: var(--hiw-pill-muted);
+}
+
+#how-it-works .w-payout-bars {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.35rem;
+}
+
+#how-it-works .w-payout-bar {
+    height: 5px;
+    border-radius: 999px;
+    background: var(--text-emerald-color);
+}
+
+/* Widget 04: Settle Button */
+#how-it-works .w-owe-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.9rem;
+}
+
+#how-it-works .w-owe-label {
+    font-size: 0.8rem;
+    color: var(--slate-gray-color);
+}
+
+#how-it-works .w-owe-val {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--danger-red-color);
+}
+
+#how-it-works .w-settle-btn {
+    width: 100%;
+    background: var(--charcoal-black-color);
+    color: var(--white);
+    border: none;
+    border-radius: 999px;
+    padding: 0.72rem 1rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1024px) {
+    #how-it-works .hiw-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    #how-it-works .hiw-col:nth-child(2) {
+        border-right: none;
+        padding-right: 0;
+    }
+
+    #how-it-works .hiw-col:nth-child(1),
+    #how-it-works .hiw-col:nth-child(2) {
+        border-bottom: 1px solid var(--hiw-border-hairline);
+    }
+
+    #how-it-works .hiw-col:nth-child(3) {
+        padding-left: 0;
+    }
+}
+
+@media (max-width: 720px) {
+    #how-it-works .hiw-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    #how-it-works .hiw-col {
+        border-right: none;
+        border-bottom: 1px solid var(--hiw-border-hairline);
+        padding: 1.85rem 0;
+    }
+
+    #how-it-works .hiw-col:last-child {
+        border-bottom: none;
+    }
+}

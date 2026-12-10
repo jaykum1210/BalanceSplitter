@@ -10,10 +10,10 @@ const items = {
 
 /* Group Members & Ordered Items */
 const members = [
-    { name: 'JAY', prefix: ' · YOU', isPayer: false, ordered: ['baati', 'lassi', 'chai'] },
-    { name: 'TANMAY', prefix: '', isPayer: false, ordered: ['baati', 'lassi', 'chai'] },
-    { name: 'RAHUL', prefix: '', isPayer: false, ordered: ['baati', 'lassi', 'chai'] },
-    { name: 'RIYANSHI', prefix: ' · PAID', isPayer: true, ordered: ['baati', 'chai'] }
+    { name: 'JOHN', prefix: ' · YOU', isPayer: false, ordered: ['baati', 'lassi', 'chai'] },
+    { name: 'ALEX', prefix: '', isPayer: false, ordered: ['baati', 'lassi', 'chai'] },
+    { name: 'LIAM', prefix: '', isPayer: false, ordered: ['baati', 'lassi', 'chai'] },
+    { name: 'MAYA', prefix: ' · PAID', isPayer: true, ordered: ['baati', 'chai'] }
 ];
 
 /* Receipt DOM References */
@@ -130,15 +130,15 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     // 2. SCREEN 01: INTERACTIVE SPLIT MODES
-    const assigneesCycle = ["Alex", "Maya", "Leo", "Priya", "Everyone"];
+    const assigneesCycle = ["Alex", "Maya", "Liam", "John", "Everyone"];
 
     /* Sample Bill Line Items */
     const billItems = [
         { name: "Tonkotsu ramen", assignee: "Alex", price: 24.00 },
         { name: "Gyoza — shared", assignee: "Everyone", price: 12.00 },
         { name: "Karaage chicken", assignee: "Maya", price: 18.40 },
-        { name: "Matcha parfait", assignee: "Leo", price: 9.80 },
-        { name: "Extra noodles", assignee: "Priya", price: 6.20 },
+        { name: "Matcha parfait", assignee: "Liam", price: 9.80 },
+        { name: "Extra noodles", assignee: "John", price: 6.20 },
         { name: "Green tea", assignee: "Everyone", price: 26.00 }
     ];
 
@@ -146,8 +146,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const baseMembers = [
         { name: "Alex", avatar: "A", bg: "bg-a" },
         { name: "Maya", avatar: "M", bg: "bg-b" },
-        { name: "Leo", avatar: "L", bg: "bg-c" },
-        { name: "Priya", avatar: "P", bg: "bg-d" }
+        { name: "Liam", avatar: "L", bg: "bg-c" },
+        { name: "John", avatar: "J", bg: "bg-d" }
     ];
 
     /* Preset Calculation Modes (Equal, Exact, Percent, Shares) */
@@ -186,15 +186,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
     /* Calculate Per-Member Totals in Itemized Mode */
     function calculateByItem() {
-        const totals = { Alex: 0, Maya: 0, Leo: 0, Priya: 0 };
+        const totals = { Alex: 0, Maya: 0, Liam: 0, John: 0 };
 
         billItems.forEach((item) => {
             if (item.assignee === "Everyone") {
                 const split = item.price / 4;
                 totals.Alex += split;
                 totals.Maya += split;
-                totals.Leo += split;
-                totals.Priya += split;
+                totals.Liam += split;
+                totals.John += split;
             } else if (totals[item.assignee] !== undefined) {
                 totals[item.assignee] += item.price;
             }
@@ -418,9 +418,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const ovbSection = document.getElementById("old-vs-balanced");
     if (!ovbSection) return;
 
-    // =========================================================================
     // 1. COMPARISON STAGE DATA (5 Stages: Old Way vs. The Balanced Way)
-    // =========================================================================
     const stages = [
         {
             oldBadge: "Chat & Notes",
@@ -438,7 +436,7 @@ document.addEventListener("DOMContentLoaded", () => {
             balDesc: "Payer, participants, split rule, and timestamp are recorded in one clean ledger entry that syncs across the whole group.",
             balLines: [
                 { left: "Kaiseki Dinner", right: "$186.00" },
-                { left: "Paid by Leo", right: "4 members" },
+                { left: "Paid by Liam", right: "4 members" },
                 { left: "Ledger State", right: "Synced · Live", ok: true }
             ],
             balStat: "Logged in 8 seconds"
@@ -460,7 +458,7 @@ document.addEventListener("DOMContentLoaded", () => {
             balLines: [
                 { left: "Alex (Ramen + shared)", right: "$33.50" },
                 { left: "Maya (Karaage + shared)", right: "$27.90" },
-                { left: "Leo & Priya", right: "$35.00", ok: true }
+                { left: "Liam & John", right: "$35.00", ok: true }
             ],
             balStat: "Balanced to $0.00"
         },
@@ -488,9 +486,9 @@ document.addEventListener("DOMContentLoaded", () => {
         {
             oldBadge: "6 Circular IOUs",
             oldTitle: "Everyone paying everyone else back and forth",
-            oldDesc: "Sam owes Maya, You owe Maya, Leo owes You, Sam owes Leo—six separate transfers moving the same money twice.",
+            oldDesc: "John owes Maya, You owe Maya, Liam owes You, John owes Liam—six separate transfers moving the same money twice.",
             oldLines: [
-                { left: "Sam → Maya → Leo", right: "6 transfers" },
+                { left: "John → Maya → Liam", right: "6 transfers" },
                 { left: "Total cash moved", right: "$226.50", err: true },
                 { left: "Redundant churn", right: "+$96.00 extra", err: true }
             ],
@@ -500,8 +498,8 @@ document.addEventListener("DOMContentLoaded", () => {
             balTitle: "Debt simplification collapses tangled chains",
             balDesc: "BalanceSplitter nets overlapping balances automatically so the entire group settles in the fewest direct payouts.",
             balLines: [
-                { left: "Sam → Maya (Direct)", right: "$86.50" },
-                { left: "Priya → Maya (Direct)", right: "$44.00" },
+                { left: "John → Maya (Direct)", right: "$86.50" },
+                { left: "Alex → Maya (Direct)", right: "$44.00" },
                 { left: "Transfers saved", right: "6 → 2 payouts", ok: true }
             ],
             balStat: "-$96.00 cash churn"
@@ -529,9 +527,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     ];
 
-    // =========================================================================
     // 2. DOM ELEMENT REFERENCES
-    // =========================================================================
     const railBtns = ovbSection.querySelectorAll(".step-rail-btn");
     const oldBadge = document.getElementById("oldBadge");
     const balBadge = document.getElementById("balBadge");
@@ -540,9 +536,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const oldFooterStat = document.getElementById("oldFooterStat");
     const balFooterStat = document.getElementById("balFooterStat");
 
-    // =========================================================================
     // 3. RENDER FUNCTION (Updates Both Halves of the Comparison Canvas)
-    // =========================================================================
     function renderStage(index) {
         const s = stages[index];
         if (!s || !oldContentArea || !balContentArea) return;
@@ -589,9 +583,7 @@ document.addEventListener("DOMContentLoaded", () => {
         `;
     }
 
-    // =========================================================================
     // 4. EVENT LISTENERS & INITIALIZATION
-    // =========================================================================
     railBtns.forEach((btn) => {
         btn.addEventListener("click", () => {
             // Reset active state and ARIA attributes across all step tabs
