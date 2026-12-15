@@ -1,4 +1,3 @@
-
 document.addEventListener("DOMContentLoaded", () => {
 
     const progressBar = document.getElementById("scroll-progress");

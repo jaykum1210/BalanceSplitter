@@ -1,4 +1,3 @@
-
 document.addEventListener("DOMContentLoaded", () => {
 
     const ringProgress = document.getElementById("ringProgress");

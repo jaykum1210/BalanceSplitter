@@ -602,3 +602,41 @@ document.addEventListener("DOMContentLoaded", () => {
     // Render stage 01 ("Logging the bill") by default on page load
     renderStage(0);
 });
+
+/* ==========================================================================
+   04 / USE CASES SECTION INTERACTION
+   - First item (01 Roommates) is open by default on load
+   - Clicking any item closes the first and all other items, opening only the clicked one
+   ========================================================================== */
+(() => {
+    const ucItems = document.querySelectorAll("#use-cases .uc-item");
+    if (!ucItems.length) return;
+
+    const setItemState = (item, isOpen) => {
+        item.classList.toggle("active", isOpen);
+        const trigger = item.querySelector(".uc-item-trigger");
+        const arrow = item.querySelector(".uc-item-arrow");
+        if (trigger) trigger.setAttribute("aria-expanded", isOpen ? "true" : "false");
+        if (arrow) arrow.textContent = isOpen ? "→" : "↗";
+    };
+
+    // Open only the first item by default
+    ucItems.forEach((item, index) => setItemState(item, index === 0));
+
+    ucItems.forEach((item) => {
+        const trigger = item.querySelector(".uc-item-trigger");
+        if (!trigger) return;
+
+        trigger.addEventListener("click", () => {
+            const isCurrentlyOpen = item.classList.contains("active");
+
+            // Close all items (including the first item)
+            ucItems.forEach((otherItem) => setItemState(otherItem, false));
+
+            // Open the clicked item if it wasn't already open
+            if (!isCurrentlyOpen) {
+                setItemState(item, true);
+            }
+        });
+    });
+})();

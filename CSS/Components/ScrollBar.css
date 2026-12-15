@@ -1,14 +1,7 @@
 @import url(/CSS/Colors.css/LightTheme.css);
-/* =========================================
-   TOP SCROLL PROGRESS BAR
-========================================= */
 
-/* =========================================
-   TOP SCROLL PROGRESS BAR
-========================================= */
-
-/* LIGHT THEME */
-
+/* TOP SCROLL PROGRESS BAR */
+/* Light Theme */
 #scroll-progress {
     position: fixed !important;
     top: 0;
@@ -19,33 +12,30 @@
 
     background: linear-gradient(
         90deg,
-        #28b278 0%,
-        #1d895f 35%,
-        #067A55 70%,
-        #1a422e 100%
+        var(--brand-accent) 0%,
+        var(--brand-primary-hover) 35%,
+        var(--brand-primary) 70%,
+        var(--brand-primary-dark) 100%
     ) !important;
 
     z-index: 99999;
     pointer-events: none;
 }
 
-
-/* DARK THEME */
-
+/* Dark Theme */
 [data-theme="dark"] #scroll-progress {
     background: linear-gradient(
         90deg,
-        #28b278 0%,
-        #1d895f 35%,
-        #067A55 70%,
-        #1a422e 100%
+        var(--brand-accent) 0%,
+        var(--brand-primary-hover) 35%,
+        var(--brand-primary) 70%,
+        var(--brand-primary-dark) 100%
     ) !important;
 }
 
-/* =========================================
-   RESPONSIVE DESIGN
-========================================= */
+/* RESPONSIVE DESIGN */
 
+/* Portrait Tablets & Large Phones (max-width: 768px) */
 @media (max-width: 768px) {
     .back-top {
         right: 24px;
@@ -60,25 +50,31 @@
     }
 }
 
+/* Standard & Small Smartphones (max-width: 480px) */
 @media (max-width: 480px) {
+    #scroll-progress {
+        height: 2.5px;
+    }
+
     .back-top {
         right: 18px;
         bottom: 18px;
         width: 42px;
         height: 42px;
     }
+
+    .back-top-arrow {
+        width: 14px;
+        height: 14px;
+    }
 }
 
-
-/* =========================================
-   REDUCED MOTION ACCESSIBILITY
-========================================= */
-
+/* REDUCED MOTION ACCESSIBILITY */
 @media (prefers-reduced-motion: reduce) {
     .back-top,
     .back-top.visible,
     .ring-progress,
     #scroll-progress {
-        transition: none;
+        transition: none !important;
     }
 }

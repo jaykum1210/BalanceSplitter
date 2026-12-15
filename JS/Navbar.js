@@ -1,47 +1,32 @@
 // ELEMENTS
+const hamburgerButton = document.getElementById("hamburger-button");
 
-const hamburgerButton =
-    document.getElementById("hamburger-button");
+const menuContent = document.getElementById("header-menu-content");
 
-const menuContent =
-    document.getElementById("header-menu-content");
+const menuOverlay = document.getElementById("menu-overlay");
 
-const menuOverlay =
-    document.getElementById("menu-overlay");
+const headerRightBox = document.getElementById("header-right-box");
 
-const headerRightBox =
-    document.getElementById("header-right-box");
+const visibleActions = document.getElementById("header-visible-actions");
 
-const visibleActions =
-    document.getElementById("header-visible-actions");
+const menuFooter = document.getElementById("menu-footer");
 
-const menuFooter =
-    document.getElementById("menu-footer");
-
-const originalElements =
-    document.getElementById("header-buttons");
+const originalElements = document.getElementById("header-buttons");
 
 
 // ORIGINAL ELEMENTS
+const themeSwitch = originalElements.querySelector(".switch");
 
-const themeSwitch =
-    originalElements.querySelector(".switch");
+const loginBox = originalElements.querySelector(".header-login-box");
 
-const loginBox =
-    originalElements.querySelector(".header-login-box");
-
-const getStartedBox =
-    originalElements.querySelector(".header-get-started-box");
+const getStartedBox = originalElements.querySelector(".header-get-started-box");
 
 
 // NAVIGATION LINKS
-
-const menuLinks =
-    document.querySelectorAll("#header-nav .nav-links");
+const menuLinks = document.querySelectorAll("#header-nav .nav-links");
 
 
 // BREAKPOINTS
-
 const TABLET_BREAKPOINT = 1100;
 const MOBILE_BREAKPOINT = 650;
 const SMALL_MOBILE_BREAKPOINT = 300;
@@ -50,7 +35,6 @@ let currentLayout = "";
 
 
 // OPEN MENU
-
 function openMenu() {
 
     menuContent.classList.add("active");
@@ -67,9 +51,7 @@ function openMenu() {
 
 }
 
-
 // CLOSE MENU
-
 function closeMenu() {
 
     menuContent.classList.remove("active");
@@ -88,8 +70,6 @@ function closeMenu() {
 
 
 // UPDATE HEADER LAYOUT
-
-
 function updateHeaderLayout() {
 
     const width = window.innerWidth;
@@ -120,41 +100,32 @@ function updateHeaderLayout() {
 
     // DESKTOP: Everything in header
     if (newLayout === "desktop") {
-
         headerRightBox.appendChild(themeSwitch);
         headerRightBox.appendChild(loginBox);
         headerRightBox.appendChild(getStartedBox);
-
     }
 
     // TABLET: Everything inside hamburger
     else if (newLayout === "tablet") {
-
         menuFooter.appendChild(themeSwitch);
         menuFooter.appendChild(loginBox);
         menuFooter.appendChild(getStartedBox);
-
     }
 
     // MOBILE: Login visible, remaining actions in hamburger
     else if (newLayout === "mobile") {
 
         // visibleActions.appendChild(loginBox);
-
         menuFooter.appendChild(themeSwitch);
         menuFooter.appendChild(loginBox);
-
         menuFooter.appendChild(getStartedBox);
-
     }
 
     // SMALL MOBILE: Only logo icon and hamburger visible
     else {
-
         menuFooter.appendChild(themeSwitch);
         menuFooter.appendChild(loginBox);
         menuFooter.appendChild(getStartedBox);
-
     }
 
 }
@@ -164,33 +135,24 @@ function updateHeaderLayout() {
 
 hamburgerButton.addEventListener("click", function () {
 
-    const isOpen =
-        menuContent.classList.contains("active");
+    const isOpen = menuContent.classList.contains("active");
 
     if (isOpen) {
-
         closeMenu();
-
     } else {
-
         openMenu();
-
     }
 
 });
 
 
 // CLOSE WHEN CLICKING OVERLAY
-
 menuOverlay.addEventListener("click", closeMenu);
 
 
 // CLOSE WHEN CLICKING NAVIGATION LINKS
-
 menuLinks.forEach(function (link) {
-
     link.addEventListener("click", closeMenu);
-
 });
 
 
@@ -206,23 +168,18 @@ document.querySelectorAll(
 
 
 // CLOSE WITH ESCAPE KEY
-
 document.addEventListener("keydown", function (event) {
 
     if (event.key === "Escape") {
-
         closeMenu();
-
     }
 
 });
 
 
 // UPDATE LAYOUT ON WINDOW RESIZE
-
 window.addEventListener("resize", updateHeaderLayout);
 
 
 // INITIALIZE HEADER
-
 updateHeaderLayout();
