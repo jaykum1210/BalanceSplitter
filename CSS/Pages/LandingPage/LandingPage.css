@@ -2585,6 +2585,307 @@ main {
     margin: 0;
 }
 
+/* FAQ SECTION */
+#faq.faq-section {
+    width: 100%;
+    max-width: 1320px;
+    margin: 0 auto;
+    padding-bottom: clamp(4rem, 7vw, 6.5rem);
+    font-family: var(--font-sans);
+    color: var(--text-primary);
+}
+
+/* Full-Width Top Eyebrow Bar */
+#faq.faq-section .faq-top-eyebrow {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    padding-top: 20px;
+    border-top: 1.5px solid var(--text-primary);
+    margin-bottom: 2.75rem;
+}
+
+#faq.faq-section .faq-top-eyebrow strong {
+    color: var(--text-brand);
+    font-weight: 700;
+}
+
+/* 2-Column Editorial Split Layout */
+#faq.faq-section .faq-split-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: start;
+    width: 100%;
+}
+
+/* Left Column — Fixed / Sticky While Scrolling Section */
+#faq.faq-section .faq-left-col {
+    min-width: 0;
+    position: -webkit-sticky;
+    position: sticky;
+    top: 96px;
+    align-self: start;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+#faq.faq-section .faq-main-heading {
+    font-size: clamp(2.35rem, 4.1vw, 3.6rem);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1.05;
+    color: var(--text-primary);
+    margin: 0 0 1.25rem 0;
+}
+
+#faq.faq-section .faq-green-text {
+    color: var(--text-brand);
+}
+
+#faq.faq-section .faq-intro-copy {
+    font-size: 0.98rem;
+    line-height: 1.62;
+    color: var(--color-slate);
+    max-width: 350px;
+    margin: 0;
+}
+
+/* Left Column Minimal Contact Box */
+#faq.faq-section .faq-contact-box {
+    max-width: 350px;
+    padding: 18px 0 0 0;
+    border-top: 1.5px solid var(--color-charcoal);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#faq.faq-section .faq-contact-header {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+#faq.faq-section .faq-contact-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--brand-primary);
+}
+
+#faq.faq-section .faq-contact-label {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-brand);
+}
+
+#faq.faq-section .faq-contact-text {
+    font-size: 0.88rem;
+    line-height: 1.5;
+    color: var(--text-secondary);
+    margin: 0;
+}
+
+#faq.faq-section .faq-contact-mail {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 14px;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-default);
+    border-radius: 10px;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    text-decoration: none;
+    word-break: break-all;
+}
+
+#faq.faq-section .faq-contact-arrow {
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--text-brand);
+    line-height: 1;
+}
+
+/* Right Column: Compact Editorial Hairline FAQ Boxes */
+#faq.faq-section .faq-container {
+    width: 100%;
+    border-top: 1.5px solid var(--color-charcoal);
+}
+
+#faq.faq-section .faq-item {
+    position: relative;
+    background: transparent;
+    border-radius: 0;
+    margin-bottom: 0;
+    box-shadow: none;
+    border-bottom: 1px solid var(--border-strong);
+    overflow: hidden;
+}
+
+#faq.faq-section .faq-item::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background-color: var(--brand-primary);
+    opacity: 0;
+    transition: opacity 0.25s ease;
+}
+
+#faq.faq-section .faq-item:last-child {
+    border-bottom: 1.5px solid var(--color-charcoal);
+}
+
+#faq.faq-section .faq-item.active {
+    background-color: var(--bg-brand-whisper);
+    padding-left: 14px;
+    padding-right: 12px;
+}
+
+#faq.faq-section .faq-item.active::before {
+    opacity: 1;
+}
+
+/* Clickable Header Button */
+#faq.faq-section .faq-question {
+    width: 100%;
+    background: none;
+    border: none;
+    padding: 1.15rem 0;
+    text-align: left;
+    font-family: inherit;
+    color: var(--text-primary);
+    cursor: pointer;
+    display: grid;
+    grid-template-columns: 32px minmax(0, 1fr) 24px;
+    align-items: center;
+    gap: 0.75rem;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color 0.2s ease;
+}
+
+#faq.faq-section .faq-index {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--text-secondary);
+}
+
+#faq.faq-section .faq-item.active .faq-index {
+    color: var(--text-brand);
+    font-weight: 700;
+}
+
+#faq.faq-section .faq-question-text {
+    font-size: clamp(0.98rem, 1.35vw, 1.12rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.3;
+    color: var(--text-primary);
+}
+
+#faq.faq-section .faq-item.active .faq-question-text {
+    color: var(--text-brand);
+}
+
+/* 2 Horizontal Lines Rotating into 'X' — Transparent Background */
+#faq.faq-section .icon {
+    position: relative;
+    width: 24px;
+    height: 24px;
+    background: transparent;
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: 0;
+}
+
+#faq.faq-section .icon span {
+    position: absolute;
+    width: 14px;
+    height: 1.5px;
+    background-color: var(--text-primary);
+    border-radius: 2px;
+    transition: transform 0.3s ease;
+    transition-duration: 0.3s !important;
+}
+
+#faq.faq-section .icon span:nth-child(1) {
+    transform: translateY(-2.5px);
+}
+
+#faq.faq-section .icon span:nth-child(2) {
+    transform: translateY(2.5px);
+}
+
+#faq.faq-section .faq-item.active .icon span {
+    background-color: var(--brand-primary);
+}
+
+#faq.faq-section .faq-item.active .icon span:nth-child(1) {
+    transform: translateY(0) rotate(45deg);
+}
+
+#faq.faq-section .faq-item.active .icon span:nth-child(2) {
+    transform: translateY(0) rotate(-45deg);
+}
+
+/* Smooth Height Transition using CSS Grid */
+#faq.faq-section .faq-answer-wrapper {
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease, opacity 0.28s ease;
+    transition-duration: 0.35s, 0.28s !important;
+}
+
+#faq.faq-section .faq-item.active .faq-answer-wrapper {
+    opacity: 1;
+}
+
+#faq.faq-section .faq-answer {
+    overflow: hidden;
+}
+
+#faq.faq-section .faq-answer p {
+    margin: 0;
+    padding: 0 20px 1.15rem 44px;
+    font-size: 0.87rem;
+    color: var(--color-slate);
+    line-height: 1.55;
+}
+
+#faq.faq-section .faq-answer p strong {
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+#faq.faq-section .faq-answer p a {
+    color: var(--text-brand);
+    font-weight: 600;
+    text-decoration: none;
+}
+
 
 /* ==========================================================================
    ==========================================================================
@@ -2854,6 +3155,49 @@ main {
         grid-template-columns: minmax(0, 1fr);
         gap: 2.5rem;
     }
+    
+    /* --- FAQ SECTION --- */
+    #faq.faq-section {
+        padding-top: 3.5rem;
+        padding-bottom: 4.5rem;
+    }
+
+    #faq.faq-section .faq-split-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 2.25rem;
+    }
+
+    #faq.faq-section .faq-left-col {
+        position: static;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: flex-end;
+        flex-wrap: wrap;
+        gap: 1.5rem;
+    }
+
+    #faq.faq-section .faq-main-heading {
+        font-size: clamp(2.1rem, 4.4vw, 2.85rem);
+    }
+
+    #faq.faq-section .faq-contact-box {
+        max-width: 340px;
+    }
+
+    #faq.faq-section .faq-answer-wrapper {
+        max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease, opacity 0.28s ease;
+    }
+
+    #faq.faq-section .faq-item.active .faq-answer-wrapper {
+        opacity: 1;
+    }
+
+    #faq.faq-section .faq-answer {
+        overflow: hidden;
+    }
 }
 
 /* TABLET (max-width: 900px) */
@@ -3054,6 +3398,22 @@ main {
 
     .stamp-sub {
         font-size: 5px;
+    }
+
+    /* --- FAQ SECTION --- */
+    #faq.faq-section .faq-top-eyebrow {
+        padding-top: 16px;
+        font-size: 0.68rem;
+        margin-bottom: 2.25rem;
+    }
+
+    #faq.faq-section .faq-main-heading {
+        font-size: clamp(1.95rem, 4.2vw, 2.45rem);
+        margin-bottom: 0.9rem;
+    }
+
+    #faq.faq-section .faq-intro-copy {
+        font-size: 0.9rem;
     }
 }
 
@@ -3709,6 +4069,51 @@ main {
 
     #use-cases .uc-item-body {
         padding-left: 32px;
+    }
+
+    /* --- FAQ SECTION --- */
+    #faq.faq-section {
+        padding-top: 3rem;
+        padding-bottom: 4rem;
+    }
+
+    #faq.faq-section .faq-top-eyebrow {
+        padding-top: 14px;
+        font-size: 0.66rem;
+        margin-bottom: 2rem;
+    }
+
+    #faq.faq-section .faq-left-col {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.35rem;
+    }
+
+    #faq.faq-section .faq-main-heading {
+        font-size: clamp(1.85rem, 6vw, 2.25rem);
+    }
+
+    #faq.faq-section .faq-intro-copy {
+        max-width: 100%;
+        font-size: 0.88rem;
+    }
+
+    #faq.faq-section .faq-contact-box {
+        max-width: 100%;
+        width: 100%;
+        padding-top: 16px;
+    }
+
+    #faq.faq-section .faq-question {
+        display: grid;
+        grid-template-columns: 28px minmax(0, 1fr) 22px;
+        padding: 1rem 0;
+        gap: 0.65rem;
+    }
+
+    #faq.faq-section .faq-answer p {
+        padding: 0 0 1rem 38px;
+        font-size: 0.84rem;
     }
 }
 
@@ -4366,5 +4771,106 @@ main {
 
     #use-cases .uc-item-desc {
         font-size: 0.84rem;
+    }
+
+    /* --- FAQ SECTION --- */
+    #faq.faq-section {
+        padding-top: 2.5rem;
+        padding-bottom: 3.25rem;
+    }
+
+    #faq.faq-section .faq-top-eyebrow {
+        padding-top: 10px;
+        font-size: 0.6rem;
+        letter-spacing: 0.1em;
+        margin-bottom: 1.5rem;
+    }
+
+    #faq.faq-section .faq-main-heading {
+        font-size: 1.75rem;
+        margin-bottom: 0.85rem;
+    }
+
+    #faq.faq-section .faq-intro-copy {
+        font-size: 0.82rem;
+    }
+
+    #faq.faq-section .faq-contact-box {
+        padding-top: 14px;
+        gap: 8px;
+    }
+
+    #faq.faq-section .faq-contact-label {
+        font-size: 0.62rem;
+    }
+
+    #faq.faq-section .faq-contact-text {
+        font-size: 0.8rem;
+    }
+
+    #faq.faq-section .faq-contact-mail {
+        padding: 9px 12px;
+        font-size: 0.76rem;
+    }
+
+    #faq.faq-section .faq-item.active {
+        padding-left: 10px;
+        padding-right: 8px;
+    }
+
+    #faq.faq-section .faq-question {
+        display: grid;
+        grid-template-columns: 24px minmax(0, 1fr) 20px;
+        padding: 0.9rem 0;
+        gap: 0.5rem;
+    }
+
+    #faq.faq-section .faq-index {
+        font-size: 0.64rem;
+    }
+
+    #faq.faq-section .faq-question-text {
+        font-size: 0.92rem;
+    }
+
+    #faq.faq-section .icon {
+        width: 20px;
+        height: 20px;
+    }
+
+    #faq.faq-section .icon span {
+        width: 12px;
+        transition: transform 0.3s ease;
+    }
+
+    #faq.faq-section .faq-answer p {
+        padding: 0 0 0.9rem 32px;
+        font-size: 0.79rem;
+    }
+}
+@media (max-width: 360px) {
+    #faq.faq-section .faq-top-eyebrow {
+        font-size: 0.54rem;
+        letter-spacing: 0.08em;
+    }
+
+    #faq.faq-section .faq-main-heading {
+        font-size: 1.55rem;
+    }
+
+    #faq.faq-section .faq-question {
+        display: grid;
+        grid-template-columns: 22px minmax(0, 1fr) 18px;
+        padding: 0.82rem 0;
+        gap: 0.45rem;
+    }
+
+    #faq.faq-section .faq-question-text {
+        font-size: 0.86rem;
+    }
+
+    #faq.faq-section .faq-answer p {
+        padding: 0 0 0.82rem 28px;
+        font-size: 0.76rem;
     }
 }

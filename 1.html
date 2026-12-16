@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BalanceSplitter — FAQ</title>
+
+    <style>
+        /* ==========================================================================
+           00 / SEMANTIC DESIGN TOKENS (:root)
+           ========================================================================== */
+        :root {
+            --color-black: #000000;
+            --color-white: #FFFFFF;
+            --color-charcoal: #1C1C1E;
+            --color-slate: #4A5568;
+
+            --brand-primary: #067A55;
+            --brand-primary-hover: #1d895f;
+            --brand-primary-dark: #1a422e;
+            --brand-accent: #28b278;
+
+            --text-primary: #0D0D0D;
+            --text-secondary: #6E6E6E;
+            --text-brand: #067A55;
+
+            --bg-page: #F5F6F8;
+            --bg-surface: #FFFFFF;
+            --bg-surface-alt: #F8F9F8;
+            --bg-brand-whisper: rgba(40, 178, 120, 0.04);
+            --bg-brand-soft: rgba(6, 122, 85, 0.08);
+
+            --border-default: #E8E8E8;
+            --border-strong: #CFCFCF;
+            --border-brand-subtle: rgba(6, 122, 85, 0.24);
+
+            --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+            --font-sans: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+            --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        }
+
+        /* ==========================================================================
+           UPPER SECTION CSS (EYEBROW & LEFT COLUMN)
+           ========================================================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            overflow-x: clip;
+        }
+
+        body {
+            width: 100%;
+            min-height: 100vh;
+            margin: 0;
+            font-family: var(--font-sans);
+            background-color: var(--bg-page);
+            background-image: radial-gradient(circle at 50% 0%, var(--bg-brand-whisper) 0%, transparent 55%);
+            color: var(--text-primary);
+            overflow-x: clip;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        main {
+            width: 80vw;
+            max-width: 1320px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        #faq.faq-section {
+            width: 100%;
+            max-width: 1320px;
+            margin: 0 auto;
+            padding-top: clamp(3.5rem, 6vw, 5.5rem);
+            padding-bottom: clamp(4rem, 7vw, 6.5rem);
+            font-family: var(--font-sans);
+            color: var(--text-primary);
+        }
+
+        /* Full-Width Top Eyebrow Bar */
+        #faq .faq-top-eyebrow {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            padding-top: 20px;
+            border-top: 1.5px solid var(--text-primary);
+            margin-bottom: 2.75rem;
+        }
+
+        #faq .faq-top-eyebrow strong {
+            color: var(--text-brand);
+            font-weight: 700;
+        }
+
+        /* 2-Column Editorial Split Layout */
+        #faq .faq-split-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+            gap: clamp(2rem, 5vw, 4.5rem);
+            align-items: start;
+            width: 100%;
+        }
+
+        /* Left Column — Fixed / Sticky While Scrolling Section */
+        #faq .faq-left-col {
+            min-width: 0;
+            position: -webkit-sticky;
+            position: sticky;
+            top: 96px;
+            align-self: start;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        #faq .faq-main-heading {
+            font-size: clamp(2.35rem, 4.2vw, 3.5rem);
+            font-weight: 800;
+            line-height: 1.08;
+            letter-spacing: -0.04em;
+            color: var(--text-primary);
+            margin: 0 0 1.25rem 0;
+        }
+
+        #faq .faq-green-text {
+            color: var(--text-brand);
+        }
+
+        #faq .faq-intro-copy {
+            font-size: 0.98rem;
+            line-height: 1.62;
+            color: var(--color-slate);
+            max-width: 350px;
+            margin: 0;
+        }
+
+        /* Left Column Refined Contact Box */
+        #faq .faq-contact-box {
+            max-width: 350px;
+            padding: 20px 22px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-default);
+            border-left: 3px solid var(--brand-primary);
+            border-radius: 16px;
+            box-shadow: 0 10px 28px rgba(13, 13, 13, 0.035);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        #faq .faq-contact-label {
+            font-family: var(--font-mono);
+            font-size: 0.66rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--text-brand);
+        }
+
+        #faq .faq-contact-text {
+            font-size: 0.88rem;
+            line-height: 1.5;
+            color: var(--text-secondary);
+            margin: 0;
+        }
+
+        #faq .faq-contact-mail {
+            font-family: var(--font-mono);
+            font-size: 0.86rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            text-decoration: none;
+            word-break: break-all;
+            padding-top: 2px;
+        }
+
+        /* ==========================================================================
+           COMPACT EDITORIAL HAIRLINE FAQ BOXES
+           (Exact transition, transform & duration preserved)
+           ========================================================================== */
+        .faq-container {
+            width: 100%;
+            border-top: 1.5px solid var(--color-charcoal);
+        }
+
+        /* Accordion Item Styling */
+        .faq-item {
+            position: relative;
+            background: transparent;
+            border-radius: 0;
+            margin-bottom: 0;
+            box-shadow: none;
+            border-bottom: 1px solid var(--border-strong);
+            overflow: hidden;
+        }
+
+        .faq-item::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background-color: var(--brand-primary);
+            opacity: 0;
+            transition: opacity 0.25s ease;
+        }
+
+        .faq-item:last-child {
+            border-bottom: 1.5px solid var(--color-charcoal);
+        }
+
+        .faq-item.active {
+            background-color: var(--bg-brand-whisper);
+            padding-left: 14px;
+            padding-right: 12px;
+        }
+
+        .faq-item.active::before {
+            opacity: 1;
+        }
+
+        /* Clickable Header Button */
+        .faq-question {
+            width: 100%;
+            background: none;
+            border: none;
+            padding: 1.15rem 0;
+            text-align: left;
+            font-family: inherit;
+            color: var(--text-primary);
+            cursor: pointer;
+            display: grid;
+            grid-template-columns: 32px minmax(0, 1fr) 24px;
+            align-items: center;
+            gap: 0.75rem;
+            -webkit-tap-highlight-color: transparent;
+            transition: background-color 0.2s ease;
+        }
+
+        .faq-index {
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            color: var(--text-secondary);
+        }
+
+        .faq-item.active .faq-index {
+            color: var(--text-brand);
+            font-weight: 700;
+        }
+
+        .faq-question-text {
+            font-size: clamp(0.98rem, 1.35vw, 1.12rem);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            line-height: 1.3;
+            color: var(--text-primary);
+        }
+
+        .faq-item.active .faq-question-text {
+            color: var(--text-brand);
+        }
+
+        /* 2 Horizontal Lines Rotating into 'X' — Transparent Background */
+        .icon {
+            position: relative;
+            width: 24px;
+            height: 24px;
+            background: transparent;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 0;
+        }
+
+        .icon span {
+            position: absolute;
+            width: 14px;
+            height: 1.5px;
+            background-color: var(--text-primary);
+            border-radius: 2px;
+            transition: transform 0.3s ease;
+        }
+
+        .icon span:nth-child(1) {
+            transform: translateY(-2.5px);
+        }
+
+        .icon span:nth-child(2) {
+            transform: translateY(2.5px);
+        }
+
+        .faq-item.active .icon span {
+            background-color: var(--brand-primary);
+        }
+
+        .faq-item.active .icon span:nth-child(1) {
+            transform: translateY(0) rotate(45deg);
+        }
+
+        .faq-item.active .icon span:nth-child(2) {
+            transform: translateY(0) rotate(-45deg);
+        }
+
+        /* Smooth Height Transition using CSS Grid */
+        .faq-answer-wrapper {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.35s ease;
+        }
+
+        .faq-item.active .faq-answer-wrapper {
+            grid-template-rows: 1fr;
+        }
+
+        .faq-answer {
+            overflow: hidden;
+        }
+
+        .faq-answer p {
+            margin: 0;
+            padding: 0 20px 1.15rem 44px;
+            font-size: 0.87rem;
+            color: var(--color-slate);
+            line-height: 1.55;
+        }
+
+        .faq-answer p strong {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        .faq-answer p a {
+            color: var(--text-brand);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        /* ==========================================================================
+           UNIFIED RESPONSIVE BREAKPOINTS
+           1. 1024px — Small Laptops & Landscape Tablets (main: 92vw)
+           2. 900px  — Tablet (main: 94vw)
+           3. 768px  — Portrait Tablets & Large Phones (main: 94vw)
+           4. 480px  — Standard & Small Smartphones (main: 94vw)
+           5. 360px  — Extra Small Mobile
+           ========================================================================== */
+
+        /* 1. Small Laptops & Landscape Tablets (max-width: 1024px) */
+        @media (max-width: 1024px) {
+            main {
+                width: 92vw;
+            }
+
+            #faq.faq-section {
+                padding-top: 3.5rem;
+                padding-bottom: 4.5rem;
+            }
+
+            #faq .faq-split-layout {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 2.25rem;
+            }
+
+            #faq .faq-left-col {
+                position: static;
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: flex-end;
+                flex-wrap: wrap;
+                gap: 1.5rem;
+            }
+
+            #faq .faq-main-heading {
+                font-size: clamp(2.1rem, 4.4vw, 2.85rem);
+            }
+
+            #faq .faq-contact-box {
+                max-width: 340px;
+            }
+        }
+
+        /* 2. Tablet (max-width: 900px) */
+        @media (max-width: 900px) {
+            main {
+                width: 94vw;
+            }
+
+            #faq .faq-top-eyebrow {
+                padding-top: 16px;
+                font-size: 0.68rem;
+                margin-bottom: 2.25rem;
+            }
+
+            #faq .faq-main-heading {
+                font-size: clamp(1.95rem, 4.2vw, 2.45rem);
+                margin-bottom: 0.9rem;
+            }
+
+            #faq .faq-intro-copy {
+                font-size: 0.9rem;
+            }
+        }
+
+        /* 3. Portrait Tablets & Large Phones (max-width: 768px) */
+        @media (max-width: 768px) {
+            main {
+                width: 94vw;
+            }
+
+            #faq.faq-section {
+                padding-top: 3rem;
+                padding-bottom: 4rem;
+            }
+
+            #faq .faq-top-eyebrow {
+                padding-top: 14px;
+                font-size: 0.66rem;
+                margin-bottom: 2rem;
+            }
+
+            #faq .faq-left-col {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1.35rem;
+            }
+
+            #faq .faq-main-heading {
+                font-size: clamp(1.85rem, 6vw, 2.25rem);
+            }
+
+            #faq .faq-intro-copy {
+                max-width: 100%;
+                font-size: 0.88rem;
+            }
+
+            #faq .faq-contact-box {
+                max-width: 100%;
+                width: 100%;
+                padding: 16px 18px;
+            }
+
+            .faq-question {
+                grid-template-columns: 28px minmax(0, 1fr) 22px;
+                padding: 1rem 0;
+                gap: 0.65rem;
+            }
+
+            .faq-answer p {
+                padding: 0 0 1rem 38px;
+                font-size: 0.84rem;
+            }
+        }
+
+        /* 4. Standard & Small Smartphones (max-width: 480px) */
+        @media (max-width: 480px) {
+            main {
+                width: 94vw;
+            }
+
+            #faq.faq-section {
+                padding-top: 2.5rem;
+                padding-bottom: 3.25rem;
+            }
+
+            #faq .faq-top-eyebrow {
+                padding-top: 10px;
+                font-size: 0.6rem;
+                letter-spacing: 0.1em;
+                margin-bottom: 1.5rem;
+            }
+
+            #faq .faq-main-heading {
+                font-size: 1.75rem;
+                margin-bottom: 0.85rem;
+            }
+
+            #faq .faq-intro-copy {
+                font-size: 0.82rem;
+            }
+
+            #faq .faq-contact-box {
+                padding: 14px 16px;
+                border-radius: 12px;
+                gap: 6px;
+            }
+
+            #faq .faq-contact-label {
+                font-size: 0.6rem;
+            }
+
+            #faq .faq-contact-text {
+                font-size: 0.8rem;
+            }
+
+            #faq .faq-contact-mail {
+                font-size: 0.78rem;
+            }
+
+            .faq-item.active {
+                padding-left: 10px;
+                padding-right: 8px;
+            }
+
+            .faq-question {
+                grid-template-columns: 24px minmax(0, 1fr) 20px;
+                padding: 0.9rem 0;
+                gap: 0.5rem;
+            }
+
+            .faq-index {
+                font-size: 0.64rem;
+            }
+
+            .faq-question-text {
+                font-size: 0.92rem;
+            }
+
+            .icon {
+                width: 20px;
+                height: 20px;
+            }
+
+            .icon span {
+                width: 12px;
+            }
+
+            .faq-answer p {
+                padding: 0 0 0.9rem 32px;
+                font-size: 0.79rem;
+            }
+        }
+
+        /* 5. Extra Small Mobile (max-width: 360px) */
+        @media (max-width: 360px) {
+            #faq .faq-top-eyebrow {
+                font-size: 0.54rem;
+                letter-spacing: 0.08em;
+            }
+
+            #faq .faq-main-heading {
+                font-size: 1.55rem;
+            }
+
+            .faq-question {
+                grid-template-columns: 22px minmax(0, 1fr) 18px;
+                padding: 0.82rem 0;
+                gap: 0.45rem;
+            }
+
+            .faq-question-text {
+                font-size: 0.86rem;
+            }
+
+            .faq-answer p {
+                padding: 0 0 0.82rem 28px;
+                font-size: 0.76rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main>
+        <!-- ==========================================================================
+             05 / FAQ SECTION (#faq)
+             ========================================================================== -->
+        <section id="faq" class="faq-section">
+            <!-- Top Eyebrow Bar -->
+            <div class="faq-top-eyebrow">
+                <span><strong>05</strong> / FREQUENTLY ASKED QUESTIONS</span>
+                <span>CLEAR ANSWERS · ZERO FINE PRINT</span>
+            </div>
+
+            <!-- 2-Column Editorial Split -->
+            <div class="faq-split-layout">
+                <!-- Left Column: Sticky Intro + Mail Box -->
+                <div class="faq-left-col">
+                    <div>
+                        <h2 class="faq-main-heading">
+                            Questions,<br>
+                            <span class="faq-green-text">answered.</span>
+                        </h2>
+                        <p class="faq-intro-copy">
+                            Everything you need to know about splitting bills, simplifying group debts, and keeping shared expenses transparent.
+                        </p>
+                    </div>
+
+                    <div class="faq-contact-box">
+                        <span class="faq-contact-label">Direct Support</span>
+                        <p class="faq-contact-text">Any problem or doubts? Contact us via mail:</p>
+                        <a href="mailto:support@balancesplitter.com" class="faq-contact-mail">support@balancesplitter.com</a>
+                    </div>
+                </div>
+
+                <!-- Right Column: Compact Editorial Hairline Accordion Boxes -->
+                <div class="faq-container">
+                    <div class="faq-item active">
+                        <button class="faq-question" aria-expanded="true">
+                            <span class="faq-index">01</span>
+                            <span class="faq-question-text">Is BalanceSplitter completely free to use?</span>
+                            <span class="icon" aria-hidden="true">
+                                <span></span>
+                                <span></span>
+                            </span>
+                        </button>
+                        <div class="faq-answer-wrapper">
+                            <div class="faq-answer">
+                                <p>Yes. Create unlimited groups, add friends, and use all splitting and simplification features free—with zero hidden fees.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question" aria-expanded="false">
+                            <span class="faq-index">02</span>
+                            <span class="faq-question-text">How does Smart Debt Simplification reduce payments?</span>
+                            <span class="icon" aria-hidden="true">
+                                <span></span>
+                                <span></span>
+                            </span>
+                        </button>
+                        <div class="faq-answer-wrapper">
+                            <div class="faq-answer">
+                                <p>It calculates each member's net group balance and matches debtors directly with creditors—turning many separate transfers into just one or two clean payouts.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question" aria-expanded="false">
+                            <span class="faq-index">03</span>
+                            <span class="faq-question-text">Can I split a bill unevenly or item-by-item?</span>
+                            <span class="icon" aria-hidden="true">
+                                <span></span>
+                                <span></span>
+                            </span>
+                        </button>
+                        <div class="faq-answer-wrapper">
+                            <div class="faq-answer">
+                                <p>Yes. Every expense supports five modes: <strong>Equal</strong>, <strong>Exact</strong>, <strong>Percentages</strong>, <strong>Shares</strong>, and <strong>By Item</strong>.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question" aria-expanded="false">
+                            <span class="faq-index">04</span>
+                            <span class="faq-question-text">Do friends need to install an app to view splits?</span>
+                            <span class="icon" aria-hidden="true">
+                                <span></span>
+                                <span></span>
+                            </span>
+                        </button>
+                        <div class="faq-answer-wrapper">
+                            <div class="faq-answer">
+                                <p>No installation needed. BalanceSplitter runs directly in any browser and can also be installed as a lightweight PWA.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question" aria-expanded="false">
+                            <span class="faq-index">05</span>
+                            <span class="faq-question-text">Are group chats and expense ledgers private?</span>
+                            <span class="icon" aria-hidden="true">
+                                <span></span>
+                                <span></span>
+                            </span>
+                        </button>
+                        <div class="faq-answer-wrapper">
+                            <div class="faq-answer">
+                                <p>Yes. Only invited group members can access shared expenses, receipts, and chats—all encrypted and never sold to advertisers.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const faqButtons = document.querySelectorAll('.faq-question');
+
+        faqButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const currentItem = button.parentElement;
+                const isOpen = currentItem.classList.contains('active');
+
+                // Auto-close other open items
+                document.querySelectorAll('.faq-item').forEach(item => {
+                    item.classList.remove('active');
+                    item.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+                });
+
+                // Toggle the clicked item
+                if (!isOpen) {
+                    currentItem.classList.add('active');
+                    button.setAttribute('aria-expanded', 'true');
+                } else {
+                    currentItem.classList.remove('active');
+                    button.setAttribute('aria-expanded', 'false');
+                }
+            });
+        });
+    </script>
+
+</body>
+
+</html>
