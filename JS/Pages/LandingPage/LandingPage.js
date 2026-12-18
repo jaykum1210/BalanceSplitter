@@ -697,3 +697,18 @@ window.addEventListener('resize', () => {
         }
     });
 });
+
+// GET STARTED INTERACTIONS
+document.addEventListener('DOMContentLoaded', () => {
+    const ctaBtn = document.getElementById('gs-create-group-btn');
+
+    if (ctaBtn) {
+        ctaBtn.addEventListener('click', (e) => {
+            // Replace '#signup' with your actual signup or create-group URL
+            if (ctaBtn.getAttribute('href') === '#signup') {
+                e.preventDefault();
+                console.log('BalanceSplitter: Create your first group clicked');
+            }
+        });
+    }
+});

@@ -2886,6 +2886,195 @@ main {
     text-decoration: none;
 }
 
+/* GET STARTED — FINAL CTA SECTION */
+#get-started.gs-section {
+    width: 100%;
+    max-width: 1320px;
+    margin: 0 auto;
+    padding-top: clamp(3.5rem, 6vw, 5.5rem);
+    padding-bottom: clamp(4.5rem, 8vw, 7rem);
+    border-top: 1.5px solid var(--text-primary);
+    font-family: var(--font-sans);
+    color: var(--text-primary);
+}
+
+/* Top Eyebrow Bar */
+#get-started.gs-section .gs-top-eyebrow {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    margin-bottom: clamp(3rem, 6vw, 5rem);
+}
+
+#get-started.gs-section .gs-top-eyebrow strong {
+    color: var(--text-brand);
+    font-weight: 700;
+}
+
+/* 2-Column Editorial Split — Vertically Centered */
+#get-started.gs-section .gs-split-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: clamp(2.5rem, 6vw, 5.5rem);
+    align-items: center;
+    width: 100%;
+}
+
+/* Left Column */
+#get-started.gs-section .gs-left-col {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+}
+
+#get-started.gs-section .gs-main-heading {
+    font-size: clamp(2.35rem, 4.3vw, 3.75rem);
+    font-weight: 800;
+    line-height: 1.06;
+    letter-spacing: -0.04em;
+    color: var(--text-primary);
+    margin: 0;
+    max-width: 560px;
+}
+
+#get-started.gs-section .gs-green-text {
+    color: var(--text-brand);
+}
+
+#get-started.gs-section .gs-left-note {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    margin: 0;
+}
+
+/* Right Column: Intro + 3 Steps + Pill CTA */
+#get-started.gs-section .gs-right-col {
+    min-width: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+#get-started.gs-section .gs-intro {
+    font-size: clamp(0.98rem, 1.3vw, 1.08rem);
+    line-height: 1.6;
+    color: var(--color-slate);
+    max-width: 440px;
+    margin: 0 0 2.25rem 0;
+}
+
+/* Hairline Step List */
+#get-started.gs-section .gs-steps-list {
+    width: 100%;
+    border-top: 1px solid var(--border-strong);
+    margin-bottom: 2.25rem;
+}
+
+#get-started.gs-section .gs-step-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.1rem 0;
+    border-bottom: 1px solid var(--border-default);
+}
+
+#get-started.gs-section .gs-step-item:last-child {
+    border-bottom: 1px solid var(--border-strong);
+}
+
+#get-started.gs-section .gs-step-left {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+}
+
+#get-started.gs-section .gs-step-index {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--text-brand);
+    letter-spacing: 0.04em;
+    flex-shrink: 0;
+}
+
+#get-started.gs-section .gs-step-label {
+    font-size: clamp(0.96rem, 1.2vw, 1.06rem);
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    color: var(--text-primary);
+}
+
+#get-started.gs-section .gs-step-meta {
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.04em;
+    color: var(--text-secondary);
+    white-space: nowrap;
+}
+
+/* Solid Dark Pill CTA Button */
+#get-started.gs-section .gs-cta-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    width: 100%;
+}
+
+#get-started.gs-section .gs-cta-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 15px 28px;
+    border-radius: 999px;
+    background-color: var(--text-primary);
+    color: var(--color-white);
+    font-family: inherit;
+    font-size: 0.94rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    box-shadow: var(--shadow-pill);
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+#get-started.gs-section .gs-cta-btn:hover {
+    background-color: var(--brand-primary);
+    transform: translateY(-1px);
+}
+
+#get-started.gs-section .gs-cta-arrow {
+    font-size: 1rem;
+    line-height: 1;
+    transition: transform 0.2s ease;
+}
+
+#get-started.gs-section .gs-cta-btn:hover .gs-cta-arrow {
+    transform: translateX(3px);
+}
+
+#get-started.gs-section .gs-cta-sub {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--text-secondary);
+    letter-spacing: 0.04em;
+}
 
 /* ==========================================================================
    ==========================================================================
@@ -3198,6 +3387,16 @@ main {
     #faq.faq-section .faq-answer {
         overflow: hidden;
     }
+
+    /* GET STARTED — FINAL CTA SECTION */
+    #get-started.gs-section .gs-split-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 2.5rem;
+    }
+
+    #get-started.gs-section .gs-top-eyebrow {
+        margin-bottom: 2.75rem;
+    }
 }
 
 /* TABLET (max-width: 900px) */
@@ -3414,6 +3613,11 @@ main {
 
     #faq.faq-section .faq-intro-copy {
         font-size: 0.9rem;
+    }
+
+    /* GET STARTED — FINAL CTA SECTION */
+    #get-started.gs-section .gs-top-eyebrow {
+        font-size: 0.68rem;
     }
 }
 
@@ -4114,6 +4318,30 @@ main {
     #faq.faq-section .faq-answer p {
         padding: 0 0 1rem 38px;
         font-size: 0.84rem;
+    }
+
+    /* GET STARTED — FINAL CTA SECTION */
+    #get-started.gs-section {
+        padding-top: 2.75rem;
+        padding-bottom: 4rem;
+    }
+
+    #get-started.gs-section .gs-top-eyebrow {
+        font-size: 0.64rem;
+        margin-bottom: 2.25rem;
+    }
+
+    #get-started.gs-section .gs-main-heading {
+        font-size: clamp(2rem, 6.5vw, 2.65rem);
+    }
+
+    #get-started.gs-section .gs-intro {
+        font-size: 0.94rem;
+        margin-bottom: 1.75rem;
+    }
+
+    #get-started.gs-section .gs-steps-list {
+        margin-bottom: 1.75rem;
     }
 }
 
@@ -4847,7 +5075,65 @@ main {
         padding: 0 0 0.9rem 32px;
         font-size: 0.79rem;
     }
+
+    #get-started.gs-section {
+        padding-top: 2.25rem;
+        padding-bottom: 3.25rem;
+    }
+
+    #get-started.gs-section .gs-top-eyebrow {
+        font-size: 0.58rem;
+        letter-spacing: 0.1em;
+        margin-bottom: 1.75rem;
+    }
+
+    #get-started.gs-section .gs-main-heading {
+        font-size: 1.85rem;
+    }
+
+    #get-started.gs-section .gs-left-note {
+        font-size: 0.64rem;
+    }
+
+    #get-started.gs-section .gs-intro {
+        font-size: 0.86rem;
+        margin-bottom: 1.5rem;
+    }
+
+    #get-started.gs-section .gs-step-item {
+        padding: 0.95rem 0;
+    }
+
+    #get-started.gs-section .gs-step-left {
+        gap: 0.9rem;
+    }
+
+    #get-started.gs-section .gs-step-label {
+        font-size: 0.92rem;
+    }
+
+    #get-started.gs-section .gs-step-meta {
+        display: none;
+    }
+
+    #get-started.gs-section .gs-cta-row {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.75rem;
+    }
+
+    #get-started.gs-section .gs-cta-btn {
+        width: 100%;
+        padding: 14px 22px;
+        font-size: 0.9rem;
+    }
+
+    #get-started.gs-section .gs-cta-sub {
+        text-align: center;
+        font-size: 0.64rem;
+    }
 }
+
 @media (max-width: 360px) {
     #faq.faq-section .faq-top-eyebrow {
         font-size: 0.54rem;
@@ -4872,5 +5158,15 @@ main {
     #faq.faq-section .faq-answer p {
         padding: 0 0 0.82rem 28px;
         font-size: 0.76rem;
+    }
+
+    /* GET STARTED — FINAL CTA SECTION */
+    #get-started.gs-section .gs-top-eyebrow {
+        font-size: 0.52rem;
+        letter-spacing: 0.08em;
+    }
+
+    #get-started.gs-section .gs-main-heading {
+        font-size: 1.62rem;
     }
 }
