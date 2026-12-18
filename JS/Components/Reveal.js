@@ -1,4 +1,3 @@
-// JS/Components/Reveal.js
 document.addEventListener("DOMContentLoaded", () => {
     const revealElements = Array.from(document.querySelectorAll(".scroll-reveal"));
 
