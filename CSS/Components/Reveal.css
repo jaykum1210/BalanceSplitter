@@ -11,7 +11,7 @@
     animation: pageSlideRight 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-/* Page Load Keyframes (GPU-Accelerated) */
+/* Page Load Keyframes */
 @keyframes pageFadeIn {
     from {
         opacity: 0;
@@ -55,37 +55,31 @@
         transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Reveal from bottom to top */
 .scroll-reveal-up {
     transform: translate3d(0, 40px, 0);
 }
 
-/* Reveal from top to bottom */
 .scroll-reveal-down {
     transform: translate3d(0, -40px, 0);
 }
 
-/* Reveal from left to right */
 .scroll-reveal-left {
     transform: translate3d(-40px, 0, 0);
 }
 
-/* Reveal from right to left */
 .scroll-reveal-right {
     transform: translate3d(40px, 0, 0);
 }
 
-/* Zoom reveal */
 .scroll-reveal-zoom {
     transform: scale(0.92);
 }
 
-/* Normal fade reveal */
 .scroll-reveal-fade {
     transform: none;
 }
 
-/* DIRECTION-AWARE SCROLL REVEAL */
+/* DIRECTIONAL SCROLL REVEAL */
 .scroll-reveal-directional[data-direction="down"] {
     transform: translate3d(0, 40px, 0);
 }
@@ -150,22 +144,5 @@
 
     .scroll-reveal-right {
         transform: translate3d(24px, 0, 0);
-    }
-}
-
-/* ACCESSIBILITY */
-@media (prefers-reduced-motion: reduce) {
-    .page-fade-in,
-    .page-fade-up,
-    .page-slide-right {
-        animation: none !important;
-        opacity: 1 !important;
-        transform: none !important;
-    }
-
-    .scroll-reveal {
-        opacity: 1 !important;
-        transform: none !important;
-        transition: none !important;
     }
 }

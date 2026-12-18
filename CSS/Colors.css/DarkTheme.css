@@ -1,0 +1,80 @@
+/* CSS/Colors.css/DarkTheme.css */
+
+:root {
+    /* Base Palette */
+    --color-black: #FFFFFF;
+    --color-white: #0D0D0F;
+    --color-charcoal: #2C2C2E;
+    --color-slate: #9CA3AF;
+
+    /* Brand Emerald */
+    --brand-primary: #2EC790;
+    --brand-primary-hover: #24A978;
+    --brand-primary-dark: #A7F3D0;
+    --brand-accent: #34D399;
+    --brand-accent-muted: #1E9E72;
+
+    /* Status Colors */
+    --status-danger: #F87171;
+    --status-danger-bg: rgba(248, 113, 113, 0.14);
+
+    /* Text Colors */
+    --text-primary: #F5F5F7;
+    --text-body: #E5E7EB;
+    --text-secondary: #A1A1AA;
+    --text-muted: #71717A;
+    --text-subtle: #636366;
+    --text-brand: #2EC790;
+
+    /* Surface Backgrounds */
+    --bg-page: #0B0B0C;
+    --bg-surface: #141416;
+    --bg-surface-alt: #1A1A1D;
+    --bg-surface-muted: #202024;
+    --bg-surface-warm: #181715;
+    --bg-control-muted: #27272A;
+    --bg-control-track: #27272A;
+    --bg-control-disabled: #3F3F46;
+    --bg-pill-muted: #2E3431;
+
+    /* Brand Tints */
+    --bg-brand-whisper: rgba(46, 199, 144, 0.05);
+    --bg-brand-subtle: rgba(46, 199, 144, 0.12);
+    --bg-brand-soft: rgba(46, 199, 144, 0.16);
+
+    /* Glass Surfaces */
+    --glass-white-strong: rgba(20, 20, 22, 0.9);
+    --glass-white-subtle: rgba(26, 26, 29, 0.7);
+    --glass-white-tint: rgba(20, 20, 22, 0.45);
+
+    /* Borders Dividers */
+    --border-subtle: rgba(255, 255, 255, 0.08);
+    --border-hairline: #232624;
+    --border-default: #27272A;
+    --border-medium: #3F3F46;
+    --border-strong: #52525B;
+
+    /* Brand Borders */
+    --border-brand-subtle: rgba(46, 199, 144, 0.28);
+    --border-brand-soft: rgba(46, 199, 144, 0.35);
+    --border-brand-accent: #2EC790;
+
+    /* Shadows Elevation */
+    --shadow-card-subtle: 0 10px 30px rgba(0, 0, 0, 0.4);
+    --shadow-card-elevated: 0 24px 60px -15px rgba(0, 0, 0, 0.6), 0 4px 16px -4px rgba(0, 0, 0, 0.4);
+    --shadow-receipt: 0 16px 28px rgba(0, 0, 0, 0.55);
+    --shadow-pill: 0 3px 10px rgba(0, 0, 0, 0.45);
+    --shadow-modal: 0 4px 20px rgba(0, 0, 0, 0.65);
+
+    /* Brand Glows */
+    --shadow-brand-soft: 0 12px 30px -10px rgba(46, 199, 144, 0.2);
+    --shadow-brand-medium: 0 12px 28px -12px rgba(46, 199, 144, 0.26);
+    --shadow-brand-button: 0 8px 24px rgba(46, 199, 144, 0.3);
+    --shadow-brand-glow: 0 8px 32px rgba(46, 199, 144, 0.8);
+
+    /* Avatar Accents */
+    --avatar-charcoal: #4B5563;
+    --avatar-sage: #5E7D6F;
+    --avatar-terracotta: #B86B4B;
+    --avatar-obsidian: #374151;
+}

@@ -1,0 +1,81 @@
+/* CSS/Components/Eyebrow.css */
+
+/* Top Eyebrow Bar */
+.section-eyebrow {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 20px;
+    border-top: 1.5px solid var(--text-primary);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    margin-bottom: 36px;
+}
+
+/* Highlighted Section Number */
+.section-eyebrow strong {
+    color: var(--text-brand);
+    font-weight: 700;
+}
+
+/* Eyebrow Without Top Border */
+.section-eyebrow-plain {
+    padding-top: 0;
+    border-top: none;
+}
+
+/* Extra Bottom Spacing */
+.section-eyebrow-lg {
+    margin-bottom: clamp(3rem, 6vw, 5rem);
+}
+
+/* Responsive Eyebrow */
+@media (max-width: 1024px) {
+    .section-eyebrow-lg {
+        margin-bottom: 2.75rem;
+    }
+}
+
+@media (max-width: 900px) {
+    .section-eyebrow {
+        padding-top: 16px;
+        font-size: 0.68rem;
+        margin-bottom: 2.25rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .section-eyebrow {
+        padding-top: 14px;
+        font-size: 0.64rem;
+        margin-bottom: 1.75rem;
+    }
+
+    .section-eyebrow-lg {
+        margin-bottom: 2.25rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .section-eyebrow {
+        padding-top: 10px;
+        font-size: 0.58rem;
+        letter-spacing: 0.1em;
+        margin-bottom: 1.5rem;
+    }
+
+    .section-eyebrow-lg {
+        margin-bottom: 1.75rem;
+    }
+}
+
+@media (max-width: 360px) {
+    .section-eyebrow {
+        font-size: 0.52rem;
+        letter-spacing: 0.08em;
+    }
+}

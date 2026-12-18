@@ -96,14 +96,28 @@
         integrity="sha512-x9WwyMYBnlXMNQ6kQ/Lyzu1NqIhLQKL5Oq6xByfXuRj7s9CskyCbLv/1IjqzJmXwFXWr0ov6jBV7Qbc0hh9nHg=="
         crossorigin="anonymous" referrerpolicy="no-referrer">
 
-    <!-- Component & Page CSS -->
+    <!-- Theme CSS (Swap href via JS for DarkTheme.css) -->
+    <link id="theme-stylesheet" rel="stylesheet" href="/CSS/Colors.css/LightTheme.css">
+
+    <!-- Base CSS -->
+    <link rel="stylesheet" href="/CSS/Base/Reset.css">
+    <link rel="stylesheet" href="/CSS/Base/Typography.css">
+    <link rel="stylesheet" href="/CSS/Base/Spacing.css">
+    <link rel="stylesheet" href="/CSS/Base/Layout.css">
+    <link rel="stylesheet" href="/CSS/Base/Borders.css">
+
+    <!-- Shared Components CSS -->
+    <link rel="stylesheet" href="/CSS/Components/Buttons.css">
+    <link rel="stylesheet" href="/CSS/Components/Eyebrow.css">
+    <link rel="stylesheet" href="/CSS/Components/Badges.css">
     <link rel="stylesheet" href="/CSS/Components/ToogleButton.css">
-    <link rel="stylesheet" href="/CSS/Navbar.css">
     <link rel="stylesheet" href="/CSS/Components/ScrollBar.css">
     <link rel="stylesheet" href="/CSS/Components/Back-toTop.css">
-    <link rel="stylesheet" href="/CSS/Pages/LandingPage/LandingPage.css">
     <link rel="stylesheet" href="/CSS/Components/Reveal.css">
 
+    <!-- Navbar & Page CSS -->
+    <link rel="stylesheet" href="/CSS/Navbar.css">
+    <link rel="stylesheet" href="/CSS/Pages/LandingPage/LandingPage.css">
 </head>
 
 <body>
@@ -218,18 +232,18 @@
 
     <!-- MAIN CONTENT -->
     <main>
-        <!-- Hero Section (Unchanged) -->
+        <!-- Hero Section -->
         <div id="hero-section">
 
             <!-- Hero Section Left Box -->
-            <div class="hero-left">
+            <div class="hero-left flex-col">
 
-                <div class="hero-heading-box">
+                <div class="hero-heading-box flex-col">
                     <p class="hero-eyebrow page-fade-up">
                         Track Every Share
                     </p>
 
-                    <div class="hero-heading">
+                    <div class="hero-heading flex-col">
                         <span class="hero-heading-first page-fade-up reveal-delay-100">Together.</span>
                         <span class="hero-heading-second page-fade-up reveal-delay-200">Settled.</span>
                         <span class="hero-heading-third page-fade-up reveal-delay-300">Transparent.</span>
@@ -255,25 +269,25 @@
                 </div>
 
                 <!-- Horizontal Boundary Line -->
-                <hr class="horizontal-line page-fade-in reveal-delay-500">
+                <hr class="divider-line horizontal-line page-fade-in reveal-delay-500">
 
                 <!-- Hero Section Feature Box -->
                 <div class="hero-section-feature-box">
-                    <div class="hero-section-features page-fade-up reveal-delay-400">
+                    <div class="hero-section-features flex-col page-fade-up reveal-delay-400">
                         <div class="hero-feature-heading">Split</div>
                         <div class="hero-section-description">
                             Equal, percentage, custom or item-wise splits.
                         </div>
                     </div>
 
-                    <div class="hero-section-features page-fade-up reveal-delay-500">
+                    <div class="hero-section-features flex-col page-fade-up reveal-delay-500">
                         <div class="hero-feature-heading">Simplify</div>
                         <div class="hero-section-description">
                             Find out who owes whom with fewer payments.
                         </div>
                     </div>
 
-                    <div class="hero-section-features page-fade-up reveal-delay-600">
+                    <div class="hero-section-features flex-col page-fade-up reveal-delay-600">
                         <div class="hero-feature-heading">Settle</div>
                         <div class="hero-section-description">
                             Pay everything at once or in parts.
@@ -283,7 +297,7 @@
             </div>
 
             <!-- Hero Section Right Box -->
-            <div class="hero-right page-slide-right reveal-delay-300">
+            <div class="hero-right flex-center page-slide-right reveal-delay-300">
 
                 <div class="receipt-wrapper">
                     <div class="receipt">
@@ -305,7 +319,7 @@
                             <span>04.18.26 20:14</span>
                         </div>
 
-                        <hr class="dashed-divider" />
+                        <hr class="divider-dashed dashed-divider" />
 
                         <!-- Simple Line Items -->
                         <div class="row">
@@ -324,7 +338,7 @@
                             <span class="item-price">24.00</span>
                         </div>
 
-                        <hr class="dashed-divider" />
+                        <hr class="divider-dashed dashed-divider" />
 
                         <!-- Total -->
                         <div class="row total-row">
@@ -340,7 +354,7 @@
                         <div class="double-divider"></div>
 
                         <!-- Split Mode Controls -->
-                        <div class="split-header">
+                        <div class="split-header flex-between">
                             <span class="split-title">SPLIT</span>
                             <div class="split-tabs">
                                 <button type="button" class="split-btn" data-mode="equal">[EQUAL]</button>
@@ -351,7 +365,7 @@
                         <!-- Dynamic Member Breakdown Container -->
                         <div id="members-list"></div>
 
-                        <hr class="dashed-divider" />
+                        <hr class="divider-dashed dashed-divider" />
 
                         <!-- Settlement -->
                         <div class="row owed-row">
@@ -381,14 +395,14 @@
             </div>
         </div>
 
-        <!-- Stats Strip Section (Whole Section Scroll Reveal) -->
+        <!-- Stats Strip Section -->
         <section class="stats-strip-section scroll-reveal scroll-reveal-up" id="stats-strip-section">
 
             <!-- Stats Grid Box -->
-            <div class="stats-grid-box" id="stats-grid-box">
+            <div class="stats-grid-box container border-default radius-xl scroll-reveal scroll-reveal-up reveal-delay-100" id="stats-grid-box">
 
                 <!-- Stats 1st Card -->
-                <div class="stats-card">
+                <div class="stats-card flex-col min-w-0">
                     <div class="stats-card-number">6</div>
                     <div class="stats-card-heading">Ways to split expenses</div>
                     <div class="stats-card-subheading">
@@ -397,7 +411,7 @@
                 </div>
 
                 <!-- Stats 2nd Card -->
-                <div class="stats-card">
+                <div class="stats-card flex-col min-w-0">
                     <div class="stats-card-number">5</div>
                     <div class="stats-card-heading">Made for every kind of group</div>
                     <div class="stats-card-subheading">
@@ -406,7 +420,7 @@
                 </div>
 
                 <!-- Stats 3rd Card -->
-                <div class="stats-card">
+                <div class="stats-card flex-col min-w-0">
                     <div class="stats-card-number">2</div>
                     <div class="stats-card-heading">Ways to settle up</div>
                     <div class="stats-card-subheading">
@@ -415,7 +429,7 @@
                 </div>
 
                 <!-- Stats 4th Card -->
-                <div class="stats-card">
+                <div class="stats-card flex-col min-w-0">
                     <div class="stats-card-number">1</div>
                     <div class="stats-card-heading">One shared expense record</div>
                     <div class="stats-card-subheading">
@@ -426,7 +440,7 @@
             </div>
 
             <!-- Feature Pill Scroll Bar -->
-            <div class="stats-marquee-strip">
+            <div class="stats-marquee-strip scroll-reveal scroll-reveal-fade reveal-delay-200">
                 <div class="marquee-track">
 
                     <!-- Set 1 -->
@@ -446,7 +460,7 @@
                     <span class="marquee-item">Full &amp; Partial Settlements</span>
                     <span class="marquee-separator">|</span>
 
-                    <!-- Set 2 (Exact duplicate for seamless -50% loop) -->
+                    <!-- Set 2 -->
                     <span class="marquee-label">Everything in one place:</span>
                     <span class="marquee-item">Equal &amp; Unequal Splits</span>
                     <span class="marquee-separator">·</span>
@@ -467,20 +481,18 @@
 
         </section>
 
-        <!-- Feature Section (Whole Section Scroll Reveal) -->
-        <section class="core-features-section scroll-reveal scroll-reveal-up" id="feature">
+        <!-- Feature Section -->
+        <section class="core-features-section container section-space scroll-reveal scroll-reveal-up" id="feature">
             <!-- Top Eyebrow Bar -->
-            <div class="cf-top-bar">
-                <div class="cf-eyebrow">
-                    <span><strong>01</strong> / CORE FEATURES</span>
-                </div>
-                <div>CHOOSE A FEATURE TO EXPLORE</div>
+            <div class="section-eyebrow">
+                <span><strong>01</strong> / CORE FEATURES</span>
+                <span>CHOOSE A FEATURE TO EXPLORE</span>
             </div>
 
             <!-- Section Heading -->
-            <div class="cf-header-grid">
-                <h2 class="cf-main-title">Split it any way you like.</h2>
-                <p class="cf-main-subtitle">
+            <div class="header-grid scroll-reveal scroll-reveal-up reveal-delay-100">
+                <h2 class="section-heading">Split it any way you like.</h2>
+                <p class="section-subtitle">
                     One shared ledger for the details that matter, from the first bill to the final balance.
                 </p>
             </div>
@@ -489,10 +501,10 @@
             <div class="cf-showcase-grid">
 
                 <!-- Left Column: 4 Interactive Feature Tabs -->
-                <div class="cf-tabs-list" role="tablist" aria-label="Core Features">
-                    <button type="button" class="cf-tab-item active" data-tab="0" role="tab" aria-selected="true">
+                <div class="cf-tabs-list flex-col min-w-0 scroll-reveal scroll-reveal-up reveal-delay-200" role="tablist" aria-label="Core Features">
+                    <button type="button" class="cf-tab-item active radius-lg" data-tab="0" role="tab" aria-selected="true">
                         <div class="cf-tab-header">
-                            <span class="cf-tab-number">01</span>
+                            <span class="cf-tab-number badge-index">01</span>
                             <span class="cf-tab-title">Flexible splitting modes</span>
                         </div>
                         <div class="cf-tab-body">
@@ -501,9 +513,9 @@
                         </div>
                     </button>
 
-                    <button type="button" class="cf-tab-item" data-tab="1" role="tab" aria-selected="false">
+                    <button type="button" class="cf-tab-item radius-lg" data-tab="1" role="tab" aria-selected="false">
                         <div class="cf-tab-header">
-                            <span class="cf-tab-number">02</span>
+                            <span class="cf-tab-number badge-index">02</span>
                             <span class="cf-tab-title">Smart debt simplification</span>
                         </div>
                         <div class="cf-tab-body">
@@ -512,9 +524,9 @@
                         </div>
                     </button>
 
-                    <button type="button" class="cf-tab-item" data-tab="2" role="tab" aria-selected="false">
+                    <button type="button" class="cf-tab-item radius-lg" data-tab="2" role="tab" aria-selected="false">
                         <div class="cf-tab-header">
-                            <span class="cf-tab-number">03</span>
+                            <span class="cf-tab-number badge-index">03</span>
                             <span class="cf-tab-title">Group chat &amp; activity</span>
                         </div>
                         <div class="cf-tab-body">
@@ -523,9 +535,9 @@
                         </div>
                     </button>
 
-                    <button type="button" class="cf-tab-item" data-tab="3" role="tab" aria-selected="false">
+                    <button type="button" class="cf-tab-item radius-lg" data-tab="3" role="tab" aria-selected="false">
                         <div class="cf-tab-header">
-                            <span class="cf-tab-number">04</span>
+                            <span class="cf-tab-number badge-index">04</span>
                             <span class="cf-tab-title">Spending analytics</span>
                         </div>
                         <div class="cf-tab-body">
@@ -535,23 +547,23 @@
                 </div>
 
                 <!-- Right Column: Smooth Crossfade Preview Card -->
-                <div class="cf-preview-card">
+                <div class="cf-preview-card border-default radius-xl min-w-0 scroll-reveal scroll-reveal-up reveal-delay-300">
 
                     <!-- FLEXIBLE SPLITTING MODES -->
-                    <div class="cf-panel active" data-panel="0" role="tabpanel">
-                        <div class="cf-panel-topbar">
-                            <div class="cf-panel-label">
-                                <span class="cf-num-accent">01</span> — FLEXIBLE SPLITTING MODES
+                    <div class="cf-panel active min-w-0" data-panel="0" role="tabpanel">
+                        <div class="cf-panel-topbar flex-between border-bottom-default">
+                            <div class="mono-label">
+                                <span class="text-brand">01</span> — FLEXIBLE SPLITTING MODES
                             </div>
-                            <div class="cf-live-badge">
-                                <span class="cf-live-dot"></span> Interactive preview
+                            <div class="badge-live">
+                                <span class="badge-dot"></span> Interactive preview
                             </div>
                         </div>
 
-                        <div class="cf-panel-content">
-                            <div class="split-toolbar">
-                                <div class="split-mode-pills" id="splitModePills">
-                                    <div class="mode-pill-slider" id="modePillSlider"></div>
+                        <div class="cf-panel-content flex-col min-w-0">
+                            <div class="split-toolbar flex-between">
+                                <div class="split-mode-pills border-default radius-pill" id="splitModePills">
+                                    <div class="mode-pill-slider radius-pill" id="modePillSlider"></div>
                                     <button type="button" class="mode-pill" data-mode="equal">Equal</button>
                                     <button type="button" class="mode-pill" data-mode="exact">Exact</button>
                                     <button type="button" class="mode-pill" data-mode="percent">%</button>
@@ -559,103 +571,98 @@
                                     <button type="button" class="mode-pill active" data-mode="item">By Item</button>
                                 </div>
                                 <div class="bill-meta">
-                                    Ichiran Ramen · <strong>$96.40</strong>
+                                    Ichiran Ramen · <strong class="num-mono">$96.40</strong>
                                 </div>
                             </div>
 
                             <div class="split-workspace">
-                                <div class="bill-items-box" id="billItemsBox"></div>
-                                <div class="member-cards-stack" id="memberCardsStack"></div>
+                                <div class="bill-items-box border-default radius-lg min-w-0" id="billItemsBox"></div>
+                                <div class="member-cards-stack flex-col min-w-0" id="memberCardsStack"></div>
                             </div>
 
                             <div class="split-footer-bar">
-                                <div class="segmented-progress" id="segmentedProgress">
+                                <div class="segmented-progress radius-pill" id="segmentedProgress">
                                     <span class="seg-fill" style="width: 35%; background: #067A55;"></span>
                                     <span class="seg-fill" style="width: 29%; background: #1E9E72;"></span>
                                     <span class="seg-fill" style="width: 20%; background: #64C3A0;"></span>
                                     <span class="seg-fill" style="width: 16%; background: #B8E5D4;"></span>
                                 </div>
-                                <div class="balanced-status">✓ Balanced to the cent</div>
+                                <div class="balanced-status text-brand">✓ Balanced to the cent</div>
                             </div>
                         </div>
                     </div>
 
                     <!-- SMART DEBT SIMPLIFICATION -->
-                    <div class="cf-panel" data-panel="1" role="tabpanel">
-                        <div class="cf-panel-topbar">
-                            <div class="cf-panel-label">
-                                <span class="cf-num-accent">02</span> — SMART DEBT SIMPLIFICATION
+                    <div class="cf-panel min-w-0" data-panel="1" role="tabpanel">
+                        <div class="cf-panel-topbar flex-between border-bottom-default">
+                            <div class="mono-label">
+                                <span class="text-brand">02</span> — SMART DEBT SIMPLIFICATION
                             </div>
-                            <div class="cf-live-badge">
-                                <span class="cf-live-dot"></span> Interactive preview
+                            <div class="badge-live">
+                                <span class="badge-dot"></span> Interactive preview
                             </div>
                         </div>
 
-                        <div class="cf-panel-content">
+                        <div class="cf-panel-content flex-col min-w-0">
                             <!-- Top Net Balance Summary Strip -->
                             <div class="net-positions-strip">
-                                <div class="net-user-chip creditor">
-                                    <div class="net-chip-top">
+                                <div class="net-user-chip creditor radius-md">
+                                    <div class="net-chip-top flex-between">
                                         <span>Maya</span>
                                         <span class="net-chip-badge">OWED</span>
                                     </div>
-                                    <div class="net-chip-val pos">+$130.50</div>
+                                    <div class="net-chip-val pos num-mono">+$130.50</div>
                                 </div>
-                                <div class="net-user-chip">
-                                    <div class="net-chip-top">
+                                <div class="net-user-chip border-default radius-md">
+                                    <div class="net-chip-top flex-between">
                                         <span>John</span>
                                         <span class="net-chip-badge">OWES</span>
                                     </div>
-                                    <div class="net-chip-val neg">-$86.50</div>
+                                    <div class="net-chip-val neg num-mono">-$86.50</div>
                                 </div>
-                                <div class="net-user-chip">
-                                    <div class="net-chip-top">
+                                <div class="net-user-chip border-default radius-md">
+                                    <div class="net-chip-top flex-between">
                                         <span>Alex</span>
                                         <span class="net-chip-badge">OWES</span>
                                     </div>
-                                    <div class="net-chip-val neg">-$44.00</div>
+                                    <div class="net-chip-val neg num-mono">-$44.00</div>
                                 </div>
-                                <div class="net-user-chip">
-                                    <div class="net-chip-top">
+                                <div class="net-user-chip border-default radius-md">
+                                    <div class="net-chip-top flex-between">
                                         <span>Liam</span>
                                         <span class="net-chip-badge">EVEN</span>
                                     </div>
-                                    <div class="net-chip-val zero">$0.00</div>
+                                    <div class="net-chip-val zero num-mono">$0.00</div>
                                 </div>
                             </div>
 
                             <!-- 3-Column Reconciliation Pipeline -->
                             <div class="reconcile-pipeline">
                                 <!-- Left: 6 Raw Debts -->
-                                <div class="reconcile-box">
+                                <div class="reconcile-box border-default radius-lg flex-col">
                                     <div>
-                                        <div class="reconcile-box-head">
+                                        <div class="reconcile-box-head flex-between border-bottom-default mono-muted">
                                             <span>RAW GROUP DEBTS</span>
                                             <span>6 ENTRIES</span>
                                         </div>
-                                        <div class="raw-debt-list" id="rawDebtList">
-                                            <div class="raw-debt-item"><span>John → Maya</span><span>$29.00</span></div>
-                                            <div class="raw-debt-item is-cancelled"><span>You →
-                                                    Maya</span><span>$38.50</span></div>
-                                            <div class="raw-debt-item is-cancelled"><span>Liam →
-                                                    You</span><span>$38.50</span></div>
-                                            <div class="raw-debt-item is-cancelled"><span>John →
-                                                    Liam</span><span>$38.50</span></div>
-                                            <div class="raw-debt-item"><span>Alex → Maya</span><span>$63.00</span>
-                                            </div>
-                                            <div class="raw-debt-item is-cancelled"><span>John →
-                                                    Alex</span><span>$19.00</span></div>
+                                        <div class="raw-debt-list flex-col" id="rawDebtList">
+                                            <div class="raw-debt-item flex-between"><span>John → Maya</span><span class="font-mono">$29.00</span></div>
+                                            <div class="raw-debt-item is-cancelled flex-between"><span>You → Maya</span><span class="font-mono">$38.50</span></div>
+                                            <div class="raw-debt-item is-cancelled flex-between"><span>Liam → You</span><span class="font-mono">$38.50</span></div>
+                                            <div class="raw-debt-item is-cancelled flex-between"><span>John → Liam</span><span class="font-mono">$38.50</span></div>
+                                            <div class="raw-debt-item flex-between"><span>Alex → Maya</span><span class="font-mono">$63.00</span></div>
+                                            <div class="raw-debt-item is-cancelled flex-between"><span>John → Alex</span><span class="font-mono">$19.00</span></div>
                                         </div>
                                     </div>
-                                    <div class="reconcile-box-foot">
+                                    <div class="reconcile-box-foot flex-between border-top-default">
                                         <span>Gross volume</span>
-                                        <strong>$226.50</strong>
+                                        <strong class="num-mono">$226.50</strong>
                                     </div>
                                 </div>
 
                                 <!-- Center: Interactive Toggle Button -->
-                                <div class="reconcile-center-bridge">
-                                    <button type="button" class="engine-pill-btn" id="toggleCancelHighlightBtn">
+                                <div class="reconcile-center-bridge flex-center flex-col">
+                                    <button type="button" class="engine-pill-btn radius-lg" id="toggleCancelHighlightBtn">
                                         <span class="arrow-icon">⚡</span>
                                         <span>AUTO-NET</span>
                                         <span>6 → 2</span>
@@ -663,142 +670,139 @@
                                 </div>
 
                                 <!-- Right: 2 Simplified Payouts -->
-                                <div class="reconcile-box optimized-box">
+                                <div class="reconcile-box optimized-box border-brand radius-lg flex-col">
                                     <div>
-                                        <div class="reconcile-box-head">
-                                            <span class="emerald-text">SIMPLIFIED PAYOUTS</span>
-                                            <span class="emerald-text">2 TRANSFERS</span>
+                                        <div class="reconcile-box-head flex-between border-bottom-default mono-muted">
+                                            <span class="text-brand">SIMPLIFIED PAYOUTS</span>
+                                            <span class="text-brand">2 TRANSFERS</span>
                                         </div>
-                                        <div class="final-payouts-stack">
-                                            <div class="payout-action-card">
-                                                <div class="payout-route">
+                                        <div class="final-payouts-stack flex-col">
+                                            <div class="payout-action-card flex-between radius-md">
+                                                <div class="payout-route flex-col">
                                                     <span class="payout-names">John → Maya</span>
                                                     <span class="payout-note">Combines 3 paths into 1 payment</span>
                                                 </div>
-                                                <span class="payout-value">$86.50</span>
+                                                <span class="payout-value num-mono text-brand">$86.50</span>
                                             </div>
 
-                                            <div class="payout-action-card">
-                                                <div class="payout-route">
+                                            <div class="payout-action-card flex-between radius-md">
+                                                <div class="payout-route flex-col">
                                                     <span class="payout-names">Alex → Maya</span>
                                                     <span class="payout-note">Net after John's $19 offset</span>
                                                 </div>
-                                                <span class="payout-value">$44.00</span>
+                                                <span class="payout-value num-mono text-brand">$44.00</span>
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="reconcile-box-foot">
+                                    <div class="reconcile-box-foot flex-between border-top-default">
                                         <span>Net volume moving</span>
-                                        <strong class="emerald-text">$130.50</strong>
+                                        <strong class="num-mono text-brand">$130.50</strong>
                                     </div>
                                 </div>
                             </div>
 
                             <!-- Bottom Impact Summary -->
-                            <div class="savings-strip-banner">
+                            <div class="savings-strip-banner flex-between radius-md">
                                 <span>4 intermediate transfers eliminated automatically</span>
-                                <strong>-$96.00 less cash moved</strong>
+                                <strong class="num-mono">-$96.00 less cash moved</strong>
                             </div>
                         </div>
                     </div>
 
                     <!-- GROUP CHAT & ACTIVITY -->
-                    <div class="cf-panel" data-panel="2" role="tabpanel">
-                        <div class="cf-panel-topbar">
-                            <div class="cf-panel-label">
-                                <span class="cf-num-accent">03</span> — GROUP CHAT &amp; ACTIVITY
+                    <div class="cf-panel min-w-0" data-panel="2" role="tabpanel">
+                        <div class="cf-panel-topbar flex-between border-bottom-default">
+                            <div class="mono-label">
+                                <span class="text-brand">03</span> — GROUP CHAT &amp; ACTIVITY
                             </div>
-                            <div class="cf-live-badge">
-                                <span class="cf-live-dot"></span> Interactive preview
+                            <div class="badge-live">
+                                <span class="badge-dot"></span> Interactive preview
                             </div>
                         </div>
 
-                        <div class="cf-panel-content chat-activity-grid">
+                        <div class="cf-panel-content chat-activity-grid min-w-0">
                             <div class="activity-feed-col">
-                                <div class="subcol-header">
+                                <div class="subcol-header flex-between">
                                     <strong>Activity</strong>
                                     <span class="mono-muted">KYOTO TRIP 2026</span>
                                 </div>
 
-                                <div class="activity-list">
+                                <div class="activity-list flex-col">
                                     <div class="activity-item">
-                                        <div class="avatar-circle bg-b">M</div>
+                                        <div class="avatar avatar-b">M</div>
                                         <div class="activity-info">
                                             <div class="activity-title">Maya added</div>
                                             <div class="activity-sub">Ryokan, 3 nights</div>
                                         </div>
-                                        <div class="activity-amount">$540.00</div>
+                                        <div class="activity-amount font-mono">$540.00</div>
                                         <div class="activity-time">2m</div>
                                     </div>
 
                                     <div class="activity-item">
-                                        <div class="avatar-circle bg-c">L</div>
+                                        <div class="avatar avatar-c">L</div>
                                         <div class="activity-info">
                                             <div class="activity-title">Liam paid</div>
                                             <div class="activity-sub">Kaiseki dinner</div>
                                         </div>
-                                        <div class="activity-amount">$186.00</div>
+                                        <div class="activity-amount font-mono">$186.00</div>
                                         <div class="activity-time">1h</div>
                                     </div>
 
                                     <div class="activity-item">
-                                        <div class="avatar-circle bg-d">A</div>
+                                        <div class="avatar avatar-d">A</div>
                                         <div class="activity-info">
                                             <div class="activity-title">Alex paid</div>
                                             <div class="activity-sub">Kinkaku-ji tickets</div>
                                         </div>
-                                        <div class="activity-amount">$32.00</div>
+                                        <div class="activity-amount font-mono">$32.00</div>
                                         <div class="activity-time">3h</div>
                                     </div>
 
                                     <div class="activity-item">
-                                        <div class="avatar-circle bg-a">J</div>
+                                        <div class="avatar avatar-a">J</div>
                                         <div class="activity-info">
                                             <div class="activity-title">John paid</div>
                                             <div class="activity-sub">Shinkansen</div>
                                         </div>
-                                        <div class="activity-amount">$87.00</div>
+                                        <div class="activity-amount font-mono">$87.00</div>
                                         <div class="activity-time">5h</div>
                                     </div>
 
                                     <div class="activity-item">
-                                        <div class="avatar-circle bg-c">L</div>
+                                        <div class="avatar avatar-c">L</div>
                                         <div class="activity-info">
                                             <div class="activity-title">Liam settled up</div>
                                             <div class="activity-sub">with Maya</div>
                                         </div>
-                                        <span class="settled-pill">Settled</span>
+                                        <span class="badge-pill badge-pill-brand">Settled</span>
                                         <div class="activity-time">6h</div>
                                     </div>
                                 </div>
                                 <div class="activity-footer">6 recent updates</div>
                             </div>
 
-                            <div class="group-chat-col">
-                                <div class="subcol-header">
+                            <div class="group-chat-col flex-col">
+                                <div class="subcol-header flex-between">
                                     <strong>Group chat</strong>
-                                    <span class="cf-live-badge"><span class="cf-live-dot"></span> Preview</span>
+                                    <span class="badge-live"><span class="badge-dot"></span> Preview</span>
                                 </div>
 
-                                <div class="chat-messages-box" id="chatMessagesBox">
+                                <div class="chat-messages-box flex-col" id="chatMessagesBox">
                                     <div class="chat-msg-left">
                                         <div class="chat-bubble-light">Settling my share tonight — one tap.</div>
                                         <div class="chat-meta">Liam · 18:42</div>
                                     </div>
 
-                                    <div class="chat-msg-right">
+                                    <div class="chat-msg-right flex-col">
                                         <div class="chat-bubble-dark">Uploaded the dinner receipt — split by item.</div>
-                                        <div class="chat-receipt-card">
-                                            <div class="receipt-card-head">
+                                        <div class="chat-receipt-card border-default">
+                                            <div class="receipt-card-head flex-between border-bottom-default">
                                                 <span>Receipt · Kaiseki dinner</span>
                                                 <strong>$186.00</strong>
                                             </div>
-                                            <div class="receipt-card-line"><span>Kaiseki set ×
-                                                    4</span><span>$120.00</span></div>
-                                            <div class="receipt-card-line"><span>Sake pairing</span><span>$42.00</span>
-                                            </div>
-                                            <div class="receipt-card-line"><span>Tea service</span><span>$24.00</span>
-                                            </div>
+                                            <div class="receipt-card-line flex-between"><span>Kaiseki set × 4</span><span>$120.00</span></div>
+                                            <div class="receipt-card-line flex-between"><span>Sake pairing</span><span>$42.00</span></div>
+                                            <div class="receipt-card-line flex-between"><span>Tea service</span><span>$24.00</span></div>
                                         </div>
                                         <div class="chat-meta">You · 18:45</div>
                                     </div>
@@ -820,29 +824,29 @@
                     </div>
 
                     <!-- SPENDING ANALYTICS -->
-                    <div class="cf-panel" data-panel="3" role="tabpanel" id="panel-analytics">
-                        <div class="cf-panel-topbar">
-                            <div class="cf-panel-label">
-                                <span class="cf-num-accent">04</span> — SPENDING ANALYTICS
+                    <div class="cf-panel min-w-0" data-panel="3" role="tabpanel" id="panel-analytics">
+                        <div class="cf-panel-topbar flex-between border-bottom-default">
+                            <div class="mono-label">
+                                <span class="text-brand">04</span> — SPENDING ANALYTICS
                             </div>
-                            <div class="cf-live-badge">
-                                <span class="cf-live-dot"></span> Interactive preview
+                            <div class="badge-live">
+                                <span class="badge-dot"></span> Interactive preview
                             </div>
                         </div>
 
-                        <div class="cf-panel-content">
-                            <div class="analytics-kpi-grid">
+                        <div class="cf-panel-content flex-col min-w-0">
+                            <div class="analytics-kpi-grid border-default radius-lg">
                                 <div class="kpi-cell">
                                     <div class="kpi-label" id="kpiMonthLabel">Group spend · March</div>
-                                    <div class="kpi-value" id="kpiTotalSpend">$1,720.00</div>
+                                    <div class="kpi-value num-mono" id="kpiTotalSpend">$1,720.00</div>
                                 </div>
                                 <div class="kpi-cell">
                                     <div class="kpi-label">Your share · monthly avg</div>
-                                    <div class="kpi-value" id="kpiYourShare">$346.67</div>
+                                    <div class="kpi-value num-mono" id="kpiYourShare">$346.67</div>
                                 </div>
                                 <div class="kpi-cell">
                                     <div class="kpi-label">Top category</div>
-                                    <div class="kpi-value" id="kpiTopCategory">Dining</div>
+                                    <div class="kpi-value num-mono" id="kpiTopCategory">Dining</div>
                                 </div>
                             </div>
 
@@ -863,79 +867,79 @@
                                                 stroke-dasharray="127.2 276.5" stroke-dashoffset="0"
                                                 transform="rotate(-90 60 60)" />
                                         </svg>
-                                        <div class="donut-center-text">
-                                            <strong id="donutCenterValue">$1,720</strong>
+                                        <div class="donut-center-text flex-center flex-col">
+                                            <strong class="num-mono" id="donutCenterValue">$1,720</strong>
                                             <span id="donutCenterSub">March</span>
                                         </div>
                                     </div>
 
-                                    <div class="donut-legend" id="donutLegend">
+                                    <div class="donut-legend flex-col" id="donutLegend">
                                         <button type="button" class="legend-item active" data-cat="Dining">
                                             <span class="legend-dot" style="background:#067A55;"></span>
-                                            <div class="legend-text">
+                                            <div class="legend-text flex-col">
                                                 <strong>Dining</strong>
-                                                <span>$791.20</span>
+                                                <span class="font-mono">$791.20</span>
                                             </div>
-                                            <span class="legend-pct">46%</span>
+                                            <span class="legend-pct font-mono">46%</span>
                                         </button>
                                         <button type="button" class="legend-item" data-cat="Stays">
                                             <span class="legend-dot" style="background:#53A888;"></span>
-                                            <div class="legend-text">
+                                            <div class="legend-text flex-col">
                                                 <strong>Stays</strong>
-                                                <span>$653.60</span>
+                                                <span class="font-mono">$653.60</span>
                                             </div>
-                                            <span class="legend-pct">38%</span>
+                                            <span class="legend-pct font-mono">38%</span>
                                         </button>
                                         <button type="button" class="legend-item" data-cat="Transit">
                                             <span class="legend-dot" style="background:#CCE7DC;"></span>
-                                            <div class="legend-text">
+                                            <div class="legend-text flex-col">
                                                 <strong>Transit</strong>
-                                                <span>$275.20</span>
+                                                <span class="font-mono">$275.20</span>
                                             </div>
-                                            <span class="legend-pct">16%</span>
+                                            <span class="legend-pct font-mono">16%</span>
                                         </button>
                                     </div>
                                 </div>
 
                                 <div class="bar-widget">
-                                    <div class="bar-widget-head">
+                                    <div class="bar-widget-head flex-between">
                                         <strong>Your share by month</strong>
                                         <span class="mono-muted">OCT — MAR</span>
                                     </div>
                                     <div class="bar-columns" id="monthlyBarColumns">
                                         <button type="button" class="bar-col" data-month="Oct" data-share="412"
                                             data-total="1890" data-top="Stays">
-                                            <span class="bar-val">$412</span>
+                                            <span class="bar-val font-mono">$412</span>
                                             <div class="bar-fill" style="height: 82%;"></div>
                                             <span class="bar-lbl">Oct</span>
                                         </button>
                                         <button type="button" class="bar-col" data-month="Nov" data-share="298"
                                             data-total="1410" data-top="Dining">
-                                            <span class="bar-val">$298</span>
+                                            <span class="bar-val font-mono">$298</span>
                                             <div class="bar-fill" style="height: 60%;"></div>
                                             <span class="bar-lbl">Nov</span>
                                         </button>
                                         <button type="button" class="bar-col" data-month="Dec" data-share="446"
                                             data-total="2150" data-top="Stays">
-                                            <span class="bar-val">$446</span>
+                                            <span class="bar-val font-mono">$446</span>
                                             <div class="bar-fill" style="height: 92%;"></div>
                                             <span class="bar-lbl">Dec</span>
                                         </button>
                                         <button type="button" class="bar-col" data-month="Jan" data-share="262"
                                             data-total="1280" data-top="Transit">
-                                            <span class="bar-val">$262</span>
+                                            <span class="bar-val font-mono">$262</span>
                                             <div class="bar-fill" style="height: 52%;"></div>
                                             <span class="bar-lbl">Jan</span>
                                         </button>
                                         <button type="button" class="bar-col" data-month="Feb" data-share="304"
                                             data-total="1520" data-top="Dining">
-                                            <span class="bar-val">$304</span>
+                                            <span class="bar-val font-mono">$304</span>
                                             <div class="bar-fill" style="height: 62%;"></div>
                                             <span class="bar-lbl">Feb</span>
                                         </button>
                                         <button type="button" class="bar-col active" data-month="March" data-share="358"
                                             data-total="1720" data-top="Dining">
-                                            <span class="bar-val">$358</span>
+                                            <span class="bar-val font-mono">$358</span>
                                             <div class="bar-fill" style="height: 74%;"></div>
                                             <span class="bar-lbl">Mar</span>
                                         </button>
@@ -948,105 +952,105 @@
             </div>
         </section>
 
-        <!-- The Old Way vs. The Balanced Way Section (Whole Section Scroll Reveal) -->
-        <section class="ovb-stage-section scroll-reveal scroll-reveal-up" id="old-vs-balanced">
+        <!-- The Old Way vs. The Balanced Way Section -->
+        <section class="ovb-stage-section container section-space scroll-reveal scroll-reveal-up" id="old-vs-balanced">
             <!-- Editorial Top Rule -->
-            <div class="ovb-eyebrow-bar">
+            <div class="section-eyebrow">
                 <span><strong>02</strong> / THE OLD WAY VS. THE BALANCED WAY</span>
                 <span>SELECT A STAGE TO COMPARE</span>
             </div>
 
             <!-- Asymmetric Header -->
-            <div class="ovb-heading-grid">
-                <h2 class="ovb-main-heading">
+            <div class="header-grid scroll-reveal scroll-reveal-up reveal-delay-100">
+                <h2 class="section-heading">
                     The old way vs.<br>
                     <span>the balanced way.</span>
                 </h2>
-                <p class="ovb-intro-copy">
+                <p class="section-subtitle">
                     Walk through five everyday moments where group expenses usually fall apart—and see how
                     BalanceSplitter keeps the numbers clean.
                 </p>
             </div>
 
-            <!-- Split Workbench: Left Step Rail + Right Dual-Half Canvas -->
+            <!-- Split Workbench -->
             <div class="ovb-workbench">
 
                 <!-- Left Navigation Steps -->
-                <div class="step-rail-list" role="tablist" aria-label="Comparison stages">
-                    <button type="button" class="step-rail-btn active" data-step="0" role="tab" aria-selected="true">
+                <div class="step-rail-list flex-col border-top-default scroll-reveal scroll-reveal-up reveal-delay-200" role="tablist" aria-label="Comparison stages">
+                    <button type="button" class="step-rail-btn active flex-between border-bottom-default" data-step="0" role="tab" aria-selected="true">
                         <div class="step-rail-left">
-                            <span class="step-idx">01</span>
+                            <span class="step-idx badge-index">01</span>
                             <span class="step-label">Logging the bill</span>
                         </div>
-                        <span class="step-chevron">→</span>
+                        <span class="step-chevron font-mono">→</span>
                     </button>
 
-                    <button type="button" class="step-rail-btn" data-step="1" role="tab" aria-selected="false">
+                    <button type="button" class="step-rail-btn flex-between border-bottom-default" data-step="1" role="tab" aria-selected="false">
                         <div class="step-rail-left">
-                            <span class="step-idx">02</span>
+                            <span class="step-idx badge-index">02</span>
                             <span class="step-label">Splitting uneven items</span>
                         </div>
-                        <span class="step-chevron">→</span>
+                        <span class="step-chevron font-mono">→</span>
                     </button>
 
-                    <button type="button" class="step-rail-btn" data-step="2" role="tab" aria-selected="false">
+                    <button type="button" class="step-rail-btn flex-between border-bottom-default" data-step="2" role="tab" aria-selected="false">
                         <div class="step-rail-left">
-                            <span class="step-idx">03</span>
+                            <span class="step-idx badge-index">03</span>
                             <span class="step-label">Finding receipt proof</span>
                         </div>
-                        <span class="step-chevron">→</span>
+                        <span class="step-chevron font-mono">→</span>
                     </button>
 
-                    <button type="button" class="step-rail-btn" data-step="3" role="tab" aria-selected="false">
+                    <button type="button" class="step-rail-btn flex-between border-bottom-default" data-step="3" role="tab" aria-selected="false">
                         <div class="step-rail-left">
-                            <span class="step-idx">04</span>
+                            <span class="step-idx badge-index">04</span>
                             <span class="step-label">Simplifying group debts</span>
                         </div>
-                        <span class="step-chevron">→</span>
+                        <span class="step-chevron font-mono">→</span>
                     </button>
 
-                    <button type="button" class="step-rail-btn" data-step="4" role="tab" aria-selected="false">
+                    <button type="button" class="step-rail-btn flex-between border-bottom-default" data-step="4" role="tab" aria-selected="false">
                         <div class="step-rail-left">
-                            <span class="step-idx">05</span>
+                            <span class="step-idx badge-index">05</span>
                             <span class="step-label">Closing out balances</span>
                         </div>
-                        <span class="step-chevron">→</span>
+                        <span class="step-chevron font-mono">→</span>
                     </button>
                 </div>
 
                 <!-- Right Dual-Half Comparison Sheet -->
-                <div class="comparison-canvas">
+                <div class="comparison-canvas radius-xl scroll-reveal scroll-reveal-up reveal-delay-300">
                     <!-- Left Half: The Old Way -->
-                    <div class="canvas-old-half">
+                    <div class="canvas-old-half flex-col">
                         <div>
-                            <div class="half-header">
-                                <span class="half-tag old"><i>✕</i> THE OLD WAY</span>
-                                <span class="half-badge old" id="oldBadge">Chat &amp; Notes</span>
+                            <div class="half-header flex-between">
+                                <span class="half-tag old font-mono"><i>✕</i> THE OLD WAY</span>
+                                <span class="badge-pill badge-pill-danger font-mono" id="oldBadge">Chat &amp; Notes</span>
                             </div>
 
                             <div class="half-content-fade" id="oldContentArea"></div>
                         </div>
 
-                        <div class="half-footer">
+                        <div class="half-footer flex-between">
                             <span>Friction cost</span>
-                            <strong id="oldFooterStat">~10 mins lost</strong>
+                            <strong class="font-mono" id="oldFooterStat">~10 mins lost</strong>
                         </div>
                     </div>
 
                     <!-- Right Half: The Balanced Way -->
-                    <div class="canvas-bal-half">
+                    <div class="canvas-bal-half flex-col">
                         <div>
-                            <div class="half-header">
-                                <span class="half-tag bal">✓ THE BALANCED WAY</span>
-                                <span class="half-badge bal" id="balBadge">BalanceSplitter</span>
+                            <div class="half-header flex-between">
+                                <span class="half-tag bal font-mono text-brand">✓ THE BALANCED WAY</span>
+                                <span class="badge-pill badge-pill-brand font-mono" id="balBadge">BalanceSplitter</span>
                             </div>
 
                             <div class="half-content-fade" id="balContentArea"></div>
                         </div>
 
-                        <div class="half-footer">
+                        <div class="half-footer flex-between">
                             <span>✓ Reconciled automatically</span>
-                            <strong id="balFooterStat">0.00 discrepancy</strong>
+                            <strong class="font-mono" id="balFooterStat">0.00 discrepancy</strong>
                         </div>
                     </div>
                 </div>
@@ -1055,32 +1059,32 @@
         </section>
 
         <!-- How It Works Section -->
-        <section class="hiw-section" id="how-it-works">
+        <section class="hiw-section container scroll-reveal scroll-reveal-up" id="how-it-works">
             <!-- Editorial Top Rule -->
-            <div class="ovb-eyebrow-bar">
+            <div class="section-eyebrow">
                 <span><strong>03</strong> / HOW IT WORKS</span>
                 <span>4 STEPS</span>
             </div>
 
             <!-- Asymmetric Header -->
-            <div class="ovb-heading-grid">
-                <h2 class="ovb-main-heading">
+            <div class="header-grid scroll-reveal scroll-reveal-up reveal-delay-100">
+                <h2 class="section-heading">
                     From first expense<br>
                     <span>to settled up.</span>
                 </h2>
-                <p class="ovb-intro-copy">
+                <p class="section-subtitle">
                     The bookkeeping stays in the background. You only do the four things that matter.
                 </p>
             </div>
 
             <!-- 4-Column Architectural Grid -->
-            <div class="hiw-grid">
+            <div class="hiw-grid border-top-hairline scroll-reveal scroll-reveal-up reveal-delay-200">
 
                 <!-- Step 01 -->
-                <div class="hiw-col">
+                <div class="hiw-col flex-col min-w-0">
                     <div>
-                        <div class="hiw-col-meta">
-                            <span class="hiw-step-num">01</span>
+                        <div class="hiw-col-meta flex-between">
+                            <span class="badge-index badge-index-brand">01</span>
                             <i class="fa-solid fa-user-group hiw-col-icon" aria-hidden="true"></i>
                         </div>
                         <h3>Create a Group</h3>
@@ -1090,7 +1094,7 @@
                         </p>
                     </div>
 
-                    <div class="hiw-widget">
+                    <div class="hiw-widget border-default radius-lg min-w-0">
                         <div class="w-avatars" aria-hidden="true">
                             <span class="w-av c1">M</span>
                             <span class="w-av c2">L</span>
@@ -1103,10 +1107,10 @@
                 </div>
 
                 <!-- Step 02 -->
-                <div class="hiw-col">
+                <div class="hiw-col flex-col min-w-0">
                     <div>
-                        <div class="hiw-col-meta">
-                            <span class="hiw-step-num">02</span>
+                        <div class="hiw-col-meta flex-between">
+                            <span class="badge-index badge-index-brand">02</span>
                             <i class="fa-regular fa-file-lines hiw-col-icon" aria-hidden="true"></i>
                         </div>
                         <h3>Log &amp; Split Bills</h3>
@@ -1115,29 +1119,29 @@
                         </p>
                     </div>
 
-                    <div class="hiw-widget w-bill-widget">
-                        <div class="w-bill-row">
+                    <div class="hiw-widget w-bill-widget border-default radius-lg min-w-0">
+                        <div class="w-bill-row flex-between">
                             <span class="w-bill-left">
                                 <i class="fa-regular fa-file-lines" aria-hidden="true"></i>
                                 Kaiseki dinner
                             </span>
-                            <span class="w-bill-amt">$186.00</span>
+                            <span class="w-bill-amt font-mono">$186.00</span>
                         </div>
-                        <div class="w-bill-row">
+                        <div class="w-bill-row flex-between">
                             <span class="w-bill-left">
                                 <i class="fa-regular fa-file-lines" aria-hidden="true"></i>
                                 Shinkansen
                             </span>
-                            <span class="w-bill-amt">$87.00</span>
+                            <span class="w-bill-amt font-mono">$87.00</span>
                         </div>
                     </div>
                 </div>
 
                 <!-- Step 03 -->
-                <div class="hiw-col">
+                <div class="hiw-col flex-col min-w-0">
                     <div>
-                        <div class="hiw-col-meta">
-                            <span class="hiw-step-num">03</span>
+                        <div class="hiw-col-meta flex-between">
+                            <span class="badge-index badge-index-brand">03</span>
                             <i class="fa-solid fa-bolt hiw-col-icon" aria-hidden="true"></i>
                         </div>
                         <h3>Auto-Balance Debts</h3>
@@ -1147,10 +1151,10 @@
                         </p>
                     </div>
 
-                    <div class="hiw-widget">
-                        <div class="w-net-row">
+                    <div class="hiw-widget border-default radius-lg min-w-0">
+                        <div class="w-net-row font-mono">
                             <span class="w-net-muted">6 debts</span>
-                            <span class="w-net-emerald">→ 2 payouts</span>
+                            <span class="text-brand">→ 2 payouts</span>
                         </div>
                         <div class="w-net-bars" aria-hidden="true">
                             <div class="w-segments">
@@ -1170,10 +1174,10 @@
                 </div>
 
                 <!-- Step 04 -->
-                <div class="hiw-col">
+                <div class="hiw-col flex-col min-w-0">
                     <div>
-                        <div class="hiw-col-meta">
-                            <span class="hiw-step-num">04</span>
+                        <div class="hiw-col-meta flex-between">
+                            <span class="badge-index badge-index-brand">04</span>
                             <i class="fa-solid fa-check hiw-col-icon" aria-hidden="true"></i>
                         </div>
                         <h3>Settle in One Tap</h3>
@@ -1182,12 +1186,12 @@
                         </p>
                     </div>
 
-                    <div class="hiw-widget">
-                        <div class="w-owe-row">
+                    <div class="hiw-widget border-default radius-lg min-w-0">
+                        <div class="w-owe-row flex-between">
                             <span class="w-owe-label">You owe Maya</span>
-                            <span class="w-owe-val">$86.50</span>
+                            <span class="w-owe-val font-mono text-danger">$86.50</span>
                         </div>
-                        <div class="w-settle-btn">
+                        <div class="w-settle-btn flex-center radius-pill">
                             <i class="fa-solid fa-check" aria-hidden="true"></i> Record payment
                         </div>
                     </div>
@@ -1197,39 +1201,39 @@
         </section>
 
         <!-- USE CASES SECTION -->
-        <section class="uc-section" id="use-cases">
-            <!-- Full-Width Top Rule & Eyebrow Bar (Matches 03 / HOW IT WORKS) -->
-            <div class="ovb-eyebrow-bar uc-top-eyebrow">
+        <section class="uc-section section-pad scroll-reveal scroll-reveal-up" id="use-cases">
+            <!-- Full-Width Top Rule & Eyebrow Bar -->
+            <div class="section-eyebrow">
                 <span><strong>04</strong> / USE CASES</span>
                 <span>4 SHARED WALLETS</span>
             </div>
 
             <!-- 2-Column Editorial Split -->
-            <div class="uc-container">
+            <div class="split-layout">
 
-                <!-- Left Column: Heading & Intro Copy -->
-                <div class="uc-left-col">
-                    <h2 class="ovb-main-heading uc-main-heading">
+                <!-- Left Column -->
+                <div class="min-w-0 scroll-reveal scroll-reveal-up reveal-delay-100">
+                    <h2 class="section-heading mb-md">
                         Built for every<br>
-                        <span class="uc-green-text">shared wallet.</span>
+                        <span>shared wallet.</span>
                     </h2>
 
-                    <p class="ovb-intro-copy uc-intro-copy">
+                    <p class="section-subtitle">
                         The same ledger adapts to a flat share, a trip, a household or a team offsite.
                     </p>
                 </div>
 
                 <!-- Right Column: 4-Row Horizontal Hairline Directory -->
-                <div class="uc-right-col">
+                <div class="min-w-0 scroll-reveal scroll-reveal-up reveal-delay-200">
                     <div class="uc-directory-list">
 
-                        <!-- Row 01: Roommates (Open by Default) -->
+                        <!-- Row 01: Roommates -->
                         <div class="uc-item active" data-uc="01">
                             <button type="button" class="uc-item-trigger" aria-expanded="true">
-                                <span class="uc-item-index">01</span>
+                                <span class="badge-index uc-item-index">01</span>
                                 <h3 class="uc-item-title">Roommates</h3>
                                 <div class="uc-item-meta">
-                                    <span class="uc-item-tag">RECURRING · MONTHLY</span>
+                                    <span class="uc-item-tag font-mono">RECURRING · MONTHLY</span>
                                     <span class="uc-item-arrow" aria-hidden="true">→</span>
                                 </div>
                             </button>
@@ -1244,10 +1248,10 @@
                         <!-- Row 02: Group Travel -->
                         <div class="uc-item" data-uc="02">
                             <button type="button" class="uc-item-trigger" aria-expanded="false">
-                                <span class="uc-item-index">02</span>
+                                <span class="badge-index uc-item-index">02</span>
                                 <h3 class="uc-item-title">Group Travel</h3>
                                 <div class="uc-item-meta">
-                                    <span class="uc-item-tag">KYOTO TRIP 2026 · 6 MEMBERS</span>
+                                    <span class="uc-item-tag font-mono">KYOTO TRIP 2026 · 6 MEMBERS</span>
                                     <span class="uc-item-arrow" aria-hidden="true">↗</span>
                                 </div>
                             </button>
@@ -1262,10 +1266,10 @@
                         <!-- Row 03: Couples -->
                         <div class="uc-item" data-uc="03">
                             <button type="button" class="uc-item-trigger" aria-expanded="false">
-                                <span class="uc-item-index">03</span>
+                                <span class="badge-index uc-item-index">03</span>
                                 <h3 class="uc-item-title">Couples</h3>
                                 <div class="uc-item-meta">
-                                    <span class="uc-item-tag">MONTHLY SPLITS</span>
+                                    <span class="uc-item-tag font-mono">MONTHLY SPLITS</span>
                                     <span class="uc-item-arrow" aria-hidden="true">↗</span>
                                 </div>
                             </button>
@@ -1280,10 +1284,10 @@
                         <!-- Row 04: Teams -->
                         <div class="uc-item" data-uc="04">
                             <button type="button" class="uc-item-trigger" aria-expanded="false">
-                                <span class="uc-item-index">04</span>
+                                <span class="badge-index uc-item-index">04</span>
                                 <h3 class="uc-item-title">Teams</h3>
                                 <div class="uc-item-meta">
-                                    <span class="uc-item-tag">OFFSITE · Q3</span>
+                                    <span class="uc-item-tag font-mono">OFFSITE · Q3</span>
                                     <span class="uc-item-arrow" aria-hidden="true">↗</span>
                                 </div>
                             </button>
@@ -1300,49 +1304,49 @@
             </div>
         </section>
 
-        <!-- FAQ SECTION (#faq) -->
-        <section id="faq" class="faq-section">
+        <!-- FAQ SECTION -->
+        <section id="faq" class="faq-section container section-pad-bottom scroll-reveal scroll-reveal-up">
             <!-- Top Eyebrow Bar -->
-            <div class="faq-top-eyebrow">
+            <div class="section-eyebrow">
                 <span><strong>05</strong> / FREQUENTLY ASKED QUESTIONS</span>
                 <span>CLEAR ANSWERS · ZERO FINE PRINT</span>
             </div>
 
             <!-- 2-Column Editorial Split -->
-            <div class="faq-split-layout">
+            <div class="split-layout">
                 <!-- Left Column: Sticky Intro + Mail Box -->
-                <div class="faq-left-col">
+                <div class="faq-left-col flex-col min-w-0 scroll-reveal scroll-reveal-up reveal-delay-100">
                     <div>
-                        <h2 class="faq-main-heading">
+                        <h2 class="section-heading mb-md">
                             Questions,<br>
-                            <span class="faq-green-text">answered.</span>
+                            <span>answered.</span>
                         </h2>
-                        <p class="faq-intro-copy">
+                        <p class="section-subtitle">
                             Everything you need to know about splitting bills, simplifying group debts, and keeping
                             shared expenses transparent.
                         </p>
                     </div>
 
-                    <div class="faq-contact-box">
+                    <div class="faq-contact-box flex-col border-top-charcoal">
                         <div class="faq-contact-header">
                             <span class="faq-contact-dot" aria-hidden="true"></span>
-                            <span class="faq-contact-label">Direct Support</span>
+                            <span class="faq-contact-label mono-label text-brand">Direct Support</span>
                         </div>
                         <p class="faq-contact-text">Any problem or doubts? Contact us via mail:</p>
-                        <a href="mailto:support@balancesplitter.com" class="faq-contact-mail">
+                        <a href="mailto:support@balancesplitter.com" class="faq-contact-mail flex-between border-default radius-sm font-mono">
                             <span>support@balancesplitter.com</span>
-                            <span class="faq-contact-arrow" aria-hidden="true">↗</span>
+                            <span class="faq-contact-arrow text-brand" aria-hidden="true">↗</span>
                         </a>
                     </div>
                 </div>
 
-                <!-- Right Column: Compact Editorial Hairline Accordion Boxes -->
-                <div class="faq-container">
-                    <div class="faq-item active">
+                <!-- Right Column: Accordion Boxes -->
+                <div class="faq-container border-top-charcoal scroll-reveal scroll-reveal-up reveal-delay-200">
+                    <div class="faq-item active border-bottom-strong">
                         <button class="faq-question" type="button" aria-expanded="true">
-                            <span class="faq-index">01</span>
+                            <span class="badge-index faq-index">01</span>
                             <span class="faq-question-text">Is BalanceSplitter completely free to use?</span>
-                            <span class="icon" aria-hidden="true">
+                            <span class="icon flex-center" aria-hidden="true">
                                 <span></span>
                                 <span></span>
                             </span>
@@ -1355,11 +1359,11 @@
                         </div>
                     </div>
 
-                    <div class="faq-item">
+                    <div class="faq-item border-bottom-strong">
                         <button class="faq-question" type="button" aria-expanded="false">
-                            <span class="faq-index">02</span>
+                            <span class="badge-index faq-index">02</span>
                             <span class="faq-question-text">How does Smart Debt Simplification reduce payments?</span>
-                            <span class="icon" aria-hidden="true">
+                            <span class="icon flex-center" aria-hidden="true">
                                 <span></span>
                                 <span></span>
                             </span>
@@ -1372,11 +1376,11 @@
                         </div>
                     </div>
 
-                    <div class="faq-item">
+                    <div class="faq-item border-bottom-strong">
                         <button class="faq-question" type="button" aria-expanded="false">
-                            <span class="faq-index">03</span>
+                            <span class="badge-index faq-index">03</span>
                             <span class="faq-question-text">Can I split a bill unevenly or item-by-item?</span>
-                            <span class="icon" aria-hidden="true">
+                            <span class="icon flex-center" aria-hidden="true">
                                 <span></span>
                                 <span></span>
                             </span>
@@ -1390,11 +1394,11 @@
                         </div>
                     </div>
 
-                    <div class="faq-item">
+                    <div class="faq-item border-bottom-strong">
                         <button class="faq-question" type="button" aria-expanded="false">
-                            <span class="faq-index">04</span>
+                            <span class="badge-index faq-index">04</span>
                             <span class="faq-question-text">Do friends need to install an app to view splits?</span>
-                            <span class="icon" aria-hidden="true">
+                            <span class="icon flex-center" aria-hidden="true">
                                 <span></span>
                                 <span></span>
                             </span>
@@ -1407,11 +1411,11 @@
                         </div>
                     </div>
 
-                    <div class="faq-item">
+                    <div class="faq-item border-bottom-charcoal">
                         <button class="faq-question" type="button" aria-expanded="false">
-                            <span class="faq-index">05</span>
+                            <span class="badge-index faq-index">05</span>
                             <span class="faq-question-text">Are group chats and expense ledgers private?</span>
-                            <span class="icon" aria-hidden="true">
+                            <span class="icon flex-center" aria-hidden="true">
                                 <span></span>
                                 <span></span>
                             </span>
@@ -1428,62 +1432,62 @@
         </section>
 
         <!-- GET STARTED — FINAL CTA SECTION -->
-        <section id="get-started" class="gs-section">
+        <section id="get-started" class="gs-section container section-pad-top section-pad-bottom border-top-strong scroll-reveal scroll-reveal-up">
             <!-- Top Eyebrow Bar -->
-            <div class="gs-top-eyebrow">
+            <div class="section-eyebrow section-eyebrow-plain section-eyebrow-lg">
                 <span><strong>06</strong> / GET STARTED</span>
                 <span>MAKE SPACE FOR WHAT MATTERS</span>
             </div>
 
             <!-- 2-Column Editorial Split -->
-            <div class="gs-split-layout">
-                <!-- Left Column: Vertically Centered -->
-                <div class="gs-left-col">
-                    <h2 class="gs-main-heading">
+            <div class="split-layout split-layout-center">
+                <!-- Left Column -->
+                <div class="gs-left-col flex-col min-w-0 scroll-reveal scroll-reveal-up reveal-delay-100">
+                    <h2 class="section-heading gs-main-heading">
                         Stop doing spreadsheet<br>
-                        <span class="gs-green-text">math after dinner.</span>
+                        <span>math after dinner.</span>
                     </h2>
-                    <p class="gs-left-note">
+                    <p class="mono-label gs-left-note">
                         Zero hidden fees · Built for shared wallets.
                     </p>
                 </div>
 
-                <!-- Right Column: Intro + 3 Steps + Pill Button -->
-                <div class="gs-right-col">
-                    <p class="gs-intro">
+                <!-- Right Column -->
+                <div class="gs-right-col flex-col min-w-0 scroll-reveal scroll-reveal-up reveal-delay-200">
+                    <p class="section-subtitle mb-lg">
                         Create your first group, invite your people and add one expense. The balances take care of themselves.
                     </p>
 
-                    <div class="gs-steps-list" role="list">
-                        <div class="gs-step-item" role="listitem">
+                    <div class="gs-steps-list border-top-strong mb-lg" role="list">
+                        <div class="gs-step-item flex-between border-bottom-default" role="listitem">
                             <div class="gs-step-left">
-                                <span class="gs-step-index">01</span>
+                                <span class="badge-index badge-index-brand">01</span>
                                 <span class="gs-step-label">Create a group</span>
                             </div>
-                            <span class="gs-step-meta">~10 sec</span>
+                            <span class="gs-step-meta font-mono">~10 sec</span>
                         </div>
-                        <div class="gs-step-item" role="listitem">
+                        <div class="gs-step-item flex-between border-bottom-default" role="listitem">
                             <div class="gs-step-left">
-                                <span class="gs-step-index">02</span>
+                                <span class="badge-index badge-index-brand">02</span>
                                 <span class="gs-step-label">Invite your people</span>
                             </div>
-                            <span class="gs-step-meta">Link or code</span>
+                            <span class="gs-step-meta font-mono">Link or code</span>
                         </div>
-                        <div class="gs-step-item" role="listitem">
+                        <div class="gs-step-item flex-between border-bottom-strong" role="listitem">
                             <div class="gs-step-left">
-                                <span class="gs-step-index">03</span>
+                                <span class="badge-index badge-index-brand">03</span>
                                 <span class="gs-step-label">Add your first expense</span>
                             </div>
-                            <span class="gs-step-meta">5 split modes</span>
+                            <span class="gs-step-meta font-mono">5 split modes</span>
                         </div>
                     </div>
 
                     <div class="gs-cta-row">
-                        <a href="#signup" class="gs-cta-btn" id="gs-create-group-btn">
+                        <a href="#signup" class="btn-primary btn-full-mobile" id="gs-create-group-btn">
                             <span>Create your first group</span>
-                            <span class="gs-cta-arrow" aria-hidden="true">→</span>
+                            <span class="btn-arrow" aria-hidden="true">→</span>
                         </a>
-                        <span class="gs-cta-sub">Free forever · No card needed</span>
+                        <span class="gs-cta-sub font-mono">Free forever · No card needed</span>
                     </div>
                 </div>
             </div>
@@ -1505,10 +1509,8 @@
         </svg>
     </button>
 
-    <!-- Receipt Split Logic -->
+    <!-- Page & Component JS -->
     <script src="/JS/Pages/LandingPage/LandingPage.js"></script>
-
-    <!-- JS Links (Inside <body>) -->
     <script src="/JS/Navbar.js"></script>
     <script src="/JS/Components/BackToTop.js"></script>
     <script src="/JS/Components/Scrollbar.js"></script>

@@ -1,73 +1,61 @@
-// SCROLL DIRECTION DETECTION
-let lastScrollY = window.scrollY;
-let scrollDirection = "down";
-
-window.addEventListener(
-    "scroll",
-    () => {
-        const currentScrollY = window.scrollY;
-
-        if (currentScrollY > lastScrollY) {
-            scrollDirection = "down";
-        } else if (currentScrollY < lastScrollY) {
-            scrollDirection = "up";
-        }
-
-        lastScrollY = currentScrollY;
-    },
-    { passive: true }
-);
-
-// SCROLL REVEAL ANIMATIONS
+// JS/Components/Reveal.js
 document.addEventListener("DOMContentLoaded", () => {
+    const revealElements = Array.from(document.querySelectorAll(".scroll-reveal"));
 
-    const revealElements = document.querySelectorAll(".scroll-reveal");
+    if (!revealElements.length) return;
 
-    // Show everything if Intersection Observer is unsupported
-    if (!("IntersectionObserver" in window)) {
-        revealElements.forEach((element) => {
-            element.classList.add("active");
+    const revealElement = (el) => {
+        el.classList.add("active");
+    };
+
+    // Immediate check for elements already in or above the viewport
+    const checkInView = () => {
+        const triggerBottom = window.innerHeight * 0.92;
+        revealElements.forEach((el) => {
+            if (el.classList.contains("active")) return;
+            const rect = el.getBoundingClientRect();
+            if (rect.top <= triggerBottom) {
+                revealElement(el);
+            }
         });
-        return;
-    }
+    };
 
-    // Respect reduced-motion preferences
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        revealElements.forEach((element) => {
-            element.classList.add("active");
-        });
-        return;
-    }
-
-    const observer = new IntersectionObserver(
-        (entries) => {
-
-            entries.forEach((entry) => {
-                const element = entry.target;
-
-                if (entry.isIntersecting) {
-                    // Apply direction only to directional elements
-                    if (
-                        element.classList.contains(
-                            "scroll-reveal-directional"
-                        )
-                    ) {
-                        element.dataset.direction = scrollDirection;
+    // Primary trigger using IntersectionObserver
+    if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(
+            (entries, obs) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        revealElement(entry.target);
+                        obs.unobserve(entry.target); // Reveal once; stay visible on scroll up
                     }
-                    element.classList.add("active");
-                } else {
-                    // Reset so it can animate again on re-entry
-                    element.classList.remove("active");
-                }
-            });
+                });
+            },
+            {
+                threshold: 0.01,
+                rootMargin: "0px 0px -40px 0px"
+            }
+        );
+
+        revealElements.forEach((el) => observer.observe(el));
+    }
+
+    // Fallback scroll listener so elements never stay stuck hidden
+    let ticking = false;
+    window.addEventListener(
+        "scroll",
+        () => {
+            if (!ticking) {
+                window.requestAnimationFrame(() => {
+                    checkInView();
+                    ticking = false;
+                });
+                ticking = true;
+            }
         },
-        {
-            threshold: 0.15,
-            rootMargin: "0px 0px -30px 0px"
-        }
+        { passive: true }
     );
 
-    revealElements.forEach((element) => {
-        observer.observe(element);
-    });
+    // Run once on initial page load
+    checkInView();
 });

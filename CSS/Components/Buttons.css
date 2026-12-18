@@ -1,0 +1,121 @@
+/* CSS/Components/Buttons.css */
+
+/* Global Button Transition */
+button,
+[role="button"],
+.btn-primary,
+.btn-secondary,
+.header-login-button,
+.header-get-started-button {
+    transition-property: background-color, color, border-color, box-shadow, transform, opacity !important;
+    transition-duration: 0.2s !important;
+    transition-timing-function: ease !important;
+}
+
+/* Shared Button Base */
+.btn-primary,
+.btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+/* Primary Pill Button */
+.btn-primary {
+    justify-content: center;
+    gap: 10px;
+    padding: 15px 30px;
+    border: none;
+    border-radius: 999px;
+    background-color: var(--text-primary);
+    color: var(--color-white);
+    box-shadow: var(--shadow-pill);
+}
+
+.btn-primary:hover {
+    background-color: var(--brand-primary);
+    box-shadow: var(--shadow-brand-button);
+    transform: translateY(-1px);
+}
+
+.btn-primary i,
+.btn-primary .btn-arrow {
+    font-size: 0.9rem;
+    line-height: 1;
+    transition: transform 0.2s ease !important;
+}
+
+.btn-primary:hover i,
+.btn-primary:hover .btn-arrow {
+    transform: translateX(3px);
+}
+
+/* Secondary Underline Button */
+.btn-secondary {
+    gap: 8px;
+    padding: 6px 0;
+    border: none;
+    border-bottom: 1.5px solid var(--text-secondary);
+    background: transparent;
+    color: var(--text-primary);
+}
+
+.btn-secondary:hover {
+    color: var(--text-brand);
+    border-bottom-color: var(--brand-primary);
+}
+
+.btn-secondary i {
+    font-size: 0.8rem;
+    transition: transform 0.2s ease !important;
+}
+
+.btn-secondary:hover i {
+    transform: translateY(2px);
+}
+
+/* Responsive Buttons */
+@media (max-width: 900px) {
+    .btn-primary {
+        padding: 10px 18px;
+        font-size: 0.8rem;
+        gap: 6px;
+    }
+
+    .btn-secondary {
+        font-size: 0.8rem;
+        padding: 4px 0;
+    }
+}
+
+@media (max-width: 768px) {
+    .btn-primary {
+        padding: 11px 20px;
+        font-size: 0.84rem;
+    }
+
+    .btn-secondary {
+        font-size: 0.84rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .btn-primary {
+        padding: 10px 18px;
+        font-size: 0.8rem;
+    }
+
+    .btn-secondary {
+        font-size: 0.8rem;
+    }
+
+    .btn-full-mobile {
+        width: 100%;
+        padding: 14px 22px;
+        font-size: 0.9rem;
+    }
+}

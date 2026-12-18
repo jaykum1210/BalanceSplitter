@@ -1,0 +1,74 @@
+/* CSS/Base/Borders.css */
+
+/* Top Borders */
+.border-top-strong {
+    border-top: 1.5px solid var(--text-primary);
+}
+
+.border-top-charcoal {
+    border-top: 1.5px solid var(--color-charcoal);
+}
+
+.border-top-default {
+    border-top: 1px solid var(--border-default);
+}
+
+.border-top-hairline {
+    border-top: 1px solid var(--border-hairline);
+}
+
+/* Bottom Borders */
+.border-bottom-default {
+    border-bottom: 1px solid var(--border-default);
+}
+
+.border-bottom-strong {
+    border-bottom: 1px solid var(--border-strong);
+}
+
+.border-bottom-charcoal {
+    border-bottom: 1.5px solid var(--color-charcoal);
+}
+
+.border-bottom-hairline {
+    border-bottom: 1px solid var(--border-hairline);
+}
+
+/* Full Borders */
+.border-default {
+    border: 1px solid var(--border-default);
+}
+
+.border-brand {
+    border: 1px solid var(--brand-primary);
+}
+
+/* Dashed Dividers */
+.divider-dashed {
+    border: none;
+    border-top: 1px dashed var(--border-default);
+}
+
+.divider-line {
+    width: 100%;
+    border: none;
+    border-top: 1px solid var(--text-secondary);
+}
+
+/* Border Radius */
+.radius-sm { border-radius: 10px; }
+.radius-md { border-radius: 14px; }
+.radius-lg { border-radius: 16px; }
+.radius-xl { border-radius: 24px; }
+.radius-pill { border-radius: 999px; }
+
+/* Responsive Radius */
+@media (max-width: 768px) {
+    .radius-xl { border-radius: 18px; }
+    .radius-lg { border-radius: 12px; }
+}
+
+@media (max-width: 480px) {
+    .radius-xl { border-radius: 14px; }
+    .radius-lg { border-radius: 10px; }
+}

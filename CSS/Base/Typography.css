@@ -1,0 +1,121 @@
+/* CSS/Base/Typography.css */
+
+/* Reusable Text Color Helpers */
+.text-primary { color: var(--text-primary); }
+.text-body { color: var(--text-body); }
+.text-secondary { color: var(--text-secondary); }
+.text-muted { color: var(--text-muted); }
+.text-brand { color: var(--text-brand); }
+.text-danger { color: var(--status-danger); }
+
+/* Font Family Helpers */
+.font-mono { font-family: var(--font-mono); }
+.font-sans { font-family: var(--font-sans); }
+
+/* Section Main Heading (Unifies cf-main-title, ovb-main-heading, uc-main-heading, faq-main-heading, gs-main-heading) */
+.section-heading {
+    font-size: clamp(2.35rem, 4.1vw, 3.6rem);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1.05;
+    color: var(--text-primary);
+    margin: 0;
+}
+
+.section-heading span {
+    color: var(--text-brand);
+}
+
+/* Section Intro / Subtitle (Unifies cf-main-subtitle, ovb-intro-copy, uc-intro-copy, faq-intro-copy, gs-intro) */
+.section-subtitle {
+    font-size: 1rem;
+    line-height: 1.62;
+    color: var(--text-secondary);
+    max-width: 410px;
+    margin: 0;
+}
+
+/* Monospace Small Labels */
+.mono-label {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+}
+
+.mono-muted {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    color: var(--text-secondary);
+}
+
+/* Numeric / Amount Monospace Style */
+.num-mono {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Responsive Typography */
+@media (max-width: 1024px) {
+    .section-heading {
+        font-size: clamp(2.1rem, 4.4vw, 2.85rem);
+    }
+}
+
+@media (max-width: 900px) {
+    .section-heading {
+        font-size: clamp(1.95rem, 4.2vw, 2.45rem);
+    }
+
+    .section-subtitle {
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .section-heading {
+        font-size: clamp(1.75rem, 6vw, 2.25rem);
+    }
+
+    .section-subtitle {
+        font-size: 0.84rem;
+        max-width: 100%;
+    }
+
+    .mono-label {
+        font-size: 0.66rem;
+    }
+
+    .mono-muted {
+        font-size: 0.56rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .section-heading {
+        font-size: 1.75rem;
+    }
+
+    .section-subtitle {
+        font-size: 0.82rem;
+    }
+
+    .mono-label {
+        font-size: 0.6rem;
+        letter-spacing: 0.1em;
+    }
+}
+
+@media (max-width: 360px) {
+    .section-heading {
+        font-size: 1.55rem;
+    }
+
+    .mono-label {
+        font-size: 0.54rem;
+        letter-spacing: 0.08em;
+    }
+}
