@@ -450,7 +450,7 @@
 
 .marquee-item {
     color: var(--color-white);
-    opacity: 0.72;
+    opacity: 0.78;
 }
 
 .marquee-separator {
@@ -1878,15 +1878,15 @@
 
 /* Final CTA */
 #get-started.gs-section {
-    padding-top: clamp(48px, 5vw, 72px);
+    padding-top: 0;
     padding-bottom: clamp(48px, 5vw, 72px);
 }
 
 #get-started .section-eyebrow {
     margin-top: 0;
     margin-bottom: 1.5rem;
-    padding-top: 0;
-    padding-bottom: 0.75rem;
+    padding-top: 1rem;
+    padding-bottom: 0;
 }
 
 #get-started.gs-section .gs-left-col {
