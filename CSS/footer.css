@@ -1,0 +1,194 @@
+/* =========================================================
+   BALANCESPLITTER FOOTER
+   Uses variables from LightTheme.css & DarkTheme.css
+   ========================================================= */
+.site-footer {
+    position: relative;
+    width: 100%;
+    background-color: var(--bg-surface);
+    border-top: 1px solid var(--border-hairline);
+    overflow: hidden;
+}
+
+.footer-inner {
+    max-width: 1360px;
+    margin: 0 auto;
+    padding: 76px clamp(20px, 5vw, 64px) 0;
+}
+
+/* Top Row: Brand + 3 Navigation Columns */
+.footer-main {
+    display: grid;
+    grid-template-columns: minmax(280px, 1.9fr) repeat(3, minmax(150px, 1fr));
+    gap: 48px 36px;
+    padding-bottom: 64px;
+    border-bottom: 1px solid var(--border-hairline);
+}
+
+/* Left Brand Column */
+.footer-brand-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: var(--text-primary);
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    margin-bottom: 18px;
+}
+
+.footer-logo-img {
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+    display: block;
+    border-radius: 7px;
+}
+
+.footer-brand-wordmark span {
+    color: var(--brand-primary);
+}
+
+.footer-tagline {
+    font-size: 14.5px;
+    line-height: 1.65;
+    color: var(--text-secondary);
+    max-width: 340px;
+}
+
+/* Link Columns */
+.footer-col-title {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-primary);
+    margin-bottom: 20px;
+}
+
+.footer-link-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.footer-link {
+    display: inline-block;
+    color: var(--text-secondary);
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.footer-link:hover {
+    color: var(--text-primary);
+}
+
+/* Bottom Copyright Row */
+.footer-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 26px 0 36px;
+}
+
+.footer-copy {
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.footer-note {
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+/* =========================================================
+   FULL 100VW BOTTOM WATERMARK WORDMARK
+   ========================================================= */
+.footer-watermark-wrap {
+    width: 100vw;
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+    overflow: hidden;
+    line-height: 0;
+    user-select: none;
+    pointer-events: none;
+    padding: 0 1vw;
+    -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.9) 25%, rgba(0, 0, 0, 0.08) 100%);
+    mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.9) 25%, rgba(0, 0, 0, 0.08) 100%);
+}
+
+.footer-watermark-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.footer-watermark-text {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-weight: 800;
+    font-size: 165px;
+    letter-spacing: -0.04em;
+    fill: var(--text-primary);
+    opacity: 0.07;
+}
+
+/* =========================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================= */
+@media (max-width: 1024px) {
+    .footer-inner {
+        padding: 64px clamp(20px, 4vw, 48px) 0;
+    }
+
+    .footer-main {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 40px 28px;
+        padding-bottom: 52px;
+    }
+
+    .footer-brand-col {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 768px) {
+    .footer-inner {
+        padding: 56px 24px 0;
+    }
+
+    /* Keep all 3 link columns in 1 equal row */
+    .footer-main {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 32px 20px;
+    }
+}
+
+@media (max-width: 520px) {
+    .footer-inner {
+        padding: 48px 20px 0;
+    }
+
+    /* Mobile: 2 columns */
+    .footer-main {
+        grid-template-columns: repeat(2, 1fr);
+        gap: auto auto;
+        padding-bottom: 40px;
+    }
+
+    .footer-brand-col {
+        grid-column: 1 / -1;
+    }
+
+    .footer-meta {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 20px 0 26px;
+    }
+}

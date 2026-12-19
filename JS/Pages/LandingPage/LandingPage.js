@@ -712,3 +712,87 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 });
+
+
+// NAVBAR: SMOOTH SCROLL & ACTIVE SECTION UNDERLINE
+document.addEventListener("DOMContentLoaded", () => {
+    const navLinks = document.querySelectorAll('nav a[href^="#"], .navbar a[href^="#"], header a[href^="#"]');
+    if (!navLinks.length) return;
+
+    // Collect only sections that match a navbar link's href
+    const sectionMap = Array.from(navLinks)
+        .map((link) => {
+            const id = link.getAttribute("href");
+            if (!id || id === "#") return null;
+            const section = document.querySelector(id);
+            return section ? { link, section } : null;
+        })
+        .filter(Boolean);
+
+    // Optional: adjust this number if your navbar is fixed/sticky
+    const header = document.querySelector("header, .navbar");
+    const getOffset = () => (header ? header.offsetHeight : 0);
+
+    // Forced smooth scroll to target Y position
+    function smoothScrollTo(targetY, duration = 600) {
+        const startPosition = window.scrollY;
+        const distance = targetY - startPosition;
+        let startTime = null;
+
+        function scrollStep(currentTime) {
+            if (!startTime) startTime = currentTime;
+            const elapsed = currentTime - startTime;
+            const progress = Math.min(elapsed / duration, 1);
+
+            // Smooth ease-out curve
+            const ease = 1 - Math.pow(1 - progress, 3);
+
+            window.scrollTo(0, startPosition + distance * ease);
+
+            if (progress < 1) {
+                requestAnimationFrame(scrollStep);
+            }
+        }
+
+        requestAnimationFrame(scrollStep);
+    }
+
+    // 1. Smooth scroll on navbar link click
+    sectionMap.forEach(({ link, section }) => {
+        link.addEventListener("click", (e) => {
+            e.preventDefault();
+
+            const targetY =
+                section.getBoundingClientRect().top + window.scrollY - getOffset();
+
+            smoothScrollTo(Math.max(0, targetY), 600);
+
+            // Update active class immediately on click
+            navLinks.forEach((l) => l.classList.remove("active"));
+            link.classList.add("active");
+        });
+    });
+
+    // 2. Highlight active navbar link based on visible section
+    function updateActiveNavLink() {
+        const scrollPos = window.scrollY + getOffset() + 120;
+        let activeItem = null;
+
+        sectionMap.forEach((item) => {
+            const top = item.section.offsetTop;
+            const bottom = top + item.section.offsetHeight;
+            if (scrollPos >= top && scrollPos < bottom) {
+                activeItem = item;
+            }
+        });
+
+        navLinks.forEach((l) => l.classList.remove("active"));
+        if (activeItem) {
+            activeItem.link.classList.add("active");
+        }
+    }
+
+    window.addEventListener("scroll", updateActiveNavLink, { passive: true });
+    window.addEventListener("resize", updateActiveNavLink);
+    updateActiveNavLink();
+});

@@ -2,7 +2,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const ringProgress = document.getElementById("ringProgress");
     const backTop = document.getElementById("backTop");
-    const footer = document.getElementById("footer");
 
     const CIRCUMFERENCE = 2 * Math.PI * 18;
 
@@ -10,22 +9,6 @@ document.addEventListener("DOMContentLoaded", () => {
     if (ringProgress) {
         ringProgress.style.strokeDasharray = CIRCUMFERENCE;
         ringProgress.style.strokeDashoffset = CIRCUMFERENCE;
-    }
-
-    // Check footer overlap
-    function checkFooterOverlap() {
-        if (!footer || !backTop) return;
-
-        const footerRect = footer.getBoundingClientRect();
-        const buttonRect = backTop.getBoundingClientRect();
-
-        const isOverlapping =
-            footerRect.top < buttonRect.bottom &&
-            footerRect.bottom > buttonRect.top &&
-            footerRect.left < buttonRect.right &&
-            footerRect.right > buttonRect.left;
-
-        backTop.classList.toggle("overlap-footer", isOverlapping);
     }
 
     // Update circular progress and button visibility
@@ -50,9 +33,6 @@ document.addEventListener("DOMContentLoaded", () => {
         if (backTop) {
             backTop.classList.toggle("visible", scrollTop > 400);
         }
-
-        // Footer overlap
-        checkFooterOverlap();
     }
 
     // Scroll event
@@ -63,19 +43,31 @@ document.addEventListener("DOMContentLoaded", () => {
     // Resize event
     window.addEventListener("resize", updateBackToTop);
 
-    // Back to top button
+    // Back to top button (forced smooth scroll)
     if (backTop) {
-        backTop.addEventListener("click", () => {
+        backTop.addEventListener("click", (e) => {
+            e.preventDefault();
 
-            const prefersReducedMotion = window.matchMedia(
-                "(prefers-reduced-motion: reduce)"
-            ).matches;
+            const startPosition = window.scrollY;
+            const duration = 600; // milliseconds (lower = faster, higher = slower)
+            let startTime = null;
 
-            window.scrollTo({
-                top: 0,
-                behavior: prefersReducedMotion ? "auto" : "smooth"
-            });
+            function scrollStep(currentTime) {
+                if (!startTime) startTime = currentTime;
+                const elapsed = currentTime - startTime;
+                const progress = Math.min(elapsed / duration, 1);
 
+                // Smooth ease-out curve
+                const ease = 1 - Math.pow(1 - progress, 3);
+
+                window.scrollTo(0, startPosition * (1 - ease));
+
+                if (progress < 1) {
+                    requestAnimationFrame(scrollStep);
+                }
+            }
+
+            requestAnimationFrame(scrollStep);
         });
     }
 

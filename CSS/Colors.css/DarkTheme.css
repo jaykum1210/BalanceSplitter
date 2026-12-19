@@ -1,8 +1,8 @@
 :root {
     /* BASE & BRAND PALETTE */
     --color-black: #FFFFFF;            /* Inverted for dark-mode icons/contrast */
-    --color-white: #121212;            /* Inverted base surface */
-    --color-charcoal: #E5E5E7;
+    --color-white: #090909;            /* Inverted base surface */
+    --color-charcoal: #f1f1f1;
     --color-slate: #94A3B8;
 
     /* Brand Emerald Scale */

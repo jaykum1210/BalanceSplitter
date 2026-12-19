@@ -122,11 +122,13 @@ header::before {
     transition: transform 0.3s ease-in-out !important;
 }
 
-.nav-links:hover::after {
+.nav-links:hover::after,
+.nav-links.active::after {
     transform: scaleX(1);
 }
 
-.nav-links:hover {
+.nav-links:hover,
+.nav-links.active {
     color: var(--text-primary);
 }
 
