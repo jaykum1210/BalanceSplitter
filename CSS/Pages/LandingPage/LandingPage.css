@@ -91,7 +91,6 @@
     line-height: 1.5;
     color: var(--text-primary);
 }
-
 /* Receipt Wrapper */
 .receipt-wrapper {
     position: relative;
@@ -103,13 +102,14 @@
 .receipt {
     position: relative;
     width: clamp(280px, 28vw, 390px);
-    background-color: var(--bg-surface);
+    background-color: #FFFFFF;
+    color: #0D0D0D;
     padding: 34px 30px 36px;
     font-size: 11.5px;
     letter-spacing: 0.04em;
 }
 
-/* Zigzag Edges */
+/* Zigzag Edges (Always White) */
 .receipt::before,
 .receipt::after {
     content: "";
@@ -124,14 +124,14 @@
 
 .receipt::before {
     top: -8px;
-    background-image: linear-gradient(135deg, transparent 50%, var(--bg-surface) 50%),
-        linear-gradient(225deg, transparent 50%, var(--bg-surface) 50%);
+    background-image: linear-gradient(135deg, transparent 50%, #FFFFFF 50%),
+        linear-gradient(225deg, transparent 50%, #FFFFFF 50%);
 }
 
 .receipt::after {
     bottom: -8px;
-    background-image: linear-gradient(45deg, transparent 50%, var(--bg-surface) 50%),
-        linear-gradient(315deg, transparent 50%, var(--bg-surface) 50%);
+    background-image: linear-gradient(45deg, transparent 50%, #FFFFFF 50%),
+        linear-gradient(315deg, transparent 50%, #FFFFFF 50%);
 }
 
 /* Receipt Header */
@@ -154,6 +154,7 @@
     font-weight: 800;
     letter-spacing: 0.14em;
     margin-bottom: 4px;
+    color: #0D0D0D;
 }
 
 .brand-subtitle,
@@ -163,7 +164,7 @@
 .member-tags,
 .settle-sub,
 .thank-you {
-    color: var(--text-secondary);
+    color: #6E6E6E;
 }
 
 .brand-subtitle {
@@ -191,7 +192,7 @@
 
 .leader {
     flex: 1;
-    border-bottom: 1px dotted var(--border-default);
+    border-bottom: 1px dotted #D2D2D2;
     margin: 0 8px;
     position: relative;
     top: -3px;
@@ -202,6 +203,7 @@
 .member-name,
 .receipt-number {
     font-weight: 700;
+    color: #0D0D0D;
 }
 
 .item-qty {
@@ -212,17 +214,19 @@
 .item-price,
 .member-amount {
     font-weight: 500;
+    color: #1C1C1E;
 }
 
 /* Receipt Dividers */
 .dashed-divider {
     margin: 16px 0;
+    border-top-color: #CFCFCF;
 }
 
 .double-divider {
     height: 4px;
-    border-top: 1px solid var(--text-secondary);
-    border-bottom: 1px solid var(--text-secondary);
+    border-top: 1px solid #6E6E6E;
+    border-bottom: 1px solid #6E6E6E;
     margin: 16px 0 18px;
 }
 
@@ -234,7 +238,7 @@
 .total-amount {
     font-size: 13px;
     font-weight: 800;
-    color: var(--color-black);
+    color: #000000;
 }
 
 /* Split Controls */
@@ -251,7 +255,7 @@
     font-family: inherit;
     font-size: 10.5px;
     background: transparent;
-    color: var(--text-secondary);
+    color: #6E6E6E;
     border: 1px solid transparent;
     padding: 4px 8px;
     cursor: pointer;
@@ -260,15 +264,15 @@
 }
 
 .split-btn:hover:not(.active) {
-    color: var(--text-primary);
-    background-color: var(--bg-surface-muted);
+    color: #0D0D0D;
+    background-color: #F6F6F6;
 }
 
 .split-btn.active {
-    background-color: var(--text-primary);
-    color: var(--color-white);
+    background-color: #0D0D0D;
+    color: #FFFFFF;
     font-weight: 700;
-    outline: 1.5px solid var(--brand-primary);
+    outline: 1.5px solid #067A55;
     outline-offset: 2px;
 }
 
@@ -278,7 +282,7 @@
 
 .owed-text {
     font-weight: 800;
-    color: var(--text-brand);
+    color: #067A55;
 }
 
 .settle-sub {
@@ -319,15 +323,15 @@
     right: -24px;
     bottom: 24px;
     transform: rotate(-10deg);
-    border: 1.5px solid var(--brand-primary-hover);
+    border: 1.5px solid #1d895f;
     border-radius: 6px;
     padding: 2px;
-    background-color: var(--glass-white-tint);
+    background-color: rgba(255, 255, 255, 0.25);
     pointer-events: none;
 }
 
 .stamp-inner {
-    border: 1px solid var(--border-brand-accent);
+    border: 1px solid #59b58c;
     border-radius: 4px;
     padding: 6px 20px 5px;
     text-align: center;
@@ -338,7 +342,7 @@
     font-weight: 800;
     letter-spacing: 0.08em;
     line-height: 1.1;
-    color: var(--text-brand);
+    color: #067A55;
 }
 
 .stamp-sub {
@@ -346,7 +350,12 @@
     font-weight: 700;
     letter-spacing: 0.08em;
     margin-top: 2px;
-    color: var(--brand-primary-dark);
+    color: #1a422e;
+}
+
+/* Dark Mode Pop-Out for White Receipt on pure #000000 background */
+[data-theme="dark"] .receipt-wrapper {
+    filter: drop-shadow(var(--shadow-receipt));
 }
 
 /* Stats Strip */
