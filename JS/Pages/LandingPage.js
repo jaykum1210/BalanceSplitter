@@ -1,92 +1,79 @@
-// HERO RECEIPT: DATA & CONFIGURATION
-const totalBill = 186.00;
+// =========================================================
+// 1. HERO RECEIPT: DATA, SPLIT RENDERER & CONTROLS
+// =========================================================
+document.addEventListener("DOMContentLoaded", () => {
+    const receiptTotalBill = 186.00;
 
-/* Receipt Line Items & Per-Person Unit Costs */
-const items = {
-    baati: { label: 'BAATI', unitPrice: 120.00 / 4 },
-    lassi: { label: 'LASSI', unitPrice: 42.00 / 3 },
-    chai: { label: 'CHAI', unitPrice: 24.00 / 4 }
-};
+    /* Receipt Line Items & Per-Person Unit Costs */
+    const items = {
+        baati: { label: "BAATI", unitPrice: 120.00 / 4 },
+        lassi: { label: "LASSI", unitPrice: 42.00 / 3 },
+        chai: { label: "CHAI", unitPrice: 24.00 / 4 }
+    };
 
-/* Group Members & Ordered Items */
-const members = [
-    { name: 'JOHN', prefix: ' · YOU', isPayer: false, ordered: ['baati', 'lassi', 'chai'] },
-    { name: 'ALEX', prefix: '', isPayer: false, ordered: ['baati', 'lassi', 'chai'] },
-    { name: 'LIAM', prefix: '', isPayer: false, ordered: ['baati', 'lassi', 'chai'] },
-    { name: 'MAYA', prefix: ' · PAID', isPayer: true, ordered: ['baati', 'chai'] }
-];
+    /* Group Members & Ordered Items */
+    const members = [
+        { name: "JOHN", prefix: " · YOU", isPayer: false, ordered: ["baati", "lassi", "chai"] },
+        { name: "ALEX", prefix: "", isPayer: false, ordered: ["baati", "lassi", "chai"] },
+        { name: "LIAM", prefix: "", isPayer: false, ordered: ["baati", "lassi", "chai"] },
+        { name: "MAYA", prefix: " · PAID", isPayer: true, ordered: ["baati", "chai"] }
+    ];
 
-/* Receipt DOM References */
-const membersListEl = document.getElementById('members-list');
-const owedAmountEl = document.getElementById('owed-amount');
-const buttons = document.querySelectorAll('.split-btn');
+    const membersListEl = document.getElementById("members-list");
+    const owedAmountEl = document.getElementById("owed-amount");
+    const buttons = document.querySelectorAll(".split-btn");
 
-// HERO RECEIPT: SPLIT RENDERER
-function renderSplit(mode) {
-    let payerShare = 0;
+    function renderSplit(mode) {
+        if (!membersListEl || !owedAmountEl) return;
 
-    /* Build Member Rows Based on Active Split Mode */
-    membersListEl.innerHTML = members.map(member => {
-        let share = 0;
-        let description = '';
+        let payerShare = 0;
 
-        if (mode === 'equal') {
-            share = totalBill / members.length;
-            description = `${member.prefix} — ¼ OF BILL`;
-        } else {
-            share = member.ordered.reduce((sum, key) => sum + items[key].unitPrice, 0);
-            const itemLabels = member.ordered.map(key => items[key].label).join(' · ');
-            description = `${member.prefix} — ${itemLabels}`;
-        }
+        membersListEl.innerHTML = members.map((member) => {
+            let share = 0;
+            let description = "";
 
-        if (member.isPayer) {
-            payerShare = share;
-        }
+            if (mode === "equal") {
+                share = receiptTotalBill / members.length;
+                description = `${member.prefix} — ¼ OF BILL`;
+            } else {
+                share = member.ordered.reduce((sum, key) => sum + items[key].unitPrice, 0);
+                const itemLabels = member.ordered.map((key) => items[key].label).join(" · ");
+                description = `${member.prefix} — ${itemLabels}`;
+            }
 
-        return `
-            <div class="row">
-                <span class="member-info">
-                    <span class="member-name">${member.name}</span><span class="member-tags">${description}</span>
-                </span>
-                <span class="leader"></span>
-                <span class="member-amount">${share.toFixed(2)}</span>
-            </div>
-        `;
-    }).join('');
+            if (member.isPayer) {
+                payerShare = share;
+            }
 
-    /* Update Total Owed to Payer */
-    const owedToPayer = totalBill - payerShare;
-    owedAmountEl.textContent = `+${owedToPayer.toFixed(2)}`;
-}
+            return `
+                <div class="row">
+                    <span class="member-info">
+                        <span class="member-name">${member.name}</span><span class="member-tags">${description}</span>
+                    </span>
+                    <span class="leader"></span>
+                    <span class="member-amount">${share.toFixed(2)}</span>
+                </div>
+            `;
+        }).join("");
 
-/* Attach Receipt Split Mode Tab Listeners */
-buttons.forEach(btn => {
-    btn.addEventListener('click', () => {
-        buttons.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        renderSplit(btn.dataset.mode);
+        const owedToPayer = receiptTotalBill - payerShare;
+        owedAmountEl.textContent = `+${owedToPayer.toFixed(2)}`;
+    }
+
+    buttons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+            buttons.forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+            renderSplit(btn.dataset.mode);
+        });
     });
+
+    renderSplit("item");
 });
 
-/* Initial Receipt Render */
-renderSplit('item');
-
-// MARQUEE ANIMATION DIAGNOSTICS
-(() => {
-    const track = document.querySelector('.marquee-track');
-    const cs = track ? getComputedStyle(track) : null;
-
-    console.log({
-        windowsReducedMotion: matchMedia('(prefers-reduced-motion: reduce)').matches,
-        trackFound: !!track,
-        animationName: cs?.animationName,
-        animationDuration: cs?.animationDuration,
-        animationPlayState: cs?.animationPlayState,
-        transform: cs?.transform
-    });
-})();
-
-// CORE FEATURES INTERACTIVE SHOWCASE
+// =========================================================
+// 2. CORE FEATURES INTERACTIVE SHOWCASE
+// =========================================================
 document.addEventListener("DOMContentLoaded", () => {
 
     /* Reusable Helper: Glide Sliding Pill Under Active Button */
@@ -98,7 +85,7 @@ document.addEventListener("DOMContentLoaded", () => {
         sliderEl.style.transform = `translateX(${activeBtn.offsetLeft}px)`;
     }
 
-    //  1. SMOOTH 4-TAB PANEL SWITCHER
+    /* 2.1 Smooth 4-Tab Panel Switcher */
     const tabButtons = document.querySelectorAll(".cf-tab-item");
     const panels = document.querySelectorAll(".cf-panel");
 
@@ -106,7 +93,6 @@ document.addEventListener("DOMContentLoaded", () => {
         btn.addEventListener("click", () => {
             const targetIndex = btn.dataset.tab;
 
-            /* Update Active Tab Button State */
             tabButtons.forEach((t) => {
                 t.classList.remove("active");
                 t.setAttribute("aria-selected", "false");
@@ -114,12 +100,10 @@ document.addEventListener("DOMContentLoaded", () => {
             btn.classList.add("active");
             btn.setAttribute("aria-selected", "true");
 
-            /* Toggle Visible Feature Panel */
             panels.forEach((panel) => {
                 panel.classList.toggle("active", panel.dataset.panel === targetIndex);
             });
 
-            /* Recalculate Slider Position When Returning to Tab 01 */
             if (targetIndex === "0") {
                 movePillSlider(
                     document.getElementById("modePillSlider"),
@@ -129,10 +113,9 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 
-    // 2. SCREEN 01: INTERACTIVE SPLIT MODES
+    /* 2.2 Screen 01: Interactive Split Modes */
     const assigneesCycle = ["Alex", "Maya", "Liam", "John", "Everyone"];
 
-    /* Sample Bill Line Items */
     const billItems = [
         { name: "Tonkotsu ramen", assignee: "Alex", price: 24.00 },
         { name: "Gyoza — shared", assignee: "Everyone", price: 12.00 },
@@ -142,7 +125,6 @@ document.addEventListener("DOMContentLoaded", () => {
         { name: "Green tea", assignee: "Everyone", price: 26.00 }
     ];
 
-    /* Group Member Profiles */
     const baseMembers = [
         { name: "Alex", avatar: "A", bg: "bg-a" },
         { name: "Maya", avatar: "M", bg: "bg-b" },
@@ -150,7 +132,6 @@ document.addEventListener("DOMContentLoaded", () => {
         { name: "John", avatar: "J", bg: "bg-d" }
     ];
 
-    /* Preset Calculation Modes (Equal, Exact, Percent, Shares) */
     const presetSplits = {
         equal: {
             badge: "Equal (1/4)",
@@ -174,9 +155,8 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     };
 
-    /* Screen 01 State & DOM Elements */
     let currentMode = "item";
-    const totalBill = 96.40;
+    const splitBillTotal = 96.40;
     const billItemsBox = document.getElementById("billItemsBox");
     const memberCardsStack = document.getElementById("memberCardsStack");
     const segmentedProgress = document.getElementById("segmentedProgress");
@@ -184,7 +164,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const modePillSlider = document.getElementById("modePillSlider");
     const segColors = ["#067A55", "#1E9E72", "#64C3A0", "#B8E5D4"];
 
-    /* Calculate Per-Member Totals in Itemized Mode */
     function calculateByItem() {
         const totals = { Alex: 0, Maya: 0, Liam: 0, John: 0 };
 
@@ -202,16 +181,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
         return baseMembers.map((m) => {
             const amt = Number(totals[m.name].toFixed(2));
-            const pct = Math.round((amt / totalBill) * 100);
+            const pct = Math.round((amt / splitBillTotal) * 100);
             return { ...m, amount: amt, pct, note: `${pct}% of bill` };
         });
     }
 
-    /* Render Bill Items, Member Share Cards & Segmented Bar */
     function renderSplitUI() {
+        if (!billItemsBox || !memberCardsStack || !segmentedProgress) return;
+
         const isItemMode = currentMode === "item";
 
-        /* Render Item Rows */
         billItemsBox.innerHTML = billItems.map((item, idx) => {
             const label = isItemMode ? item.assignee : presetSplits[currentMode].badge;
             const cls = isItemMode ? "item-assignee-btn clickable" : "item-assignee-btn";
@@ -226,7 +205,6 @@ document.addEventListener("DOMContentLoaded", () => {
             `;
         }).join("");
 
-        /* Enable Click-to-Reassign in By-Item Mode */
         if (isItemMode) {
             billItemsBox.querySelectorAll(".item-assignee-btn").forEach((btn) => {
                 btn.addEventListener("click", () => {
@@ -238,16 +216,14 @@ document.addEventListener("DOMContentLoaded", () => {
             });
         }
 
-        /* Compute Member Breakdown Data */
         const memberData = isItemMode
             ? calculateByItem()
             : baseMembers.map((m, i) => {
                 const amt = presetSplits[currentMode].amounts[i];
-                const pct = Math.round((amt / totalBill) * 100);
+                const pct = Math.round((amt / splitBillTotal) * 100);
                 return { ...m, amount: amt, pct, note: presetSplits[currentMode].notes[i] };
             });
 
-        /* Render Member Share Cards */
         memberCardsStack.innerHTML = memberData.map((m) => `
             <div class="member-share-card">
                 <div class="member-card-top">
@@ -266,7 +242,6 @@ document.addEventListener("DOMContentLoaded", () => {
             </div>
         `).join("");
 
-        /* Update Bottom Segmented Progress Bar */
         const segSpans = segmentedProgress.querySelectorAll(".seg-fill");
         memberData.forEach((m, idx) => {
             if (segSpans[idx]) {
@@ -276,7 +251,6 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    /* Split Mode Pill Click Listeners */
     modePills.forEach((pill) => {
         pill.addEventListener("click", () => {
             modePills.forEach((p) => p.classList.remove("active"));
@@ -287,13 +261,12 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 
-    /* Initial Screen 01 Render & Slider Alignment */
     renderSplitUI();
     requestAnimationFrame(() => {
         movePillSlider(modePillSlider, document.querySelector(".mode-pill.active"));
     });
 
-    // 3. SCREEN 02: AUTO-NETTING TOGGLE
+    /* 2.3 Screen 02: Auto-Netting Toggle */
     const autoNetBtn = document.getElementById("toggleCancelHighlightBtn");
     const rawDebtItems = document.querySelectorAll(".raw-debt-item");
     let showCancelledStrike = true;
@@ -309,13 +282,12 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // 4. SCREEN 03: LIVE CHAT PREVIEW
+    /* 2.4 Screen 03: Live Chat Preview */
     const chatForm = document.getElementById("chatPreviewForm");
     const chatInput = document.getElementById("chatPreviewInput");
     const chatSubmitBtn = document.getElementById("chatSubmitBtn");
     const chatBox = document.getElementById("chatMessagesBox");
 
-    /* Toggle Send Button Active State Based on Input Text */
     function updateChatButtonState() {
         if (!chatInput || !chatSubmitBtn) return;
         const hasText = chatInput.value.trim().length > 0;
@@ -328,7 +300,6 @@ document.addEventListener("DOMContentLoaded", () => {
         updateChatButtonState();
     }
 
-    /* Append New Outgoing Message on Form Submit */
     if (chatForm && chatInput && chatBox) {
         chatForm.addEventListener("submit", (e) => {
             e.preventDefault();
@@ -349,7 +320,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // 5. SCREEN 04: INTERACTIVE ANALYTICS CHARTS
+    /* 2.5 Screen 04: Interactive Analytics Charts */
     const donutData = {
         Dining: { amount: "$791", label: "Dining (46%)" },
         Stays: { amount: "$654", label: "Stays (38%)" },
@@ -361,18 +332,16 @@ document.addEventListener("DOMContentLoaded", () => {
     const donutCenterValue = document.getElementById("donutCenterValue");
     const donutCenterSub = document.getElementById("donutCenterSub");
 
-    /* Sync Donut Ring Segment, Legend Item & Center Label */
     function highlightCategory(cat) {
         donutSegs.forEach((seg) => seg.classList.toggle("active", seg.dataset.cat === cat));
         legendItems.forEach((item) => item.classList.toggle("active", item.dataset.cat === cat));
 
-        if (donutData[cat]) {
+        if (donutData[cat] && donutCenterValue && donutCenterSub) {
             donutCenterValue.textContent = donutData[cat].amount;
             donutCenterSub.textContent = donutData[cat].label;
         }
     }
 
-    /* Donut Segment & Legend Event Listeners */
     donutSegs.forEach((seg) => {
         seg.addEventListener("click", () => highlightCategory(seg.dataset.cat));
         seg.addEventListener("mouseenter", () => highlightCategory(seg.dataset.cat));
@@ -382,7 +351,6 @@ document.addEventListener("DOMContentLoaded", () => {
         item.addEventListener("click", () => highlightCategory(item.dataset.cat));
     });
 
-    /* Monthly Bar Chart & KPI Card Synchronization */
     const barCols = document.querySelectorAll(".bar-col");
     const kpiMonthLabel = document.getElementById("kpiMonthLabel");
     const kpiTotalSpend = document.getElementById("kpiTotalSpend");
@@ -398,27 +366,27 @@ document.addEventListener("DOMContentLoaded", () => {
             const total = Number(col.dataset.total).toLocaleString("en-US", { minimumFractionDigits: 2 });
             const share = Number(col.dataset.share).toLocaleString("en-US", { minimumFractionDigits: 2 });
 
-            kpiMonthLabel.textContent = `Group spend · ${month}`;
-            kpiTotalSpend.textContent = `$${total}`;
-            kpiYourShare.textContent = `$${share}`;
-            kpiTopCategory.textContent = col.dataset.top;
-            donutCenterValue.textContent = `$${Number(col.dataset.total).toLocaleString("en-US")}`;
-            donutCenterSub.textContent = month;
+            if (kpiMonthLabel) kpiMonthLabel.textContent = `Group spend · ${month}`;
+            if (kpiTotalSpend) kpiTotalSpend.textContent = `$${total}`;
+            if (kpiYourShare) kpiYourShare.textContent = `$${share}`;
+            if (kpiTopCategory) kpiTopCategory.textContent = col.dataset.top;
+            if (donutCenterValue) donutCenterValue.textContent = `$${Number(col.dataset.total).toLocaleString("en-US")}`;
+            if (donutCenterSub) donutCenterSub.textContent = month;
         });
     });
 
-    // 6. WINDOW RESIZE HANDLER
     window.addEventListener("resize", () => {
         movePillSlider(modePillSlider, document.querySelector(".mode-pill.active"));
     });
 });
 
+// =========================================================
+// 3. OLD VS. BALANCED COMPARISON
+// =========================================================
 document.addEventListener("DOMContentLoaded", () => {
-    // Scope queries to the comparison section so it won't conflict with other page components
     const ovbSection = document.getElementById("old-vs-balanced");
     if (!ovbSection) return;
 
-    // 1. COMPARISON STAGE DATA (5 Stages: Old Way vs. The Balanced Way)
     const stages = [
         {
             oldBadge: "Chat & Notes",
@@ -527,7 +495,6 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     ];
 
-    // 2. DOM ELEMENT REFERENCES
     const railBtns = ovbSection.querySelectorAll(".step-rail-btn");
     const oldBadge = document.getElementById("oldBadge");
     const balBadge = document.getElementById("balBadge");
@@ -536,25 +503,21 @@ document.addEventListener("DOMContentLoaded", () => {
     const oldFooterStat = document.getElementById("oldFooterStat");
     const balFooterStat = document.getElementById("balFooterStat");
 
-    // 3. RENDER FUNCTION (Updates Both Halves of the Comparison Canvas)
     function renderStage(index) {
         const s = stages[index];
         if (!s || !oldContentArea || !balContentArea) return;
 
-        // Update top pill badges and bottom footer metrics
-        oldBadge.textContent = s.oldBadge;
-        balBadge.textContent = s.balBadge;
-        oldFooterStat.textContent = s.oldStat;
-        balFooterStat.textContent = s.balStat;
+        if (oldBadge) oldBadge.textContent = s.oldBadge;
+        if (balBadge) balBadge.textContent = s.balBadge;
+        if (oldFooterStat) oldFooterStat.textContent = s.oldStat;
+        if (balFooterStat) balFooterStat.textContent = s.balStat;
 
-        // Force CSS animation restart via reflow when switching stages
         oldContentArea.classList.remove("half-content-fade");
         balContentArea.classList.remove("half-content-fade");
         void oldContentArea.offsetWidth;
         oldContentArea.classList.add("half-content-fade");
         balContentArea.classList.add("half-content-fade");
 
-        // Populate "The Old Way" (left half) HTML
         oldContentArea.innerHTML = `
             <h3 class="half-title">${s.oldTitle}</h3>
             <p class="half-desc">${s.oldDesc}</p>
@@ -568,7 +531,6 @@ document.addEventListener("DOMContentLoaded", () => {
             </div>
         `;
 
-        // Populate "The Balanced Way" (right half) HTML
         balContentArea.innerHTML = `
             <h3 class="half-title">${s.balTitle}</h3>
             <p class="half-desc">${s.balDesc}</p>
@@ -583,32 +545,26 @@ document.addEventListener("DOMContentLoaded", () => {
         `;
     }
 
-    // 4. EVENT LISTENERS & INITIALIZATION
     railBtns.forEach((btn) => {
         btn.addEventListener("click", () => {
-            // Reset active state and ARIA attributes across all step tabs
             railBtns.forEach((b) => {
                 b.classList.remove("active");
                 b.setAttribute("aria-selected", "false");
             });
 
-            // Activate clicked tab and render its comparison stage
             btn.classList.add("active");
             btn.setAttribute("aria-selected", "true");
             renderStage(Number(btn.dataset.step));
         });
     });
 
-    // Render stage 01 ("Logging the bill") by default on page load
     renderStage(0);
 });
 
-/* ==========================================================================
-   04 / USE CASES SECTION INTERACTION
-   - First item (01 Roommates) is open by default on load
-   - Clicking any item closes the first and all other items, opening only the clicked one
-   ========================================================================== */
-(() => {
+// =========================================================
+// 4. USE CASES ACCORDION
+// =========================================================
+document.addEventListener("DOMContentLoaded", () => {
     const ucItems = document.querySelectorAll("#use-cases .uc-item");
     if (!ucItems.length) return;
 
@@ -620,7 +576,6 @@ document.addEventListener("DOMContentLoaded", () => {
         if (arrow) arrow.textContent = isOpen ? "→" : "↗";
     };
 
-    // Open only the first item by default
     ucItems.forEach((item, index) => setItemState(item, index === 0));
 
     ucItems.forEach((item) => {
@@ -630,110 +585,82 @@ document.addEventListener("DOMContentLoaded", () => {
         trigger.addEventListener("click", () => {
             const isCurrentlyOpen = item.classList.contains("active");
 
-            // Close all items (including the first item)
             ucItems.forEach((otherItem) => setItemState(otherItem, false));
 
-            // Open the clicked item if it wasn't already open
             if (!isCurrentlyOpen) {
                 setItemState(item, true);
             }
         });
     });
-})();
-
-// FAQ SECTION
-const faqItems = document.querySelectorAll('#faq .faq-item');
-
-const openFaqItem = (item) => {
-    const wrapper = item.querySelector('.faq-answer-wrapper');
-    const button = item.querySelector('.faq-question');
-    item.classList.add('active');
-    if (button) button.setAttribute('aria-expanded', 'true');
-    if (wrapper) wrapper.style.maxHeight = wrapper.scrollHeight + 'px';
-};
-
-const closeFaqItem = (item) => {
-    const wrapper = item.querySelector('.faq-answer-wrapper');
-    const button = item.querySelector('.faq-question');
-    item.classList.remove('active');
-    if (button) button.setAttribute('aria-expanded', 'false');
-    if (wrapper) wrapper.style.maxHeight = '0px';
-};
-
-// Set initial height for the default open item
-faqItems.forEach((item) => {
-    if (item.classList.contains('active')) {
-        openFaqItem(item);
-    }
 });
 
-// Smooth toggle on click
-faqItems.forEach((item) => {
-    const button = item.querySelector('.faq-question');
-
-    button.addEventListener('click', () => {
-        const isOpen = item.classList.contains('active');
-
-        faqItems.forEach((otherItem) => {
-            if (otherItem !== item && otherItem.classList.contains('active')) {
-                closeFaqItem(otherItem);
-            }
-        });
-
-        if (!isOpen) {
-            openFaqItem(item);
-        } else {
-            closeFaqItem(item);
-        }
-    });
-});
-
-// Keep open item height accurate when resizing between breakpoints
-window.addEventListener('resize', () => {
-    faqItems.forEach((item) => {
-        if (item.classList.contains('active')) {
-            const wrapper = item.querySelector('.faq-answer-wrapper');
-            if (wrapper) wrapper.style.maxHeight = wrapper.scrollHeight + 'px';
-        }
-    });
-});
-
-// GET STARTED INTERACTIONS
-document.addEventListener('DOMContentLoaded', () => {
-    const ctaBtn = document.getElementById('gs-create-group-btn');
-
-    if (ctaBtn) {
-        ctaBtn.addEventListener('click', (e) => {
-            // Replace '#signup' with your actual signup or create-group URL
-            if (ctaBtn.getAttribute('href') === '#signup') {
-                e.preventDefault();
-                console.log('BalanceSplitter: Create your first group clicked');
-            }
-        });
-    }
-});
-
-
-// NAVBAR: SMOOTH SCROLL & ACTIVE SECTION UNDERLINE
+// =========================================================
+// 5. FAQ ACCORDION
+// =========================================================
 document.addEventListener("DOMContentLoaded", () => {
-    const navLinks = document.querySelectorAll('nav a[href^="#"], .navbar a[href^="#"], header a[href^="#"]');
-    if (!navLinks.length) return;
+    const faqItems = document.querySelectorAll("#faq .faq-item");
+    if (!faqItems.length) return;
 
-    // Collect only sections that match a navbar link's href
-    const sectionMap = Array.from(navLinks)
-        .map((link) => {
-            const id = link.getAttribute("href");
-            if (!id || id === "#") return null;
-            const section = document.querySelector(id);
-            return section ? { link, section } : null;
-        })
-        .filter(Boolean);
+    const openFaqItem = (item) => {
+        const wrapper = item.querySelector(".faq-answer-wrapper");
+        const button = item.querySelector(".faq-question");
+        item.classList.add("active");
+        if (button) button.setAttribute("aria-expanded", "true");
+        if (wrapper) wrapper.style.maxHeight = `${wrapper.scrollHeight}px`;
+    };
 
-    // Optional: adjust this number if your navbar is fixed/sticky
+    const closeFaqItem = (item) => {
+        const wrapper = item.querySelector(".faq-answer-wrapper");
+        const button = item.querySelector(".faq-question");
+        item.classList.remove("active");
+        if (button) button.setAttribute("aria-expanded", "false");
+        if (wrapper) wrapper.style.maxHeight = "0px";
+    };
+
+    faqItems.forEach((item) => {
+        if (item.classList.contains("active")) {
+            openFaqItem(item);
+        }
+    });
+
+    faqItems.forEach((item) => {
+        const button = item.querySelector(".faq-question");
+        if (!button) return;
+
+        button.addEventListener("click", () => {
+            const isOpen = item.classList.contains("active");
+
+            faqItems.forEach((otherItem) => {
+                if (otherItem !== item && otherItem.classList.contains("active")) {
+                    closeFaqItem(otherItem);
+                }
+            });
+
+            if (!isOpen) {
+                openFaqItem(item);
+            } else {
+                closeFaqItem(item);
+            }
+        });
+    });
+
+    window.addEventListener("resize", () => {
+        faqItems.forEach((item) => {
+            if (item.classList.contains("active")) {
+                const wrapper = item.querySelector(".faq-answer-wrapper");
+                if (wrapper) wrapper.style.maxHeight = `${wrapper.scrollHeight}px`;
+            }
+        });
+    });
+});
+
+// =========================================================
+// 6. GET STARTED CTA, NAVBAR SMOOTH SCROLL & EXPLORE BTN
+// =========================================================
+document.addEventListener("DOMContentLoaded", () => {
     const header = document.querySelector("header, .navbar");
     const getOffset = () => (header ? header.offsetHeight : 0);
 
-    // Forced smooth scroll to target Y position
     function smoothScrollTo(targetY, duration = 600) {
         const startPosition = window.scrollY;
         const distance = targetY - startPosition;
@@ -743,8 +670,6 @@ document.addEventListener("DOMContentLoaded", () => {
             if (!startTime) startTime = currentTime;
             const elapsed = currentTime - startTime;
             const progress = Math.min(elapsed / duration, 1);
-
-            // Smooth ease-out curve
             const ease = 1 - Math.pow(1 - progress, 3);
 
             window.scrollTo(0, startPosition + distance * ease);
@@ -757,23 +682,53 @@ document.addEventListener("DOMContentLoaded", () => {
         requestAnimationFrame(scrollStep);
     }
 
-    // 1. Smooth scroll on navbar link click
+    // Explore Features button
+    const exploreFeaturesBtn = document.getElementById("explore-features-btn");
+    if (exploreFeaturesBtn) {
+        exploreFeaturesBtn.addEventListener("click", () => {
+            const target = document.getElementById("feature");
+            if (target) {
+                const targetY = target.getBoundingClientRect().top + window.scrollY - getOffset();
+                smoothScrollTo(Math.max(0, targetY), 600);
+            }
+        });
+    }
+
+    // Get Started CTA button
+    const ctaBtn = document.getElementById("gs-create-group-btn");
+    if (ctaBtn) {
+        ctaBtn.addEventListener("click", (e) => {
+            if (ctaBtn.getAttribute("href") === "#signup") {
+                e.preventDefault();
+                console.log("BalanceSplitter: Create your first group clicked");
+            }
+        });
+    }
+
+    // Navbar links smooth scroll & active state
+    const navLinks = document.querySelectorAll('nav a[href^="#"], .navbar a[href^="#"], header a[href^="#"]');
+    if (!navLinks.length) return;
+
+    const sectionMap = Array.from(navLinks)
+        .map((link) => {
+            const id = link.getAttribute("href");
+            if (!id || id === "#") return null;
+            const section = document.querySelector(id);
+            return section ? { link, section } : null;
+        })
+        .filter(Boolean);
+
     sectionMap.forEach(({ link, section }) => {
         link.addEventListener("click", (e) => {
             e.preventDefault();
-
-            const targetY =
-                section.getBoundingClientRect().top + window.scrollY - getOffset();
-
+            const targetY = section.getBoundingClientRect().top + window.scrollY - getOffset();
             smoothScrollTo(Math.max(0, targetY), 600);
 
-            // Update active class immediately on click
             navLinks.forEach((l) => l.classList.remove("active"));
             link.classList.add("active");
         });
     });
 
-    // 2. Highlight active navbar link based on visible section
     function updateActiveNavLink() {
         const scrollPos = window.scrollY + getOffset() + 120;
         let activeItem = null;
