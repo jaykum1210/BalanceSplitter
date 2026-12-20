@@ -1,6 +1,4 @@
-// =========================================================
-// 1. HERO RECEIPT: DATA, SPLIT RENDERER & CONTROLS
-// =========================================================
+// HERO RECEIPT: DATA, SPLIT RENDERER & CONTROLS
 document.addEventListener("DOMContentLoaded", () => {
     const receiptTotalBill = 186.00;
 
@@ -71,9 +69,7 @@ document.addEventListener("DOMContentLoaded", () => {
     renderSplit("item");
 });
 
-// =========================================================
-// 2. CORE FEATURES INTERACTIVE SHOWCASE
-// =========================================================
+// CORE FEATURES INTERACTIVE SHOWCASE
 document.addEventListener("DOMContentLoaded", () => {
 
     /* Reusable Helper: Glide Sliding Pill Under Active Button */
@@ -380,9 +376,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 });
 
-// =========================================================
-// 3. OLD VS. BALANCED COMPARISON
-// =========================================================
+// OLD VS. BALANCED COMPARISON
 document.addEventListener("DOMContentLoaded", () => {
     const ovbSection = document.getElementById("old-vs-balanced");
     if (!ovbSection) return;
@@ -561,9 +555,7 @@ document.addEventListener("DOMContentLoaded", () => {
     renderStage(0);
 });
 
-// =========================================================
-// 4. USE CASES ACCORDION
-// =========================================================
+// USE CASES ACCORDION
 document.addEventListener("DOMContentLoaded", () => {
     const ucItems = document.querySelectorAll("#use-cases .uc-item");
     if (!ucItems.length) return;
@@ -594,9 +586,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 });
 
-// =========================================================
-// 5. FAQ ACCORDION
-// =========================================================
+// FAQ ACCORDION
 document.addEventListener("DOMContentLoaded", () => {
     const faqItems = document.querySelectorAll("#faq .faq-item");
     if (!faqItems.length) return;
@@ -654,9 +644,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 });
 
-// =========================================================
-// 6. GET STARTED CTA, NAVBAR SMOOTH SCROLL & EXPLORE BTN
-// =========================================================
+// GET STARTED CTA, NAVBAR SMOOTH SCROLL & EXPLORE BTN
 document.addEventListener("DOMContentLoaded", () => {
     const header = document.querySelector("header, .navbar");
     const getOffset = () => (header ? header.offsetHeight : 0);
