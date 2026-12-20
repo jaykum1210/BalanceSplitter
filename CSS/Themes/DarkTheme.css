@@ -1,39 +1,61 @@
 :root {
     /* BASE & BRAND PALETTE */
-    --color-black: #FFFFFF;            /* Inverted for dark-mode icons/contrast */
-    --color-white: #090909;            /* Inverted base surface */
+    --color-black: #FFFFFF;
+    /* Inverted for dark-mode icons/contrast */
+    --color-white: #090909;
+    /* Inverted base surface */
     --color-charcoal: #f1f1f1;
     --color-slate: #94A3B8;
 
     /* Brand Emerald Scale */
-    --brand-primary: #10B981;          /* Main emerald (text, active states, accents) */
-    --brand-primary-hover: #34D399;    /* Brighter emerald for button hovers */
-    --brand-primary-dark: #064E3B;     /* Deep forest emerald (stamps, high contrast) */
-    --brand-accent: #34D399;           /* Bright emerald (marquee labels, highlights) */
-    --brand-accent-muted: #059669;     /* Mid-tone emerald (chart bars) */
+    --brand-primary: #10B981;
+    /* Main emerald (text, active states, accents) */
+    --brand-primary-hover: #34D399;
+    /* Brighter emerald for button hovers */
+    --brand-primary-dark: #064E3B;
+    /* Deep forest emerald (stamps, high contrast) */
+    --brand-accent: #34D399;
+    /* Bright emerald (marquee labels, highlights) */
+    --brand-accent-muted: #059669;
+    /* Mid-tone emerald (chart bars) */
 
     /* Semantic Status Colors */
     --status-danger: #F87171;
     --status-danger-bg: rgba(248, 113, 113, 0.14);
 
     /* TYPOGRAPHY & TEXT COLORS */
-    --text-primary: #F5F5F7;           /* Headings & primary labels */
-    --text-body: #E4E4E7;              /* Secondary headings & ledger items */
-    --text-secondary: #A1A1AA;         /* Subtitles & descriptions */
-    --text-muted: #71717A;             /* Timestamps & placeholder hints */
-    --text-subtle: #52525B;            /* Step indices & inactive chevrons */
-    --text-brand: #34D399;             /* Emerald text highlights */
+    --text-primary: #F5F5F7;
+    /* Headings & primary labels */
+    --text-body: #E4E4E7;
+    /* Secondary headings & ledger items */
+    --text-secondary: #A1A1AA;
+    /* Subtitles & descriptions */
+    --text-muted: #71717A;
+    /* Timestamps & placeholder hints */
+    --text-subtle: #52525B;
+    /* Step indices & inactive chevrons */
+    --text-brand: #34D399;
+    /* Emerald text highlights */
 
     /* BACKGROUNDS & SURFACES */
-    --bg-page: #0B0D0E;                /* Section background canvas */
-    --bg-surface: #141718;             /* Elevated cards & 4-card stats strip */
-    --bg-surface-alt: #111415;         /* Subtle inset panels & table headers */
-    --bg-surface-muted: #000000;       /* Lighter hover state for cards */
-    --bg-surface-warm: #1C1B18;        /* "Old Way" paper receipt surface */
-    --bg-control-muted: #262A2D;       /* Inactive pills & subtle controls */
-    --bg-control-track: #222629;       /* Progress bar tracks */
-    --bg-control-disabled: #2E3235;    /* Disabled submit buttons */
-    --bg-pill-muted: #2C332F;          /* Unsettled debt segments */
+    --bg-page: #0B0D0E;
+    /* Section background canvas */
+    --bg-surface: #141718;
+    /* Elevated cards & 4-card stats strip */
+    --bg-surface-alt: #111415;
+    /* Subtle inset panels & table headers */
+    --bg-surface-muted: #000000;
+    /* Lighter hover state for cards */
+    --bg-surface-warm: #1C1B18;
+    /* "Old Way" paper receipt surface */
+    --bg-control-muted: #262A2D;
+    /* Inactive pills & subtle controls */
+    --bg-control-track: #222629;
+    /* Progress bar tracks */
+    --bg-control-disabled: #2E3235;
+    /* Disabled submit buttons */
+    --bg-pill-muted: #2C332F;
+    /* Unsettled debt segments */
 
     /* Brand Tinted Backgrounds */
     --bg-brand-whisper: rgba(16, 185, 129, 0.05);

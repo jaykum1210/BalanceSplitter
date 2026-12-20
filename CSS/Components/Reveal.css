@@ -128,6 +128,7 @@
 
 /* MOBILE OPTIMIZATION */
 @media (max-width: 768px) {
+
     .scroll-reveal-up,
     .scroll-reveal-directional[data-direction="down"] {
         transform: translate3d(0, 24px, 0);

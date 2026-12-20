@@ -54,19 +54,43 @@
 }
 
 /* Border Radius */
-.radius-sm { border-radius: 10px; }
-.radius-md { border-radius: 14px; }
-.radius-lg { border-radius: 16px; }
-.radius-xl { border-radius: 24px; }
-.radius-pill { border-radius: 999px; }
+.radius-sm {
+    border-radius: 10px;
+}
+
+.radius-md {
+    border-radius: 14px;
+}
+
+.radius-lg {
+    border-radius: 16px;
+}
+
+.radius-xl {
+    border-radius: 24px;
+}
+
+.radius-pill {
+    border-radius: 999px;
+}
 
 /* Responsive Radius */
 @media (max-width: 768px) {
-    .radius-xl { border-radius: 18px; }
-    .radius-lg { border-radius: 12px; }
+    .radius-xl {
+        border-radius: 18px;
+    }
+
+    .radius-lg {
+        border-radius: 12px;
+    }
 }
 
 @media (max-width: 480px) {
-    .radius-xl { border-radius: 14px; }
-    .radius-lg { border-radius: 10px; }
+    .radius-xl {
+        border-radius: 14px;
+    }
+
+    .radius-lg {
+        border-radius: 10px;
+    }
 }

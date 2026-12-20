@@ -6,34 +6,54 @@
     --color-slate: #4A5568;
 
     /* Brand Emerald Scale */
-    --brand-primary: #067A55;          /* Main emerald (text, active states, accents) */
-    --brand-primary-hover: #1d895f;    /* Darker emerald for button hovers */
-    --brand-primary-dark: #1a422e;     /* Deep forest emerald (stamps, high contrast) */
-    --brand-accent: #28b278;           /* Bright emerald (marquee labels, highlights) */
-    --brand-accent-muted: #289972;     /* Mid-tone emerald (chart bars) */
+    --brand-primary: #067A55;
+    /* Main emerald (text, active states, accents) */
+    --brand-primary-hover: #1d895f;
+    /* Darker emerald for button hovers */
+    --brand-primary-dark: #1a422e;
+    /* Deep forest emerald (stamps, high contrast) */
+    --brand-accent: #28b278;
+    /* Bright emerald (marquee labels, highlights) */
+    --brand-accent-muted: #289972;
+    /* Mid-tone emerald (chart bars) */
 
     /* Semantic Status Colors */
     --status-danger: #C93B2B;
     --status-danger-bg: rgba(201, 59, 43, 0.08);
 
     /* TYPOGRAPHY & TEXT COLORS */
-    --text-primary: #0D0D0D;           /* Headings & primary labels */
-    --text-body: #262626;              /* Secondary headings & ledger items */
-    --text-secondary: #6E6E6E;         /* Subtitles & descriptions */
-    --text-muted: #949494;             /* Timestamps & placeholder hints */
-    --text-subtle: #999999;            /* Step indices & inactive chevrons */
-    --text-brand: #067A55;             /* Emerald text highlights */
+    --text-primary: #0D0D0D;
+    /* Headings & primary labels */
+    --text-body: #262626;
+    /* Secondary headings & ledger items */
+    --text-secondary: #6E6E6E;
+    /* Subtitles & descriptions */
+    --text-muted: #949494;
+    /* Timestamps & placeholder hints */
+    --text-subtle: #999999;
+    /* Step indices & inactive chevrons */
+    --text-brand: #067A55;
+    /* Emerald text highlights */
 
     /* BACKGROUNDS & SURFACES */
-    --bg-page: #F5F6F8;                /* Main page canvas */
-    --bg-surface: #FFFFFF;             /* Cards, receipt, & primary containers */
-    --bg-surface-alt: #F8F9F8;         /* Subtle inset panels & table headers */
-    --bg-surface-muted: #F6F6F6;       /* Hover states & secondary pills */
-    --bg-surface-warm: #F6F5F2;        /* "Old Way" paper receipt surface */
-    --bg-control-muted: #E8E8E8;       /* Inactive pills & subtle controls */
-    --bg-control-track: #EFEFEF;       /* Progress bar tracks */
-    --bg-control-disabled: #D8D8D8;    /* Disabled submit buttons */
-    --bg-pill-muted: #d5dbd7;          /* Unsettled debt segments */
+    --bg-page: #F5F6F8;
+    /* Main page canvas */
+    --bg-surface: #FFFFFF;
+    /* Cards, receipt, & primary containers */
+    --bg-surface-alt: #F8F9F8;
+    /* Subtle inset panels & table headers */
+    --bg-surface-muted: #F6F6F6;
+    /* Hover states & secondary pills */
+    --bg-surface-warm: #F6F5F2;
+    /* "Old Way" paper receipt surface */
+    --bg-control-muted: #E8E8E8;
+    /* Inactive pills & subtle controls */
+    --bg-control-track: #EFEFEF;
+    /* Progress bar tracks */
+    --bg-control-disabled: #D8D8D8;
+    /* Disabled submit buttons */
+    --bg-pill-muted: #d5dbd7;
+    /* Unsettled debt segments */
 
     /* Brand Tinted Backgrounds */
     --bg-brand-whisper: rgba(40, 178, 120, 0.03);

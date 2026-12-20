@@ -69,10 +69,21 @@
     flex-shrink: 0;
 }
 
-.avatar-a { background: var(--color-charcoal); }
-.avatar-b { background: var(--brand-primary); }
-.avatar-c { background: var(--color-slate); }
-.avatar-d { background: var(--brand-primary-hover); }
+.avatar-a {
+    background: var(--color-charcoal);
+}
+
+.avatar-b {
+    background: var(--brand-primary);
+}
+
+.avatar-c {
+    background: var(--color-slate);
+}
+
+.avatar-d {
+    background: var(--brand-primary-hover);
+}
 
 /* Responsive Badges */
 @media (max-width: 768px) {

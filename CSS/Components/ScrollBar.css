@@ -7,13 +7,11 @@
     width: 0%;
     height: 3px;
 
-    background: linear-gradient(
-        90deg,
-        var(--brand-accent) 0%,
-        var(--brand-primary-hover) 35%,
-        var(--brand-primary) 70%,
-        var(--brand-primary-dark) 100%
-    ) !important;
+    background: linear-gradient(90deg,
+            var(--brand-accent) 0%,
+            var(--brand-primary-hover) 35%,
+            var(--brand-primary) 70%,
+            var(--brand-primary-dark) 100%) !important;
 
     z-index: 99999;
     pointer-events: none;
@@ -21,13 +19,11 @@
 
 /* Dark Theme */
 [data-theme="dark"] #scroll-progress {
-    background: linear-gradient(
-        90deg,
-        var(--brand-accent) 0%,
-        var(--brand-primary-hover) 35%,
-        var(--brand-primary) 70%,
-        var(--brand-primary-dark) 100%
-    ) !important;
+    background: linear-gradient(90deg,
+            var(--brand-accent) 0%,
+            var(--brand-primary-hover) 35%,
+            var(--brand-primary) 70%,
+            var(--brand-primary-dark) 100%) !important;
 }
 
 /* RESPONSIVE DESIGN */
@@ -68,6 +64,7 @@
 
 /* REDUCED MOTION ACCESSIBILITY */
 @media (prefers-reduced-motion: reduce) {
+
     .back-top,
     .back-top.visible,
     .ring-progress,

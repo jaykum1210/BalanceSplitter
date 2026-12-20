@@ -1,14 +1,36 @@
 /* Reusable Text Color Helpers */
-.text-primary { color: var(--text-primary); }
-.text-body { color: var(--text-body); }
-.text-secondary { color: var(--text-secondary); }
-.text-muted { color: var(--text-muted); }
-.text-brand { color: var(--text-brand); }
-.text-danger { color: var(--status-danger); }
+.text-primary {
+    color: var(--text-primary);
+}
+
+.text-body {
+    color: var(--text-body);
+}
+
+.text-secondary {
+    color: var(--text-secondary);
+}
+
+.text-muted {
+    color: var(--text-muted);
+}
+
+.text-brand {
+    color: var(--text-brand);
+}
+
+.text-danger {
+    color: var(--status-danger);
+}
 
 /* Font Family Helpers */
-.font-mono { font-family: var(--font-mono); }
-.font-sans { font-family: var(--font-sans); }
+.font-mono {
+    font-family: var(--font-mono);
+}
+
+.font-sans {
+    font-family: var(--font-sans);
+}
 
 /* Section Main Heading (Unifies cf-main-title, ovb-main-heading, uc-main-heading, faq-main-heading, gs-main-heading) */
 .section-heading {

@@ -17,51 +17,114 @@
 }
 
 /* Margin Bottom */
-.mb-xs { margin-bottom: 0.5rem; }
-.mb-sm { margin-bottom: 1rem; }
-.mb-md { margin-bottom: 1.5rem; }
-.mb-lg { margin-bottom: 2.25rem; }
-.mb-xl { margin-bottom: 3.25rem; }
+.mb-xs {
+    margin-bottom: 0.5rem;
+}
+
+.mb-sm {
+    margin-bottom: 1rem;
+}
+
+.mb-md {
+    margin-bottom: 1.5rem;
+}
+
+.mb-lg {
+    margin-bottom: 2.25rem;
+}
+
+.mb-xl {
+    margin-bottom: 3.25rem;
+}
 
 /* Padding Helpers */
-.p-sm { padding: 12px; }
-.p-md { padding: 20px; }
-.p-lg { padding: 28px; }
+.p-sm {
+    padding: 12px;
+}
+
+.p-md {
+    padding: 20px;
+}
+
+.p-lg {
+    padding: 28px;
+}
 
 /* Flex Grid Gaps */
-.gap-xs { gap: 6px; }
-.gap-sm { gap: 12px; }
-.gap-md { gap: 20px; }
-.gap-lg { gap: 32px; }
-.gap-xl { gap: clamp(2rem, 5vw, 4.5rem); }
+.gap-xs {
+    gap: 6px;
+}
+
+.gap-sm {
+    gap: 12px;
+}
+
+.gap-md {
+    gap: 20px;
+}
+
+.gap-lg {
+    gap: 32px;
+}
+
+.gap-xl {
+    gap: clamp(2rem, 5vw, 4.5rem);
+}
 
 /* Responsive Adjustments */
 @media (max-width: 1024px) {
-    .section-space { margin: 56px auto; }
+    .section-space {
+        margin: 56px auto;
+    }
+
     .section-pad {
         padding-top: 3.5rem;
         padding-bottom: 4.5rem;
     }
-    .mb-xl { margin-bottom: 2.5rem; }
+
+    .mb-xl {
+        margin-bottom: 2.5rem;
+    }
 }
 
 @media (max-width: 768px) {
-    .section-space { margin: 40px auto; }
+    .section-space {
+        margin: 40px auto;
+    }
+
     .section-pad {
         padding-top: 3rem;
         padding-bottom: 3.5rem;
     }
-    .mb-lg { margin-bottom: 1.75rem; }
-    .mb-xl { margin-bottom: 2rem; }
-    .p-lg { padding: 16px; }
+
+    .mb-lg {
+        margin-bottom: 1.75rem;
+    }
+
+    .mb-xl {
+        margin-bottom: 2rem;
+    }
+
+    .p-lg {
+        padding: 16px;
+    }
 }
 
 @media (max-width: 480px) {
-    .section-space { margin: 28px auto; }
+    .section-space {
+        margin: 28px auto;
+    }
+
     .section-pad {
         padding-top: 2.5rem;
         padding-bottom: 3rem;
     }
-    .p-md { padding: 12px; }
-    .p-lg { padding: 12px; }
+
+    .p-md {
+        padding: 12px;
+    }
+
+    .p-lg {
+        padding: 12px;
+    }
 }

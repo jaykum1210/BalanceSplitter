@@ -1,5 +1,5 @@
-const LIGHT_THEME = "/CSS/Colors.css/LightTheme.css";
-const DARK_THEME = "/CSS/Colors.css/DarkTheme.css";
+const LIGHT_THEME = "/CSS/Themes/LightTheme.css";
+const DARK_THEME = "/CSS/Themes/DarkTheme.css";
 
 function getThemeLink() {
     return document.getElementById("theme-stylesheet");

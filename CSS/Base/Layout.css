@@ -58,6 +58,7 @@
 
 /* Responsive Breakpoints */
 @media (max-width: 1024px) {
+
     .header-grid,
     .split-layout,
     .split-layout-center {

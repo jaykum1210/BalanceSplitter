@@ -135,17 +135,13 @@
     background-color: hsl(50, 90%, 50%);
     border-radius: inherit;
 
-    mask-image: linear-gradient(
-        120deg,
-        hsl(0, 0%, 0%) 20%,
-        hsla(0, 0%, 0%, 0) 80%
-    );
+    mask-image: linear-gradient(120deg,
+            hsl(0, 0%, 0%) 20%,
+            hsla(0, 0%, 0%, 0) 80%);
 
-    -webkit-mask-image: linear-gradient(
-        120deg,
-        hsl(0, 0%, 0%) 20%,
-        hsla(0, 0%, 0%, 0) 80%
-    );
+    -webkit-mask-image: linear-gradient(120deg,
+            hsl(0, 0%, 0%) 20%,
+            hsla(0, 0%, 0%, 0) 80%);
 
     transition:
         background-color var(--trans-dur) var(--trans-timing);
@@ -184,34 +180,28 @@
 .switch__input:checked::after {
     background-color: hsl(0, 0%, 0%);
 
-    transform: translateX(
-        calc(
-            var(--switch-width) -
-            var(--switch-knob) -
-            (2 * var(--switch-inset))
-        )
-    );
+    transform: translateX(calc(var(--switch-width) - var(--switch-knob) - (2 * var(--switch-inset))));
 }
 
 /* Sun icon animation */
-.switch__input:checked ~ .switch__icon--light,
-.switch__input:checked ~ .switch__icon--light polyline {
+.switch__input:checked~.switch__icon--light,
+.switch__input:checked~.switch__icon--light polyline {
     transition-delay: 0s;
     transition-timing-function: var(--trans-timing-in);
 }
 
-.switch__input:checked ~ .switch__icon--light {
+.switch__input:checked~.switch__icon--light {
     opacity: 0;
 
     transform: translate(-0.55rem, -50%) rotate(-30deg) scale(0.75);
 }
 
-.switch__input:checked ~ .switch__icon--light polyline {
+.switch__input:checked~.switch__icon--light polyline {
     stroke-dashoffset: 1.5;
 }
 
 /* Moon icon animation */
-.switch__input:checked ~ .switch__icon--dark {
+.switch__input:checked~.switch__icon--dark {
     opacity: 1;
 
     transform: translate(-1.9rem, -50%);
