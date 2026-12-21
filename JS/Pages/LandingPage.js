@@ -739,3 +739,17 @@ document.addEventListener("DOMContentLoaded", () => {
     window.addEventListener("resize", updateActiveNavLink);
     updateActiveNavLink();
 });
+
+document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('.login-button').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            window.location.href = '../Auth/Auth.html?mode=login';
+        });
+    });
+
+    document.querySelectorAll('.signup-button').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            window.location.href = '../Auth/Auth.html?mode=signup';
+        });
+    });
+});
