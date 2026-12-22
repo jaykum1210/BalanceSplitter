@@ -43,7 +43,7 @@
 
 ## Overview
 
-**BalanceSplitter** is a group expense management application designed to simplify the way people share expenses and manage repayments.
+BalanceSplitter is a group expense management application designed to simplify the way people share expenses and manage repayments.
 
 When friends travel together, roommates share household expenses, or colleagues organize events, keeping track of who paid, who owes money, and how much everyone should contribute can become complicated.
 
@@ -84,23 +84,27 @@ BalanceSplitter provides a centralized platform where users can:
 | Couples  | Track shared purchases and personal contributions.           |
 | Offices  | Manage team lunches, events, and shared expenses.            |
 
-### Screenshots and Demonstrations
+## Project at a Glance
 
-Add actual project screenshots and GIFs here to demonstrate the interface and interactive functionality.
+| Category           |                    Details                     |
+|--------------------|------------------------------------------------|
+| Project Name       | BalanceSplitter                                |
+| Project Type       | Group Expense Management Application           |
+| Primary Purpose    | Simplifying shared expenses and bill splitting |
+| Frontend           | HTML, CSS, JavaScript, Bootstrap               |
+| Backend            | Java, Spring Boot                              |
+| Database           | MySQL                                          |
+| Architecture       | Modular, layered architecture                  |
+| User Interface     | Responsive design with Light and Dark themes   |
+| Development Status | In Development                                 |
 
-**Landing Page**
+### What Makes BalanceSplitter Useful?
 
-![BalanceSplitter Landing Page](Assets/Screenshots/LandingPage.png)
-
-**Expense Splitting Demonstration**
-
-![BalanceSplitter Expense Split Demo](Assets/Screenshots/SplitCalculator.gif)
-
-**Login and Sign Up Transition**
-
-![BalanceSplitter Authentication Demo](Assets/Screenshots/AuthTransition.gif)
-
-> **Note:** The screenshot and GIF paths above are placeholders. Add the corresponding files to `Assets/Screenshots/` before publishing, or replace the paths with your actual image locations.
+- Simplified Expense Sharing – Manage expenses within groups.
+- Flexible Bill Splitting – Divide expenses using different splitting methods.
+- Transparent Balances – Understand who owes whom.
+- Easy Settlements – Keep track of payments between group members.
+- Interactive Interface – Explore expense calculations through interactive UI elements.
 
 ---
 
@@ -221,7 +225,7 @@ Additional functionality:
 
 ### 8. Dashboard and Financial Analytics
 
-**Personal Dashboard**
+Personal Dashboard
 
 - Total owed and total to receive.
 - Net balance.
@@ -229,7 +233,7 @@ Additional functionality:
 - Group-wise spending summary.
 - Recent expenses and settlements.
 
-**Spending Analytics**
+Spending Analytics
 
 - Category-wise spending breakdown.
 - Monthly spending trends.
@@ -242,7 +246,7 @@ Additional functionality:
 - Average monthly spending.
 - Spending anomaly alerts.
 
-**Budget Management**
+Budget Management
 
 - Monthly category budgets.
 - Budget progress tracking.
@@ -250,7 +254,7 @@ Additional functionality:
 - Savings suggestions.
 - Personal financial insights.
 
-**Trip Mode**
+Trip Mode
 
 - Total trip expenses.
 - Daily spending analytics.
@@ -388,76 +392,76 @@ The following represents the intended full-stack technology stack, not a claim t
 
 ### Frontend
 
-| Technology | Purpose |
-|---|---|
-| HTML5 | Structures application pages. |
-| CSS3 | Handles styling, layouts, animations, and responsive design. |
-| JavaScript ES6+ | Implements interactive functionality. |
-| Bootstrap 5 | Provides responsive UI components and layouts. |
-| Thymeleaf | Optional server-side HTML rendering. |
-| Fetch API | Communicates with backend REST APIs. |
-| JSON | Exchanges data between frontend and backend. |
-| PWA | Supports planned installable and offline functionality. |
+| Technology      |                            Purpose                           |
+|-----------------|--------------------------------------------------------------|
+| HTML5           | Structures application pages.                                |
+| CSS3            | Handles styling, layouts, animations, and responsive design. |
+| JavaScript ES6+ | Implements interactive functionality.                        |
+| Bootstrap 5     | Provides responsive UI components and layouts.               |
+| Thymeleaf       | Optional server-side HTML rendering.                         |
+| Fetch API       | Communicates with backend REST APIs.                         |
+| JSON            | Exchanges data between frontend and backend.                 |
+| PWA             | Supports planned installable and offline functionality.      |
 
 ### Backend
 
-| Technology | Purpose |
-|---|---|
-| Java 21 | Main backend programming language. |
-| Spring Boot | Builds and manages backend services. |
-| Spring MVC | Handles web requests and controllers. |
-| Spring Web | Provides REST API functionality. |
-| Spring Data JPA | Simplifies database operations. |
-| Hibernate | Maps Java objects to database tables. |
-| Bean Validation | Validates incoming application data. |
-| Lombok | Reduces repetitive Java code. |
-| Maven | Manages dependencies and builds. |
-| REST APIs | Connects frontend functionality with backend services. |
-| OpenAPI / Swagger | Documents and explores APIs. |
+| Technology        |                         Purpose                        |
+|-------------------|--------------------------------------------------------|
+| Java 21           | Main backend programming language.                     | 
+| Spring Boot       | Builds and manages backend services.                   |
+| Spring MVC        | Handles web requests and controllers.                  |
+| Spring Web        | Provides REST API functionality.                       |
+| Spring Data JPA   | Simplifies database operations.                        |
+| Hibernate         | Maps Java objects to database tables.                  |
+| Bean Validation   | Validates incoming application data.                   |
+| Lombok            | Reduces repetitive Java code.                          |
+| Maven             | Manages dependencies and builds.                       |
+| REST APIs         | Connects frontend functionality with backend services. |
+| OpenAPI / Swagger | Documents and explores APIs.                           |
 
 ### Database
 
-| Technology | Purpose |
-|---|---|
-| MySQL | Stores users, groups, expenses, and settlements. |
-| SQL | Handles database queries and operations. |
-| JDBC | Provides database connectivity fundamentals. |
-| JPA | Manages object-relational persistence. |
+| Technology |                      Purpose                     |
+|------------|--------------------------------------------------|
+| MySQL      | Stores users, groups, expenses, and settlements. |
+| SQL        | Handles database queries and operations.         |
+| JDBC       | Provides database connectivity fundamentals.     |
+| JPA        | Manages object-relational persistence.           |
 
 ### Authentication and Security
 
-| Technology | Purpose |
-|---|---|
-| Spring Security | Handles authentication and authorization. |
-| RBAC | Controls access according to roles and permissions. |
-| JWT | Supports token-based authentication. |
-| BCrypt | Securely hashes passwords. |
-| Google OAuth | Supports Google sign-in. |
-| CORS / CSRF | Supports web application security controls. |
+| Technology      |                       Purpose                       |
+|-----------------|-----------------------------------------------------|
+| Spring Security | Handles authentication and authorization.           |
+| RBAC            | Controls access according to roles and permissions. |
+| JWT             | Supports token-based authentication.                |
+| BCrypt          | Securely hashes passwords.                          |
+| Google OAuth    | Supports Google sign-in.                            |
+| CORS / CSRF     | Supports web application security controls.         |
 
 ### Real-Time Communication and Email
 
-| Technology | Purpose |
-|---|---|
-| Spring WebSocket | Enables real-time communication. |
-| STOMP | Handles structured WebSocket messaging. |
-| Spring Mail | Sends verification and notification emails. |
-| Jakarta Mail | Provides email functionality. |
+| Technology       |                   Purpose                   |
+|------------------|---------------------------------------------|
+| Spring WebSocket | Enables real-time communication.            |
+| STOMP            | Handles structured WebSocket messaging.     |
+| Spring Mail      | Sends verification and notification emails. |
+| Jakarta Mail     | Provides email functionality.               |
 
 ### Files, Testing, and Development Tools
 
-| Technology | Purpose |
-|---|---|
-| Apache PDFBox | Generates PDF reports. |
-| Jackson | Handles JSON serialization. |
-| ZipOutputStream | Creates ZIP archives. |
-| JUnit 5 | Supports automated testing. |
-| Mockito | Mocks dependencies during testing. |
-| Postman | Tests REST APIs. |
-| IntelliJ IDEA | Java development environment. |
-| MySQL Workbench | Database management. |
-| Git & GitHub | Version control and repository hosting. |
-| SLF4J / Logback | Application logging. |
+| Technology      |                 Purpose                 |
+|-----------------|-----------------------------------------|
+| Apache PDFBox   | Generates PDF reports.                  |
+| Jackson         | Handles JSON serialization.             |
+| ZipOutputStream | Creates ZIP archives.                   |
+| JUnit 5         | Supports automated testing.             |
+| Mockito         | Mocks dependencies during testing.      |
+| Postman         | Tests REST APIs.                        |
+| IntelliJ IDEA   | Java development environment.           |
+| MySQL Workbench | Database management.                    |
+| Git & GitHub    | Version control and repository hosting. |
+| SLF4J / Logback | Application logging.                    |
 
 ---
 
@@ -532,18 +536,18 @@ BalanceSplitter/
 
 ### Directory Responsibilities
 
-| Directory | Responsibility |
-|---|---|
-| `Assets/` | Stores logos and visual resources. |
-| `Html/` | Contains page structure. |
-| `CSS/Base/` | Defines global styling foundations. |
-| `CSS/Components/` | Styles reusable UI components. |
-| `CSS/Layout/` | Styles shared navigation and footer. |
-| `CSS/Pages/` | Contains page-specific styling. |
-| `CSS/Themes/` | Defines light and dark themes. |
-| `JS/Components/` | Implements reusable interactions. |
-| `JS/Layout/` | Handles shared layout functionality. |
-| `JS/Pages/` | Implements page-specific logic. |
+| Directory         |            Responsibility            |
+|-------------------|--------------------------------------|
+| `Assets/`         | Stores logos and visual resources.   |
+| `Html/`           | Contains page structure.             |
+| `CSS/Base/`       | Defines global styling foundations.  |
+| `CSS/Components/` | Styles reusable UI components.       |
+| `CSS/Layout/`     | Styles shared navigation and footer. |
+| `CSS/Pages/`      | Contains page-specific styling.      |
+| `CSS/Themes/`     | Defines light and dark themes.       |
+| `JS/Components/`  | Implements reusable interactions.    |
+| `JS/Layout/`      | Handles shared layout functionality. |
+| `JS/Pages/`       | Implements page-specific logic.      |
 
 ---
 
@@ -555,10 +559,10 @@ BalanceSplitter follows a modular, layered architecture that separates the user 
 
 The frontend is divided into four main responsibilities:
 
-- **HTML:** Defines page structure and content.
-- **CSS:** Handles global styling, themes, components, and layouts.
-- **JavaScript:** Controls interactive elements and page-specific behavior.
-- **Assets:** Stores reusable visual resources.
+- HTML: Defines page structure and content.
+- CSS: Handles global styling, themes, components, and layouts.
+- JavaScript: Controls interactive elements and page-specific behavior.
+- Assets: Stores reusable visual resources.
 
 ### Intended Full-Stack Architecture
 
@@ -588,14 +592,14 @@ The frontend is divided into four main responsibilities:
 
 ### Main Backend Layers
 
-| Layer | Responsibility |
-|---|---|
-| Controller | Receives HTTP requests and returns responses. |
-| Service | Contains business logic and expense calculations. |
-| Repository | Handles database operations. |
-| Entity | Represents database records. |
-| DTO | Transfers structured data between application layers. |
-| Security | Manages authentication and access permissions. |
+| Layer      |                     Responsibility                    |
+|------------|-------------------------------------------------------|
+| Controller | Receives HTTP requests and returns responses.         |
+| Service    | Contains business logic and expense calculations.     |
+| Repository | Handles database operations.                          |
+| Entity     | Represents database records.                          |
+| DTO        | Transfers structured data between application layers. |
+| Security   | Manages authentication and access permissions.        |
 
 > The backend architecture is the intended design. Its actual implementation and package structure have not yet been verified.
 
@@ -688,39 +692,39 @@ A dedicated automated testing framework and test execution commands have not yet
 
 BalanceSplitter has a broader planned feature scope than its currently documented frontend implementation.
 
-| Component | Status |
-|---|---|
-| Landing page | Documented |
-| Public navigation and footer | Documented |
-| Login and Sign Up interface | Documented |
-| Authentication panel transitions | Documented |
-| Password visibility toggle | Documented |
-| Theme switching | Documented |
-| Theme persistence | Documented |
-| Scroll reveal animations | Documented |
-| Back-to-top functionality | Documented |
-| Interactive expense-splitting demonstration | Documented |
-| Feature showcase tabs | Documented |
-| Debt auto-netting demonstration | Documented |
-| Live chat preview | Documented |
-| Analytics chart demonstrations | Documented |
-| Backend authentication | Not verified |
-| Google OAuth | Not verified |
-| OTP verification | Not verified |
-| MySQL integration | Not verified |
-| Group management | Not verified |
-| Persistent expense management | Not verified |
-| Automatic backend balance calculations | Not verified |
-| Settlement processing | Not verified |
-| Real-time group chat | Not verified |
-| Notifications | Not verified |
-| Financial analytics from stored data | Not verified |
-| PDF and XLSX exports | Not verified |
-| Platform administration | Not verified |
-| AI integrations | Not verified |
-| Automated tests | Not verified |
+|                  Component                  |    Status    |
+|---------------------------------------------|--------------|
+| Landing page                                | Documented   |
+| Public navigation and footer                | Documented   |
+| Login and Sign Up interface                 | Documented   |
+| Authentication panel transitions            | Documented   |
+| Password visibility toggle                  | Documented   |
+| Theme switching                             | Documented   |
+| Theme persistence                           | Documented   |
+| Scroll reveal animations                    | Documented   |
+| Back-to-top functionality                   | Documented   |
+| Interactive expense-splitting demonstration | Documented   |
+| Feature showcase tabs                       | Documented   |
+| Debt auto-netting demonstration             | Documented   |
+| Live chat preview                           | Documented   |
+| Analytics chart demonstrations              | Documented   |
+| Backend authentication                      | Not verified |
+| Google OAuth                                | Not verified |
+| OTP verification                            | Not verified |
+| MySQL integration                           | Not verified |
+| Group management                            | Not verified |
+| Persistent expense management               | Not verified |
+| Automatic backend balance calculations      | Not verified |
+| Settlement processing                       | Not verified |
+| Real-time group chat                        | Not verified |
+| Notifications                               | Not verified |
+| Financial analytics from stored data        | Not verified |
+| PDF and XLSX exports                        | Not verified |
+| Platform administration                     | Not verified |
+| AI integrations                             | Not verified |
+| Automated tests                             | Not verified |
 
-**Note:** Documented frontend demonstrations should not be confused with completed backend functionality. Features marked as not verified require source-code inspection before being described as implemented.
+Note: Documented frontend demonstrations should not be confused with completed backend functionality. Features marked as not verified require source-code inspection before being described as implemented.
 
 ---
 
@@ -728,17 +732,17 @@ BalanceSplitter has a broader planned feature scope than its currently documente
 
 The planned development roadmap includes:
 
-| Phase | Focus Area |
-|---|---|
-| Phase 1 | Complete frontend pages and responsive UI. |
-| Phase 2 | Develop Spring Boot backend and REST APIs. |
-| Phase 3 | Integrate MySQL and implement authentication. |
-| Phase 4 | Develop group management and expense operations. |
+| Phase   |                       Focus Area                       |
+|---------|--------------------------------------------------------|
+| Phase 1 | Complete frontend pages and responsive UI.             |
+| Phase 2 | Develop Spring Boot backend and REST APIs.             |
+| Phase 3 | Integrate MySQL and implement authentication.          |
+| Phase 4 | Develop group management and expense operations.       |
 | Phase 5 | Implement splitting algorithms and automatic balances. |
-| Phase 6 | Develop settlements and debt simplification. |
-| Phase 7 | Add real-time communication and notifications. |
-| Phase 8 | Build analytics, reports, and exports. |
-| Phase 9 | Implement advanced automation and integrations. |
+| Phase 6 | Develop settlements and debt simplification.           |
+| Phase 7 | Add real-time communication and notifications.         |
+| Phase 8 | Build analytics, reports, and exports.                 |
+| Phase 9 | Implement advanced automation and integrations.        |
 
 ---
 
@@ -765,7 +769,7 @@ git push origin feature/your-feature-name
 
 ## Author and Contact
 
-**Jay Kumawat**
+Jay Kumawat
 
 - GitHub: [@jaykum1210](https://github.com/jaykum1210)
 - Project Repository: [BalanceSplitter](https://github.com/jaykum1210/BalanceSplitter)
