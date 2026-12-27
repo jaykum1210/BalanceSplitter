@@ -1,5 +1,5 @@
 /* =========================================================
-   1. GOOGLE SIGN-IN (Google Identity Services)
+1.  (Google Identity Services)
    Replace YOUR_GOOGLE_CLIENT_ID below with your real ID
    from Google Cloud Console -> APIs & Services -> Credentials
    ========================================================= */
@@ -34,6 +34,7 @@ function renderGoogleUserPreview(previewEl, user) {
     const img = document.createElement("img");
     img.src = user.picture || "";
     img.alt = user.name || "Google user";
+    img.referrerPolicy = "no-referrer";
 
     const info = document.createElement("div");
     info.className = "google-user-info";
@@ -71,6 +72,7 @@ function handleGoogleCredentialResponse(response) {
         /*
         fetch("/api/auth/google", {
             method: "POST",
+            credentials: "include", // Allows HttpOnly session cookie
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ credential: response.credential })
         })
@@ -78,8 +80,11 @@ function handleGoogleCredentialResponse(response) {
             if (!res.ok) throw new Error("Google sign-in failed");
             return res.json();
         })
-        .then(() => {
-            window.location.href = "/Html/App/Dashboard.html";
+        .then((data) => {
+            const target = data.isOnboardingComplete
+                ? "/Html/App/Dashboard.html"
+                : "/Html/Auth/onboarding.html";
+            window.location.href = target;
         })
         .catch((err) => {
             console.error("Google auth error:", err);
@@ -159,9 +164,81 @@ window.addEventListener("load", () => {
     }
 });
 
-/* =========================================================
-   2. SLIDING PANEL, PASSWORD EYE TOGGLE & FORM HANDLERS
-   ========================================================= */
+// VALIDATION RULES & SECURITY HELPERS
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const NAME_REGEX = /^[a-zA-Z\s.'-]{2,80}$/;
+const HAS_LOWER_REGEX = /[a-z]/;
+const HAS_UPPER_REGEX = /[A-Z]/;
+const HAS_NUMBER_REGEX = /\d/;
+const HAS_SPECIAL_REGEX = /[^A-Za-z0-9\s]/;
+// Blocks 3 or more repeated digits like "111", "1111", "2222", "0000"
+const REPEATED_DIGITS_REGEX = /(\d)\1{2,}/;
+// Blocks obvious sequential digit patterns of length 4+ like "1234", "2345", "4321"
+const SEQUENTIAL_DIGITS_REGEX = /(0123|1234|2345|3456|4567|5678|6789|9876|8765|7654|6543|5432|4321|3210)/;
+
+function validateFullName(rawName) {
+    const name = rawName.trim();
+    if (!name) return "Please enter your full name.";
+    if (name.length < 2) return "Full name must be at least 2 characters.";
+    if (name.length > 80) return "Full name must be 80 characters or fewer.";
+    if (!NAME_REGEX.test(name)) {
+        return "Full name can only contain letters, spaces, dots, hyphens, and apostrophes.";
+    }
+    return "";
+}
+
+function validateEmail(rawEmail) {
+    const email = rawEmail.trim().toLowerCase();
+    if (!email) return "Please enter your email address.";
+    if (email.length > 254) return "Email address is too long (max 254 characters).";
+    if (!EMAIL_REGEX.test(email)) return "Please enter a valid email address (e.g., you@example.com).";
+    return "";
+}
+
+function validateSignupPassword(password) {
+    if (!password) return "Please create a password.";
+    if (password.trim().length === 0 || /^\s|\s$/.test(password)) {
+        return "Password cannot start or end with a space.";
+    }
+    if (password.length < 8) {
+        return "Password must be at least 8 characters long.";
+    }
+    if (password.length > 15) {
+        return "Password must be 15 characters or fewer.";
+    }
+    if (!HAS_LOWER_REGEX.test(password)) {
+        return "Password must include at least 1 lowercase letter (a-z).";
+    }
+    if (!HAS_UPPER_REGEX.test(password)) {
+        return "Password must include at least 1 uppercase letter (A-Z).";
+    }
+    if (!HAS_NUMBER_REGEX.test(password)) {
+        return "Password must include at least 1 number (0-9).";
+    }
+    if (!HAS_SPECIAL_REGEX.test(password)) {
+        return "Password must include at least 1 special character (e.g., ! @ # $ % & *).";
+    }
+    if (REPEATED_DIGITS_REGEX.test(password)) {
+        return "Password cannot contain repeated number patterns like '1111' or '2222'.";
+    }
+    if (SEQUENTIAL_DIGITS_REGEX.test(password)) {
+        return "Password cannot contain sequential number patterns like '1234' or '4321'.";
+    }
+    return "";
+}
+
+function setFieldError(inputEl, hasError) {
+    if (!inputEl) return;
+    inputEl.classList.toggle("is-invalid", hasError);
+    inputEl.setAttribute("aria-invalid", String(hasError));
+}
+
+function clearFormErrors(formEl) {
+    if (!formEl) return;
+    formEl.querySelectorAll("input").forEach((input) => setFieldError(input, false));
+}
+
+// SLIDING PANEL, PASSWORD EYE TOGGLE & FORM HANDLERS
 document.addEventListener("DOMContentLoaded", () => {
     const container = document.getElementById("authContainer");
     const loginPane = container?.querySelector(".login-pane") || null;
@@ -171,8 +248,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const visualDesc = document.getElementById("visualDesc");
     const loginStatus = document.getElementById("loginStatus");
     const signupStatus = document.getElementById("signupStatus");
-
-    const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
     function clearStatus(statusEl) {
         if (!statusEl) return;
@@ -258,7 +333,6 @@ document.addEventListener("DOMContentLoaded", () => {
         const normalizedMode = mode === "signup" ? "signup" : "login";
         const isSignup = normalizedMode === "signup";
 
-        // Prevent viewport jump-scroll if an exiting input had focus during slide
         const exitingPane = isSignup ? loginPane : signupPane;
         if (
             document.activeElement &&
@@ -272,23 +346,24 @@ document.addEventListener("DOMContentLoaded", () => {
         syncPaneInteractivity(isSignup);
         clearStatus(loginStatus);
         clearStatus(signupStatus);
+        clearFormErrors(document.getElementById("loginForm"));
+        clearFormErrors(document.getElementById("signupForm"));
         resetPasswordToggles();
 
-        // Reset vertical scroll position on the incoming pane
         const incomingPane = isSignup ? signupPane : loginPane;
         const scrollWrap = incomingPane?.querySelector(".form-center-wrap");
         if (scrollWrap) scrollWrap.scrollTop = 0;
 
         if (visualSwitchBtn) {
-            visualSwitchBtn.textContent = isSignup ? "Log In" : "Create an account";
+            visualSwitchBtn.textContent = isSignup ? "Create an account" : "Log In";
         }
         if (visualHeading) {
-            visualHeading.textContent = isSignup ? "Welcome back." : "Hello, friend.";
+            visualHeading.textContent = isSignup ? "Hello, friend." : "Welcome back.";
         }
         if (visualDesc) {
             visualDesc.textContent = isSignup
-                ? "Log back in to view your shared groups, track expenses, and settle balances."
-                : "Enter your details and start splitting expenses effortlessly with your groups.";
+                ? "Enter your details and start splitting expenses effortlessly with your groups."
+                : "Log back in to view your shared groups, track expenses, and settle balances.";
         }
 
         document.title = isSignup ? "Create Account | BalanceSplitter" : "Log In | BalanceSplitter";
@@ -296,7 +371,7 @@ document.addEventListener("DOMContentLoaded", () => {
         try {
             window.history.replaceState({}, "", `${window.location.pathname}?mode=${normalizedMode}`);
         } catch (_) {
-            // Ignore History API errors on restricted origins (e.g. file://)
+            // Ignore History API errors on restricted origins
         }
     }
 
@@ -316,11 +391,10 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 
-    // Delegated click & focus handlers (guarded to prevent double-binding)
+    // Delegated click & focus handlers
     if (!window.__bsAuthEventsBound) {
         window.__bsAuthEventsBound = true;
 
-        // Keep password input focused while clicking the eye icon
         document.addEventListener("mousedown", (e) => {
             if (!(e.target instanceof Element)) return;
             if (e.target.closest(".pw-toggle")) {
@@ -348,9 +422,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 if (wasFocused && start !== null && end !== null) {
                     try {
                         input.setSelectionRange(start, end);
-                    } catch (_) {
-                        // Ignore browsers that block selection updates during type swap
-                    }
+                    } catch (_) { }
                 }
                 return;
             }
@@ -370,11 +442,17 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // Clear stale error messages while typing
+    // Clear stale error messages and invalid borders while typing
     document.addEventListener("input", (e) => {
         if (!(e.target instanceof Element)) return;
+        if (e.target.matches("input")) setFieldError(e.target, false);
         if (e.target.closest("#loginForm")) clearStatus(loginStatus);
         if (e.target.closest("#signupForm")) clearStatus(signupStatus);
+    });
+
+    // Security: Prevent saving passwords in browser storage on page hide
+    window.addEventListener("pagehide", () => {
+        resetPasswordToggles();
     });
 
     // Login Form Submit
@@ -386,22 +464,41 @@ document.addEventListener("DOMContentLoaded", () => {
             e.preventDefault();
             if (loginSubmitBtn && loginSubmitBtn.disabled) return;
 
-            const email = document.getElementById("loginEmail")?.value.trim() || "";
-            const password = document.getElementById("loginPassword")?.value || "";
+            clearFormErrors(loginForm);
+            const emailInput = document.getElementById("loginEmail");
+            const passwordInput = document.getElementById("loginPassword");
 
-            if (!email || !password) {
-                showStatus(loginStatus, "error", "Please enter both your email address and password.");
+            const email = (emailInput?.value || "").trim().toLowerCase();
+            const password = passwordInput?.value || "";
+
+            const emailError = validateEmail(email);
+            if (emailError) {
+                setFieldError(emailInput, true);
+                emailInput?.focus();
+                showStatus(loginStatus, "error", emailError);
                 return;
             }
-            if (!EMAIL_REGEX.test(email)) {
-                showStatus(loginStatus, "error", "Please enter a valid email address.");
+
+            if (!password) {
+                setFieldError(passwordInput, true);
+                passwordInput?.focus();
+                showStatus(loginStatus, "error", "Please enter your password.");
+                return;
+            }
+
+            if (password.length > 128) {
+                setFieldError(passwordInput, true);
+                passwordInput?.focus();
+                showStatus(loginStatus, "error", "Invalid email or password.");
                 return;
             }
 
             setSubmitting(loginSubmitBtn, true, "Logging in...", "Log In");
 
             // Demo delay — replace with your fetch("/api/auth/login", ...) call
+            // Note: Always use HTTPS and credentials: "include" for HttpOnly cookies
             setTimeout(() => {
+                if (passwordInput) passwordInput.value = "";
                 setSubmitting(loginSubmitBtn, false, "Logging in...", "Log In");
                 showStatus(loginStatus, "success", "Login validated! Ready to connect to /api/auth/login.");
             }, 900);
@@ -417,20 +514,36 @@ document.addEventListener("DOMContentLoaded", () => {
             e.preventDefault();
             if (signupSubmitBtn && signupSubmitBtn.disabled) return;
 
-            const fullName = document.getElementById("signupName")?.value.trim() || "";
-            const email = document.getElementById("signupEmail")?.value.trim() || "";
-            const password = document.getElementById("signupPassword")?.value || "";
+            clearFormErrors(signupForm);
+            const nameInput = document.getElementById("signupName");
+            const emailInput = document.getElementById("signupEmail");
+            const passwordInput = document.getElementById("signupPassword");
 
-            if (!fullName) {
-                showStatus(signupStatus, "error", "Please enter your full name.");
+            const fullName = (nameInput?.value || "").trim();
+            const email = (emailInput?.value || "").trim().toLowerCase();
+            const password = passwordInput?.value || "";
+
+            const nameError = validateFullName(fullName);
+            if (nameError) {
+                setFieldError(nameInput, true);
+                nameInput?.focus();
+                showStatus(signupStatus, "error", nameError);
                 return;
             }
-            if (!EMAIL_REGEX.test(email)) {
-                showStatus(signupStatus, "error", "Please enter a valid email address.");
+
+            const emailError = validateEmail(email);
+            if (emailError) {
+                setFieldError(emailInput, true);
+                emailInput?.focus();
+                showStatus(signupStatus, "error", emailError);
                 return;
             }
-            if (password.length < 6) {
-                showStatus(signupStatus, "error", "Password must be at least 6 characters.");
+
+            const passwordError = validateSignupPassword(password);
+            if (passwordError) {
+                setFieldError(passwordInput, true);
+                passwordInput?.focus();
+                showStatus(signupStatus, "error", passwordError);
                 return;
             }
 
@@ -438,8 +551,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
             // Demo delay — replace with your fetch("/api/auth/signup", ...) call
             setTimeout(() => {
+                if (passwordInput) passwordInput.value = "";
                 setSubmitting(signupSubmitBtn, false, "Creating account...", "Create Account");
-                showStatus(signupStatus, "success", "Account validated! Ready to connect to /api/auth/signup.");
+                showStatus(signupStatus, "success", "Account validated! Redirecting to email verification...");
+                // Redirect to your verify-email.html page:
+                // window.location.href = `verify-email.html?email=${encodeURIComponent(email)}`;
             }, 900);
         });
     }

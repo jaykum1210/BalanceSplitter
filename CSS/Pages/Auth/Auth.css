@@ -1,7 +1,3 @@
-/* =========================================================
-   FULL-VIEWPORT 50 / 50 SLIDING CONTAINER
-   (Resets, base font, borders & spacing come from shared CSS)
-   ========================================================= */
 .container {
     position: relative;
     width: 100%;
@@ -71,9 +67,7 @@
     pointer-events: auto;
 }
 
-/* =========================================================
-   SCOPED HEADER (flush at top of pane)
-   ========================================================= */
+/* SCOPED HEADER */
 .pane-header {
     position: sticky;
     top: 0;
@@ -165,9 +159,7 @@
     padding: 20px clamp(24px, 4.5vw, 64px) 40px;
 }
 
-/* =========================================================
-   FORM LAYOUT & TYPOGRAPHY
-   ========================================================= */
+/* FORM LAYOUT & TYPOGRAPHY */
 .auth-form {
     width: 100%;
     max-width: 372px;
@@ -668,10 +660,7 @@
     color: var(--color-white);
 }
 
-/* =========================================================
-   REDUCED SCREENS & TABLETS (<= 820px)
-   Middle panel removed; Login <-> Sign Up slides horizontally
-   ========================================================= */
+/* REDUCED SCREENS & TABLETS */
 @media (max-width: 820px) {
     .shared-visual-panel {
         display: none;
@@ -735,10 +724,7 @@
     }
 }
 
-/* =========================================================
-   MOBILE (<= 600px)
-   Hide "BalanceSplitter" text in header; keep icon only
-   ========================================================= */
+/* MOBILE */
 @media (max-width: 600px) {
     .brand-link .brand-name {
         display: none;
