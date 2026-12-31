@@ -1,4 +1,29 @@
 (() => {
+    document.addEventListener("DOMContentLoaded", () => {
+    const params = new URLSearchParams(window.location.search);
+    const from = (params.get("from") || params.get("mode") || "login").toLowerCase();
+    const backLink = document.getElementById("backLink");
+    const userEmailEl = document.getElementById("userEmail");
+
+    // Set dynamic back link based on where the user came from
+    if (backLink) {
+        if (from === "signup") {
+            backLink.href = "/Html/Auth/Auth.html?mode=signup";
+            backLink.textContent = "Back to Sign up";
+        } else {
+            backLink.href = "/Html/Auth/Auth.html?mode=login";
+            backLink.textContent = "Back to Login";
+        }
+    }
+
+    // Optional: display email from query param (?email=...)
+    const emailParam = params.get("email");
+    if (userEmailEl && emailParam) {
+        userEmailEl.textContent = emailParam;
+    }
+
+    // ...keep your existing OTP input, verify, and resend timer logic here
+});
     // 1. Live sync if theme changes in another tab (LandingPage / Auth.html)
     const applyTheme = (theme) => {
         const resolvedTheme = theme === "dark" ? "dark" : "light";

@@ -14,8 +14,8 @@ const getStartedBox = originalElements.querySelector(".header-get-started-box");
 
 // THEME STYLESHEET
 const themeStylesheet = document.getElementById("theme-stylesheet");
-const LIGHT_THEME_PATH = "/CSS/Colors.css/LightTheme.css";
-const DARK_THEME_PATH = "/CSS/Colors.css/DarkTheme.css";
+const LIGHT_THEME_PATH = "/CSS/Themes/LightTheme.css";
+const DARK_THEME_PATH = "/CSS/Themes/DarkTheme.css";
 
 // NAVIGATION LINKS
 const menuLinks = document.querySelectorAll("#header-nav .nav-links");
