@@ -1,98 +1,79 @@
+/* Dark theme root variables */
 :root {
-    /* BASE & BRAND PALETTE */
+    /* Inverted base neutral palette */
     --color-black: #FFFFFF;
-    /* Inverted for dark-mode icons/contrast */
     --color-white: #090909;
-    /* Inverted base surface */
-    --color-charcoal: #f1f1f1;
+    --color-charcoal: #F1F1F1;
     --color-slate: #94A3B8;
 
-    /* Brand Emerald Scale */
+    /* Brand emerald color scale */
     --brand-primary: #10B981;
-    /* Main emerald (text, active states, accents) */
     --brand-primary-hover: #34D399;
-    /* Brighter emerald for button hovers */
     --brand-primary-dark: #064E3B;
-    /* Deep forest emerald (stamps, high contrast) */
     --brand-accent: #34D399;
-    /* Bright emerald (marquee labels, highlights) */
     --brand-accent-muted: #059669;
-    /* Mid-tone emerald (chart bars) */
 
-    /* Semantic Status Colors */
+    /* Semantic status feedback colors */
     --status-danger: #F87171;
     --status-danger-bg: rgba(248, 113, 113, 0.14);
+    --status-warning: #F59E0B;
+    --status-warning-bg: rgba(245, 158, 11, 0.14);
 
-    /* TYPOGRAPHY & TEXT COLORS */
+    /* Typography and text hierarchy */
     --text-primary: #F5F5F7;
-    /* Headings & primary labels */
     --text-body: #E4E4E7;
-    /* Secondary headings & ledger items */
     --text-secondary: #A1A1AA;
-    /* Subtitles & descriptions */
     --text-muted: #71717A;
-    /* Timestamps & placeholder hints */
     --text-subtle: #52525B;
-    /* Step indices & inactive chevrons */
     --text-brand: #34D399;
-    /* Emerald text highlights */
 
-    /* BACKGROUNDS & SURFACES */
+    /* Background and surface layers */
     --bg-page: #0B0D0E;
-    /* Section background canvas */
     --bg-surface: #141718;
-    /* Elevated cards & 4-card stats strip */
     --bg-surface-alt: #111415;
-    /* Subtle inset panels & table headers */
     --bg-surface-muted: #000000;
-    /* Lighter hover state for cards */
     --bg-surface-warm: #1C1B18;
-    /* "Old Way" paper receipt surface */
     --bg-control-muted: #262A2D;
-    /* Inactive pills & subtle controls */
     --bg-control-track: #222629;
-    /* Progress bar tracks */
     --bg-control-disabled: #2E3235;
-    /* Disabled submit buttons */
     --bg-pill-muted: #2C332F;
-    /* Unsettled debt segments */
 
-    /* Brand Tinted Backgrounds */
+    /* Brand tinted background layers */
     --bg-brand-whisper: rgba(16, 185, 129, 0.05);
     --bg-brand-subtle: rgba(16, 185, 129, 0.12);
     --bg-brand-soft: rgba(16, 185, 129, 0.16);
 
-    /* Translucent & Glass Surfaces */
+    /* Translucent glass surface overlays */
     --glass-white-strong: rgba(20, 23, 24, 0.9);
     --glass-white-subtle: rgba(20, 23, 24, 0.65);
     --glass-white-tint: rgba(255, 255, 255, 0.08);
 
-    /* BORDERS & DIVIDERS */
+    /* Neutral border and dividers */
     --border-subtle: rgba(255, 255, 255, 0.10);
     --border-hairline: #232825;
     --border-default: #262C29;
     --border-medium: #363B3F;
     --border-strong: #454B50;
 
-    /* Brand Borders */
+    /* Brand accent border tokens */
     --border-brand-subtle: rgba(52, 211, 153, 0.24);
     --border-brand-soft: rgba(52, 211, 153, 0.30);
     --border-brand-accent: #10B981;
 
-    /* SHADOWS & ELEVATION */
-    --shadow-card-subtle: 0 10px 30px rgba(0, 0, 0, 0.35);
-    --shadow-card-elevated: 0 24px 60px -15px rgba(0, 0, 0, 0.55), 0 4px 16px -4px rgba(0, 0, 0, 0.35);
-    --shadow-receipt: 0 16px 28px rgba(0, 0, 0, 0.5);
-    --shadow-pill: 0 3px 10px rgba(0, 0, 0, 0.45);
+    /* Neutral elevation shadow tokens */
+    --shadow-card-subtle: 0 8px 32px rgba(0, 0, 0, 0.35);
+    --shadow-card-elevated: 0 24px 64px -16px rgba(0, 0, 0, 0.55), 0 4px 16px -4px rgba(0, 0, 0, 0.35);
+    --shadow-receipt: 0 16px 32px rgba(0, 0, 0, 0.5);
+    --shadow-pill: 0 4px 12px rgba(0, 0, 0, 0.45);
     --shadow-modal: 0 4px 20px rgba(0, 0, 0, 0.65);
 
-    /* Brand Glows & Shadows */
-    --shadow-brand-soft: 0 12px 30px -10px rgba(16, 185, 129, 0.22);
+    /* Brand glow shadow tokens */
+    --shadow-brand-soft: 0 12px 32px -8px rgba(16, 185, 129, 0.22);
     --shadow-brand-medium: 0 12px 28px -12px rgba(16, 185, 129, 0.30);
     --shadow-brand-button: 0 8px 24px rgba(16, 185, 129, 0.35);
     --shadow-brand-glow: 0 8px 32px rgba(16, 185, 129, 0.45);
 
-    /* COMPONENT ACCENTS (AVATARS) */
+    /* Member avatar accent colors */
     --avatar-charcoal: #4A524D;
     --avatar-sage: #86968D;
     --avatar-terracotta: #B87250;

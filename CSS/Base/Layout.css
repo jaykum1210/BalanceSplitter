@@ -1,11 +1,11 @@
-/* Page Container */
+/* Centered page container */
 .container {
     width: 100%;
     max-width: 1320px;
     margin: 0 auto;
 }
 
-/* Section Heading Grid */
+/* Section heading grid */
 .header-grid {
     display: grid;
     grid-template-columns: 1.35fr 1fr;
@@ -14,11 +14,12 @@
     margin-bottom: 56px;
 }
 
+/* Align subtitle right */
 .header-grid .section-subtitle {
     justify-self: end;
 }
 
-/* Two Column Split */
+/* Two column split */
 .split-layout {
     display: grid;
     grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
@@ -27,47 +28,48 @@
     width: 100%;
 }
 
-/* Centered Split Variant */
+/* Centered split variant */
 .split-layout-center {
     grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
     align-items: center;
 }
 
-/* Flex Helpers */
+/* Space between row */
 .flex-between {
     display: flex;
     justify-content: space-between;
     align-items: center;
 }
 
+/* Centered flex container */
 .flex-center {
     display: flex;
     justify-content: center;
     align-items: center;
 }
 
+/* Vertical flex column */
 .flex-col {
     display: flex;
     flex-direction: column;
 }
 
-/* Grid Reset Helper */
+/* Prevent grid overflow */
 .min-w-0 {
     min-width: 0;
 }
 
-/* Responsive Breakpoints */
+/* Tablet layout stack */
 @media (max-width: 1024px) {
-
     .header-grid,
     .split-layout,
     .split-layout-center {
         grid-template-columns: minmax(0, 1fr);
-        gap: 2.25rem;
+        gap: 2rem;
     }
 
     .header-grid {
-        margin-bottom: 36px;
+        margin-bottom: 32px;
     }
 
     .header-grid .section-subtitle {
@@ -76,9 +78,10 @@
     }
 }
 
+/* Mobile header spacing */
 @media (max-width: 768px) {
     .header-grid {
-        gap: 12px;
+        gap: 16px;
         margin-bottom: 24px;
     }
 }

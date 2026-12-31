@@ -2,56 +2,51 @@
 <html lang="en">
 
 <head>
-    <!-- Character Encoding & Responsive Viewport -->
+    <!-- Viewport and encoding setup -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="format-detection" content="telephone=no">
 
-    <!-- Security & Referrer Policy -->
+    <!-- Referrer security policy tag -->
     <meta name="referrer" content="strict-origin-when-cross-origin">
 
-    <!-- SEO Metadata -->
+    <!-- Primary SEO metadata tags -->
     <title>Split Group Expenses Easily | BalanceSplitter</title>
-
     <meta name="description"
         content="Split group expenses effortlessly with BalanceSplitter. Manage shared bills, track balances, organize groups, analyze spending and settle expenses with ease.">
-
     <meta name="author" content="BalanceSplitter">
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
 
-    <!-- Canonical URL -->
+    <!-- Canonical page URL link -->
     <link rel="canonical" href="https://YOUR-DOMAIN.com/">
 
-    <!-- Browser Appearance -->
+    <!-- Browser theme appearance tags -->
     <meta name="theme-color" content="#067A55">
-    <meta name="color-scheme" content="light">
+    <meta name="color-scheme" content="dark light">
 
-    <!-- Favicon -->
+    <!-- Site favicon icon links -->
     <link rel="icon" type="image/png" href="/Assets/Logos/Icon.png">
     <link rel="apple-touch-icon" sizes="180x180" href="/Assets/Logos/Icon.png">
 
-    <!-- Open Graph Metadata -->
+    <!-- Open Graph social metadata -->
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="BalanceSplitter">
     <meta property="og:title" content="BalanceSplitter – Manage Shared Expenses Effortlessly">
     <meta property="og:description"
         content="Simplify shared expenses with BalanceSplitter. Manage groups, split bills, track balances and keep everyone's expenses organized in one place.">
-
     <meta property="og:url" content="https://YOUR-DOMAIN.com/">
     <meta property="og:image" content="https://YOUR-DOMAIN.com/Assets/Images/balancesplitter-social-preview.png">
-
     <meta property="og:image:alt"
         content="BalanceSplitter dashboard showing shared group expenses, balances and spending analytics">
-
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:locale" content="en_US">
 
-    <!-- Twitter / X Metadata -->
+    <!-- Twitter card social metadata -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="BalanceSplitter - Smart Group Expense Sharing">
 
-    <!-- PWA Metadata -->
+    <!-- Web app manifest metadata -->
     <meta name="application-name" content="BalanceSplitter">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -59,7 +54,7 @@
     <meta name="apple-mobile-web-app-title" content="BalanceSplitter">
     <meta name="msapplication-TileColor" content="#067A55">
 
-    <!-- Structured Data -->
+    <!-- JSON-LD structured schema data -->
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -91,22 +86,22 @@
     }
     </script>
 
-    <!-- Font Awesome -->
+    <!-- Font Awesome icon library -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css"
         integrity="sha512-x9WwyMYBnlXMNQ6kQ/Lyzu1NqIhLQKL5Oq6xByfXuRj7s9CskyCbLv/1IjqzJmXwFXWr0ov6jBV7Qbc0hh9nHg=="
         crossorigin="anonymous" referrerpolicy="no-referrer">
 
-    <!-- Theme CSS (Swap href via JS for DarkTheme.css) -->
+    <!-- Active color theme stylesheet -->
     <link id="theme-stylesheet" rel="stylesheet" href="/CSS/Themes/DarkTheme.css">
 
-    <!-- Base CSS -->
+    <!-- Base design system CSS -->
     <link rel="stylesheet" href="/CSS/Base/Reset.css">
     <link rel="stylesheet" href="/CSS/Base/Typography.css">
     <link rel="stylesheet" href="/CSS/Base/Spacing.css">
     <link rel="stylesheet" href="/CSS/Base/Layout.css">
     <link rel="stylesheet" href="/CSS/Base/Borders.css">
 
-    <!-- Shared Components CSS -->
+    <!-- Shared UI component CSS -->
     <link rel="stylesheet" href="/CSS/Components/Buttons.css">
     <link rel="stylesheet" href="/CSS/Components/Eyebrow.css">
     <link rel="stylesheet" href="/CSS/Components/Badges.css">
@@ -115,21 +110,21 @@
     <link rel="stylesheet" href="/CSS/Components/BackToTop.css">
     <link rel="stylesheet" href="/CSS/Components/Reveal.css">
 
-    <!-- Navbar, Footer & Page CSS -->
+    <!-- Layout and page CSS -->
     <link rel="stylesheet" href="/CSS/Layout/PublicNavbar.css">
     <link rel="stylesheet" href="/CSS/Pages/LandingPage.css">
     <link rel="stylesheet" href="/CSS/Layout/PublicFooter.css" />
 </head>
 
 <body>
-    <!-- Scroll Progress Bar -->
+    <!-- Top scroll progress bar -->
     <div id="scroll-progress" aria-hidden="true"></div>
 
-    <!-- HEADER -->
+    <!-- Sticky site navigation header -->
     <header>
         <div id="header-box">
 
-            <!-- LOGO -->
+            <!-- Brand logo home link -->
             <div id="header-left-box">
                 <a href="#" id="header-logo-box">
                     <div id="header-logo-image">
@@ -143,9 +138,9 @@
                 </a>
             </div>
 
-            <!-- RESPONSIVE MENU CONTENT -->
+            <!-- Responsive navigation menu drawer -->
             <div id="header-menu-content">
-                <!-- NAVIGATION LINKS -->
+                <!-- Primary anchor navigation links -->
                 <nav id="header-nav">
                     <a href="#feature" class="nav-links">Feature</a>
                     <a href="#old-vs-balanced" class="nav-links">Comparison</a>
@@ -154,17 +149,17 @@
                     <a href="#faq" class="nav-links">FAQ</a>
                 </nav>
 
-                <!-- SIDEBAR FOOTER -->
+                <!-- Mobile drawer footer slot -->
                 <div id="menu-footer"></div>
             </div>
 
-            <!-- DESKTOP RIGHT SECTION -->
+            <!-- Desktop right actions slot -->
             <div id="header-right-box"></div>
 
-            <!-- TABLET / MOBILE VISIBLE ACTIONS -->
+            <!-- Mobile visible actions slot -->
             <div id="header-visible-actions"></div>
 
-            <!-- HAMBURGER BUTTON -->
+            <!-- Mobile hamburger menu button -->
             <button type="button" id="hamburger-button" class="hamburger-button" aria-label="Open navigation menu"
                 aria-expanded="false" aria-controls="header-menu-content">
                 <span></span>
@@ -174,13 +169,13 @@
 
         </div>
 
-        <!-- BACKGROUND OVERLAY -->
+        <!-- Mobile drawer blur overlay -->
         <div id="menu-overlay"></div>
 
-        <!-- Header Buttons -->
+        <!-- Shared header action buttons -->
         <div id="header-buttons">
 
-            <!-- THEME SWITCH -->
+            <!-- Dark light theme switch -->
             <label class="switch">
                 <input class="switch__input" type="checkbox" role="switch">
                 <svg class="switch__icon switch__icon--light" viewBox="0 0 12 12" width="12px" height="12px"
@@ -209,18 +204,18 @@
                 <span class="switch__sr">Dark Mode</span>
             </label>
 
-            <!-- LOGIN BUTTON -->
+            <!-- Header login action button -->
             <div class="header-login-box">
                 <button type="button" class="header-login-button login-button" id="header-login-button">
                     Login
                 </button>
             </div>
 
-            <!-- GET STARTED BUTTON -->
+            <!-- Header get started button -->
             <div class="header-get-started-box">
                 <button type="button" class="header-get-started-button signup-button" id="header-get-started-button">
                     Get Started
-                    <svg class="up-right-arrow" xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+                    <svg class="up-right-arrow" xmlns="http://www.w3.org/2000/svg" width="16" height="16"
                         viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                         stroke-linejoin="round" aria-hidden="true">
                         <path d="M7 17L17 7" />
@@ -228,17 +223,18 @@
                     </svg>
                 </button>
             </div>
-        </section>
+        </div>
     </header>
 
-    <!-- MAIN CONTENT -->
+    <!-- Main landing page content -->
     <main>
-        <!-- Hero Section -->
+        <!-- Hero split showcase section -->
         <div id="hero-section">
 
-            <!-- Hero Section Left Box -->
+            <!-- Hero left copy column -->
             <div class="hero-left flex-col">
 
+                <!-- Hero eyebrow and headline -->
                 <div class="hero-heading-box flex-col">
                     <p class="hero-eyebrow page-fade-up">
                         Track Every Share
@@ -256,7 +252,7 @@
                     </div>
                 </div>
 
-                <!-- Hero Section Button Box -->
+                <!-- Hero primary action buttons -->
                 <div class="hero-button-box page-fade-up reveal-delay-500">
                     <button class="btn-primary signup-button" type="button">
                         Get Started
@@ -269,10 +265,10 @@
                     </button>
                 </div>
 
-                <!-- Horizontal Boundary Line -->
+                <!-- Horizontal section divider line -->
                 <hr class="divider-line horizontal-line page-fade-in reveal-delay-500">
 
-                <!-- Hero Section Feature Box -->
+                <!-- Hero three column highlights -->
                 <div class="hero-section-feature-box">
                     <div class="hero-section-features flex-col page-fade-up reveal-delay-400">
                         <div class="hero-feature-heading">Split</div>
@@ -297,20 +293,20 @@
                 </div>
             </div>
 
-            <!-- Hero Section Right Box -->
+            <!-- Hero right receipt preview -->
             <div class="hero-right flex-center page-slide-right reveal-delay-300">
 
                 <div class="receipt-wrapper">
                     <div class="receipt">
 
-                        <!-- Header -->
+                        <!-- Receipt brand header block -->
                         <div class="header">
                             <img src="/Assets/Logos/Icon.png" alt="BalanceSplitter Logo" class="logo-img" />
                             <div class="brand-title">BALANCESPLITTER</div>
                             <div class="brand-subtitle">SHARED EXPENSE RECEIPT</div>
                         </div>
 
-                        <!-- Trip & Restaurant Info -->
+                        <!-- Receipt trip metadata rows -->
                         <div class="row meta-row">
                             <span>JAIPUR TRIP</span>
                             <span>TABLE 6</span>
@@ -322,7 +318,7 @@
 
                         <hr class="divider-dashed dashed-divider" />
 
-                        <!-- Simple Line Items -->
+                        <!-- Receipt line item entries -->
                         <div class="row">
                             <span class="item-name">DAL BAATI <span class="item-qty">×4</span></span>
                             <span class="leader"></span>
@@ -341,7 +337,7 @@
 
                         <hr class="divider-dashed dashed-divider" />
 
-                        <!-- Total -->
+                        <!-- Receipt total amount row -->
                         <div class="row total-row">
                             <span class="total-label">TOTAL</span>
                             <span class="leader"></span>
@@ -354,7 +350,7 @@
 
                         <div class="double-divider"></div>
 
-                        <!-- Split Mode Controls -->
+                        <!-- Interactive receipt split controls -->
                         <div class="split-header flex-between">
                             <span class="split-title">SPLIT</span>
                             <div class="split-tabs">
@@ -363,12 +359,12 @@
                             </div>
                         </div>
 
-                        <!-- Dynamic Member Breakdown Container -->
+                        <!-- Dynamic member breakdown list -->
                         <div id="members-list"></div>
 
                         <hr class="divider-dashed dashed-divider" />
 
-                        <!-- Settlement -->
+                        <!-- Receipt owed summary row -->
                         <div class="row owed-row">
                             <span class="owed-text">MAYA IS OWED</span>
                             <span class="leader"></span>
@@ -376,7 +372,7 @@
                         </div>
                         <div class="settle-sub">SETTLE IN 3 TRANSFERS</div>
 
-                        <!-- Custom Barcode & Stamp -->
+                        <!-- Receipt barcode and stamp -->
                         <div class="barcode-section">
                             <img src="/Assets/Logos/barcode.gif" alt="BalanceSplitter Barcode" class="barcode-img" />
                             <div class="receipt-number">BalanceSplitter</div>
@@ -396,14 +392,14 @@
             </div>
         </div>
 
-        <!-- Stats Strip Section -->
+        <!-- Key statistics strip section -->
         <section class="stats-strip-section scroll-reveal scroll-reveal-up" id="stats-strip-section">
 
-            <!-- Stats Grid Box -->
+            <!-- Four column stats box -->
             <div class="stats-grid-box container border-default radius-xl scroll-reveal scroll-reveal-up reveal-delay-100"
                 id="stats-grid-box">
 
-                <!-- Stats 1st Card -->
+                <!-- First split modes card -->
                 <div class="stats-card flex-col min-w-0">
                     <div class="stats-card-number">6</div>
                     <div class="stats-card-heading">Ways to split expenses</div>
@@ -412,7 +408,7 @@
                     </div>
                 </div>
 
-                <!-- Stats 2nd Card -->
+                <!-- Second group types card -->
                 <div class="stats-card flex-col min-w-0">
                     <div class="stats-card-number">5</div>
                     <div class="stats-card-heading">Made for every kind of group</div>
@@ -421,7 +417,7 @@
                     </div>
                 </div>
 
-                <!-- Stats 3rd Card -->
+                <!-- Third settle options card -->
                 <div class="stats-card flex-col min-w-0">
                     <div class="stats-card-number">2</div>
                     <div class="stats-card-heading">Ways to settle up</div>
@@ -430,7 +426,7 @@
                     </div>
                 </div>
 
-                <!-- Stats 4th Card -->
+                <!-- Fourth shared record card -->
                 <div class="stats-card flex-col min-w-0">
                     <div class="stats-card-number">1</div>
                     <div class="stats-card-heading">One shared expense record</div>
@@ -441,11 +437,11 @@
 
             </div>
 
-            <!-- Feature Pill Scroll Bar -->
+            <!-- Infinite scrolling feature marquee -->
             <div class="stats-marquee-strip scroll-reveal scroll-reveal-fade reveal-delay-200">
                 <div class="marquee-track">
 
-                    <!-- Set 1 -->
+                    <!-- Marquee item set one -->
                     <span class="marquee-label">Everything in one place:</span>
                     <span class="marquee-item">Equal &amp; Unequal Splits</span>
                     <span class="marquee-separator">·</span>
@@ -462,7 +458,7 @@
                     <span class="marquee-item">Full &amp; Partial Settlements</span>
                     <span class="marquee-separator">|</span>
 
-                    <!-- Set 2 -->
+                    <!-- Marquee item set two -->
                     <span class="marquee-label">Everything in one place:</span>
                     <span class="marquee-item">Equal &amp; Unequal Splits</span>
                     <span class="marquee-separator">·</span>
@@ -483,15 +479,15 @@
 
         </section>
 
-        <!-- Feature Section -->
+        <!-- Interactive core features section -->
         <section class="core-features-section container section-space scroll-reveal scroll-reveal-up" id="feature">
-            <!-- Top Eyebrow Bar -->
+            <!-- Section top eyebrow bar -->
             <div class="section-eyebrow">
                 <span><strong>01</strong> / CORE FEATURES</span>
                 <span>CHOOSE A FEATURE TO EXPLORE</span>
             </div>
 
-            <!-- Section Heading -->
+            <!-- Section heading subtitle grid -->
             <div class="header-grid scroll-reveal scroll-reveal-up reveal-delay-100">
                 <h2 class="section-heading">Split it any way you like.</h2>
                 <p class="section-subtitle">
@@ -499,10 +495,10 @@
                 </p>
             </div>
 
-            <!-- Interactive 2-Column Showcase -->
+            <!-- Interactive feature showcase grid -->
             <div class="cf-showcase-grid">
 
-                <!-- Left Column: 4 Interactive Feature Tabs -->
+                <!-- Left feature tabs column -->
                 <div class="cf-tabs-list flex-col min-w-0 scroll-reveal scroll-reveal-up reveal-delay-200"
                     role="tablist" aria-label="Core Features">
                     <button type="button" class="cf-tab-item active radius-lg" data-tab="0" role="tab"
@@ -550,11 +546,11 @@
                     </button>
                 </div>
 
-                <!-- Right Column: Smooth Crossfade Preview Card -->
+                <!-- Right crossfade preview card -->
                 <div
                     class="cf-preview-card border-default radius-xl min-w-0 scroll-reveal scroll-reveal-up reveal-delay-300">
 
-                    <!-- FLEXIBLE SPLITTING MODES -->
+                    <!-- Panel one splitting modes -->
                     <div class="cf-panel active min-w-0" data-panel="0" role="tabpanel">
                         <div class="cf-panel-topbar flex-between border-bottom-default">
                             <div class="mono-label">
@@ -597,7 +593,7 @@
                         </div>
                     </div>
 
-                    <!-- SMART DEBT SIMPLIFICATION -->
+                    <!-- Panel two debt simplification -->
                     <div class="cf-panel min-w-0" data-panel="1" role="tabpanel">
                         <div class="cf-panel-topbar flex-between border-bottom-default">
                             <div class="mono-label">
@@ -609,7 +605,7 @@
                         </div>
 
                         <div class="cf-panel-content flex-col min-w-0">
-                            <!-- Top Net Balance Summary Strip -->
+                            <!-- Net balance summary strip -->
                             <div class="net-positions-strip">
                                 <div class="net-user-chip creditor radius-md">
                                     <div class="net-chip-top flex-between">
@@ -641,9 +637,9 @@
                                 </div>
                             </div>
 
-                            <!-- 3-Column Reconciliation Pipeline -->
+                            <!-- Three column reconciliation pipeline -->
                             <div class="reconcile-pipeline">
-                                <!-- Left: 6 Raw Debts -->
+                                <!-- Raw group debts column -->
                                 <div class="reconcile-box border-default radius-lg flex-col">
                                     <div>
                                         <div class="reconcile-box-head flex-between border-bottom-default mono-muted">
@@ -671,7 +667,7 @@
                                     </div>
                                 </div>
 
-                                <!-- Center: Interactive Toggle Button -->
+                                <!-- Auto net toggle bridge -->
                                 <div class="reconcile-center-bridge flex-center flex-col">
                                     <button type="button" class="engine-pill-btn radius-lg"
                                         id="toggleCancelHighlightBtn">
@@ -681,7 +677,7 @@
                                     </button>
                                 </div>
 
-                                <!-- Right: 2 Simplified Payouts -->
+                                <!-- Simplified payouts column -->
                                 <div class="reconcile-box optimized-box border-brand radius-lg flex-col">
                                     <div>
                                         <div class="reconcile-box-head flex-between border-bottom-default mono-muted">
@@ -713,7 +709,7 @@
                                 </div>
                             </div>
 
-                            <!-- Bottom Impact Summary -->
+                            <!-- Impact summary savings banner -->
                             <div class="savings-strip-banner flex-between radius-md">
                                 <span>4 intermediate transfers eliminated automatically</span>
                                 <strong class="num-mono">-$96.00 less cash moved</strong>
@@ -721,7 +717,7 @@
                         </div>
                     </div>
 
-                    <!-- GROUP CHAT & ACTIVITY -->
+                    <!-- Panel three group chat -->
                     <div class="cf-panel min-w-0" data-panel="2" role="tabpanel">
                         <div class="cf-panel-topbar flex-between border-bottom-default">
                             <div class="mono-label">
@@ -838,7 +834,7 @@
                         </div>
                     </div>
 
-                    <!-- SPENDING ANALYTICS -->
+                    <!-- Panel four spending analytics -->
                     <div class="cf-panel min-w-0" data-panel="3" role="tabpanel" id="panel-analytics">
                         <div class="cf-panel-topbar flex-between border-bottom-default">
                             <div class="mono-label">
@@ -967,15 +963,15 @@
             </div>
         </section>
 
-        <!-- The Old Way vs. The Balanced Way Section -->
+        <!-- Old vs balanced comparison -->
         <section class="ovb-stage-section container section-space scroll-reveal scroll-reveal-up" id="old-vs-balanced">
-            <!-- Editorial Top Rule -->
+            <!-- Section top eyebrow bar -->
             <div class="section-eyebrow">
                 <span><strong>02</strong> / THE OLD WAY VS. THE BALANCED WAY</span>
                 <span>SELECT A STAGE TO COMPARE</span>
             </div>
 
-            <!-- Asymmetric Header -->
+            <!-- Asymmetric comparison header grid -->
             <div class="header-grid scroll-reveal scroll-reveal-up reveal-delay-100">
                 <h2 class="section-heading">
                     The old way vs.<br>
@@ -987,10 +983,10 @@
                 </p>
             </div>
 
-            <!-- Split Workbench -->
+            <!-- Interactive comparison workbench split -->
             <div class="ovb-workbench">
 
-                <!-- Left Navigation Steps -->
+                <!-- Left comparison step rail -->
                 <div class="step-rail-list flex-col border-top-default scroll-reveal scroll-reveal-up reveal-delay-200"
                     role="tablist" aria-label="Comparison stages">
                     <button type="button" class="step-rail-btn active flex-between border-bottom-default" data-step="0"
@@ -1039,9 +1035,9 @@
                     </button>
                 </div>
 
-                <!-- Right Dual-Half Comparison Sheet -->
+                <!-- Right dual comparison sheet -->
                 <div class="comparison-canvas radius-xl scroll-reveal scroll-reveal-up reveal-delay-300">
-                    <!-- Left Half: The Old Way -->
+                    <!-- Old way left half -->
                     <div class="canvas-old-half flex-col">
                         <div>
                             <div class="half-header flex-between">
@@ -1059,7 +1055,7 @@
                         </div>
                     </div>
 
-                    <!-- Right Half: The Balanced Way -->
+                    <!-- Balanced way right half -->
                     <div class="canvas-bal-half flex-col">
                         <div>
                             <div class="half-header flex-between">
@@ -1080,15 +1076,15 @@
             </div>
         </section>
 
-        <!-- How It Works Section -->
+        <!-- How it works section -->
         <section class="hiw-section container scroll-reveal scroll-reveal-up" id="how-it-works">
-            <!-- Editorial Top Rule -->
+            <!-- Section top eyebrow bar -->
             <div class="section-eyebrow">
                 <span><strong>03</strong> / HOW IT WORKS</span>
                 <span>4 STEPS</span>
             </div>
 
-            <!-- Asymmetric Header -->
+            <!-- Asymmetric steps header grid -->
             <div class="header-grid scroll-reveal scroll-reveal-up reveal-delay-100">
                 <h2 class="section-heading">
                     From first expense<br>
@@ -1099,10 +1095,10 @@
                 </p>
             </div>
 
-            <!-- 4-Column Architectural Grid -->
+            <!-- Four column steps grid -->
             <div class="hiw-grid border-top-hairline scroll-reveal scroll-reveal-up reveal-delay-200">
 
-                <!-- Step 01 -->
+                <!-- Step one create group -->
                 <div class="hiw-col flex-col min-w-0">
                     <div>
                         <div class="hiw-col-meta flex-between">
@@ -1128,7 +1124,7 @@
                     </div>
                 </div>
 
-                <!-- Step 02 -->
+                <!-- Step two split bills -->
                 <div class="hiw-col flex-col min-w-0">
                     <div>
                         <div class="hiw-col-meta flex-between">
@@ -1137,7 +1133,8 @@
                         </div>
                         <h3>Log &amp; Split Bills</h3>
                         <p>
-                            Add an expense and pick how to split it — equal, exact, percentage, shares or by item.
+                            Add an expense and pick how to split it — equal, unequal, exact, percentage, shares or by
+                            item.
                         </p>
                     </div>
 
@@ -1159,7 +1156,7 @@
                     </div>
                 </div>
 
-                <!-- Step 03 -->
+                <!-- Step three balance debts -->
                 <div class="hiw-col flex-col min-w-0">
                     <div>
                         <div class="hiw-col-meta flex-between">
@@ -1195,7 +1192,7 @@
                     </div>
                 </div>
 
-                <!-- Step 04 -->
+                <!-- Step four settle up -->
                 <div class="hiw-col flex-col min-w-0">
                     <div>
                         <div class="hiw-col-meta flex-between">
@@ -1222,18 +1219,18 @@
             </div>
         </section>
 
-        <!-- USE CASES SECTION -->
+        <!-- Use cases directory section -->
         <section class="uc-section section-pad scroll-reveal scroll-reveal-up" id="use-cases">
-            <!-- Full-Width Top Rule & Eyebrow Bar -->
+            <!-- Section top eyebrow bar -->
             <div class="section-eyebrow">
                 <span><strong>04</strong> / USE CASES</span>
                 <span>4 SHARED WALLETS</span>
             </div>
 
-            <!-- 2-Column Editorial Split -->
+            <!-- Two column editorial split -->
             <div class="split-layout">
 
-                <!-- Left Column -->
+                <!-- Left intro heading column -->
                 <div class="min-w-0 scroll-reveal scroll-reveal-up reveal-delay-100">
                     <h2 class="section-heading mb-md">
                         Built for every<br>
@@ -1245,11 +1242,11 @@
                     </p>
                 </div>
 
-                <!-- Right Column: 4-Row Horizontal Hairline Directory -->
+                <!-- Right accordion directory list -->
                 <div class="min-w-0 scroll-reveal scroll-reveal-up reveal-delay-200">
                     <div class="uc-directory-list">
 
-                        <!-- Row 01: Roommates -->
+                        <!-- Use case row roommates -->
                         <div class="uc-item active" data-uc="01">
                             <button type="button" class="uc-item-trigger" aria-expanded="true">
                                 <span class="badge-index uc-item-index">01</span>
@@ -1267,7 +1264,7 @@
                             </div>
                         </div>
 
-                        <!-- Row 02: Group Travel -->
+                        <!-- Use case row travel -->
                         <div class="uc-item" data-uc="02">
                             <button type="button" class="uc-item-trigger" aria-expanded="false">
                                 <span class="badge-index uc-item-index">02</span>
@@ -1285,7 +1282,7 @@
                             </div>
                         </div>
 
-                        <!-- Row 03: Couples -->
+                        <!-- Use case row couples -->
                         <div class="uc-item" data-uc="03">
                             <button type="button" class="uc-item-trigger" aria-expanded="false">
                                 <span class="badge-index uc-item-index">03</span>
@@ -1303,7 +1300,7 @@
                             </div>
                         </div>
 
-                        <!-- Row 04: Teams -->
+                        <!-- Use case row teams -->
                         <div class="uc-item" data-uc="04">
                             <button type="button" class="uc-item-trigger" aria-expanded="false">
                                 <span class="badge-index uc-item-index">04</span>
@@ -1326,17 +1323,17 @@
             </div>
         </section>
 
-        <!-- FAQ SECTION -->
+        <!-- Frequently asked questions section -->
         <section id="faq" class="faq-section container section-pad-bottom scroll-reveal scroll-reveal-up">
-            <!-- Top Eyebrow Bar -->
+            <!-- Section top eyebrow bar -->
             <div class="section-eyebrow">
                 <span><strong>05</strong> / FREQUENTLY ASKED QUESTIONS</span>
                 <span>CLEAR ANSWERS · ZERO FINE PRINT</span>
             </div>
 
-            <!-- 2-Column Editorial Split -->
+            <!-- Two column FAQ split -->
             <div class="split-layout">
-                <!-- Left Column: Sticky Intro + Mail Box -->
+                <!-- Sticky FAQ intro column -->
                 <div class="faq-left-col flex-col min-w-0 scroll-reveal scroll-reveal-up reveal-delay-100">
                     <div>
                         <h2 class="section-heading mb-md">
@@ -1363,7 +1360,7 @@
                     </div>
                 </div>
 
-                <!-- Right Column: Accordion Boxes -->
+                <!-- Right accordion questions list -->
                 <div class="faq-container border-top-charcoal scroll-reveal scroll-reveal-up reveal-delay-200">
                     <div class="faq-item active border-bottom-strong">
                         <button class="faq-question" type="button" aria-expanded="true">
@@ -1410,9 +1407,9 @@
                         </button>
                         <div class="faq-answer-wrapper">
                             <div class="faq-answer">
-                                <p>Yes. Every expense supports five modes: <strong>Equal</strong>,
-                                    <strong>Exact</strong>, <strong>Percentages</strong>, <strong>Shares</strong>, and
-                                    <strong>By Item</strong>.
+                                <p>Yes. Every expense supports six modes: <strong>Equal</strong>,
+                                    <strong>Unequal</strong>, <strong>Exact</strong>, <strong>Percentages</strong>,
+                                    <strong>Shares</strong>, and <strong>By Item</strong>.
                                 </p>
                             </div>
                         </div>
@@ -1455,18 +1452,18 @@
             </div>
         </section>
 
-        <!-- GET STARTED — FINAL CTA SECTION -->
+        <!-- Final get started CTA -->
         <section id="get-started"
             class="gs-section container section-pad-top section-pad-bottom border-top-strong scroll-reveal scroll-reveal-up">
-            <!-- Top Eyebrow Bar -->
+            <!-- Section top eyebrow bar -->
             <div class="section-eyebrow section-eyebrow-plain section-eyebrow-lg">
                 <span><strong>06</strong> / GET STARTED</span>
                 <span>MAKE SPACE FOR WHAT MATTERS</span>
             </div>
 
-            <!-- 2-Column Editorial Split -->
+            <!-- Two column CTA split -->
             <div class="split-layout split-layout-center">
-                <!-- Left Column -->
+                <!-- Left headline note column -->
                 <div class="gs-left-col flex-col min-w-0 scroll-reveal scroll-reveal-up reveal-delay-100">
                     <h2 class="section-heading gs-main-heading">
                         Stop doing spreadsheet<br>
@@ -1477,7 +1474,7 @@
                     </p>
                 </div>
 
-                <!-- Right Column -->
+                <!-- Right steps button column -->
                 <div class="gs-right-col flex-col min-w-0 scroll-reveal scroll-reveal-up reveal-delay-200">
                     <p class="section-subtitle mb-lg">
                         Create your first group, invite your people and add one expense. The balances take care of
@@ -1504,12 +1501,13 @@
                                 <span class="badge-index badge-index-brand">03</span>
                                 <span class="gs-step-label">Add your first expense</span>
                             </div>
-                            <span class="gs-step-meta font-mono">5 split modes</span>
+                            <span class="gs-step-meta font-mono">6 split modes</span>
                         </div>
                     </div>
 
                     <div class="gs-cta-row">
-                        <a href="#signup" class="btn-primary btn-full-mobile signup-button" id="gs-create-group-btn">
+                        <a href="/Html/Auth/Auth.html?mode=signup" class="btn-primary btn-full-mobile signup-button"
+                            id="gs-create-group-btn">
                             <span>Create your first group</span>
                             <span class="btn-arrow" aria-hidden="true">→</span>
                         </a>
@@ -1520,13 +1518,13 @@
         </section>
     </main>
 
-    <!-- Footer -->
+    <!-- Main global site footer -->
     <footer class="site-footer" id="footer">
         <div class="footer-inner">
 
-            <!-- Main Row: Brand + 3 Navigation Columns -->
+            <!-- Brand and navigation columns -->
             <div class="footer-main">
-                <!-- Left Brand Column -->
+                <!-- Left brand summary column -->
                 <div class="footer-brand-col">
                     <a href="#top" class="footer-brand-link" aria-label="BalanceSplitter Home">
                         <img src="/Assets/Logos/Icon.png" alt="BalanceSplitter Logo" class="footer-logo-img" />
@@ -1539,7 +1537,7 @@
                     </p>
                 </div>
 
-                <!-- Column 1: Product (Matches your landing page sections) -->
+                <!-- Footer product links column -->
                 <div>
                     <h3 class="footer-col-title">Product</h3>
                     <ul class="footer-link-list">
@@ -1551,29 +1549,29 @@
                     </ul>
                 </div>
 
-                <!-- Column 2: Support & Access -->
+                <!-- Footer support access column -->
                 <div>
                     <h3 class="footer-col-title">Support &amp; Access</h3>
                     <ul class="footer-link-list">
-                        <li><a href="/signup" class="footer-link">Create Account</a></li>
-                        <li><a href="/login" class="footer-link">Log In</a></li>
+                        <li><a href="/Html/Auth/Auth.html?mode=signup" class="footer-link">Create Account</a></li>
+                        <li><a href="/Html/Auth/Auth.html?mode=login" class="footer-link">Log In</a></li>
                         <li><a href="mailto:support@balancesplitter.com"
                                 class="footer-link">support@balancesplitter.com</a></li>
                     </ul>
                 </div>
 
-                <!-- Column 3: Legal -->
+                <!-- Footer legal links column -->
                 <div>
                     <h3 class="footer-col-title">Legal</h3>
                     <ul class="footer-link-list">
-                        <li><a href="/privacy" class="footer-link">Privacy Policy</a></li>
-                        <li><a href="/terms" class="footer-link">Terms of Service</a></li>
-                        <li><a href="/cookies" class="footer-link">Cookie Policy</a></li>
+                        <li><a href="/Html/PublicPages/Privacy.html" class="footer-link">Privacy Policy</a></li>
+                        <li><a href="/Html/PublicPages/Terms.html" class="footer-link">Terms of Service</a></li>
+                        <li><a href="/Html/PublicPages/Cookies.html" class="footer-link">Cookie Policy</a></li>
                     </ul>
                 </div>
             </div>
 
-            <!-- Copyright Row -->
+            <!-- Footer bottom copyright row -->
             <div class="footer-meta">
                 <p class="footer-copy">© <span id="footerYear">2026</span> BalanceSplitter. All rights reserved.</p>
                 <p class="footer-note">Shared expenses, simply balanced.</p>
@@ -1581,7 +1579,7 @@
 
         </div>
 
-        <!-- Edge-to-Edge 100vw Bottom Wordmark -->
+        <!-- Full width bottom wordmark -->
         <div class="footer-watermark-wrap" aria-hidden="true">
             <svg class="footer-watermark-svg" viewBox="0 0 1440 165" preserveAspectRatio="xMidYMax meet">
                 <text x="50%" y="148" text-anchor="middle" textLength="1400" lengthAdjust="spacingAndGlyphs"
@@ -1590,11 +1588,11 @@
         </div>
     </footer>
 
-    <!-- Back to Top Button -->
+    <!-- Floating back top button -->
     <button class="back-top" id="backTop" type="button" aria-label="Back to top">
-        <svg class="back-top-ring" viewBox="0 0 44 44" aria-hidden="true">
-            <circle class="ring-track" cx="22" cy="22" r="18" />
-            <circle class="ring-progress" id="ringProgress" cx="22" cy="22" r="18" />
+        <svg class="back-top-ring" viewBox="0 0 48 48" aria-hidden="true">
+            <circle class="ring-track" cx="24" cy="24" r="20" />
+            <circle class="ring-progress" id="ringProgress" cx="24" cy="24" r="20" />
         </svg>
 
         <svg class="back-top-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -1603,7 +1601,7 @@
         </svg>
     </button>
 
-    <!-- Page & Component JS -->
+    <!-- Page and component scripts -->
     <script src="/JS/Pages/LandingPage.js"></script>
     <script src="/JS/Layout/PublicNavbar.js"></script>
     <script src="/JS/Components/BackToTop.js"></script>

@@ -1,4 +1,4 @@
-/* BALANCESPLITTER FOOTER */
+/* Main site footer wrapper */
 .site-footer {
     position: relative;
     width: 100%;
@@ -7,103 +7,113 @@
     overflow: hidden;
 }
 
+/* Inner centered footer container */
 .footer-inner {
     max-width: 1360px;
     margin: 0 auto;
-    padding: 76px clamp(20px, 5vw, 64px) 0;
+    padding: 80px clamp(24px, 5vw, 64px) 0;
 }
 
-/* Top Row: Brand + 3 Navigation Columns */
+/* Main brand links grid */
 .footer-main {
     display: grid;
     grid-template-columns: minmax(280px, 1.9fr) repeat(3, minmax(150px, 1fr));
-    gap: 48px 36px;
+    gap: 48px 32px;
     padding-bottom: 64px;
     border-bottom: 1px solid var(--border-hairline);
 }
 
-/* Left Brand Column */
+/* Brand logo link row */
 .footer-brand-link {
     display: inline-flex;
     align-items: center;
-    gap: 12px;
+    gap: 8px;
     text-decoration: none;
     color: var(--text-primary);
-    font-size: 18px;
+    font-size: 1.125rem;
     font-weight: 700;
     letter-spacing: -0.025em;
-    margin-bottom: 18px;
+    margin-bottom: 16px;
 }
 
+/* Footer brand logo image */
 .footer-logo-img {
     width: 32px;
     height: 32px;
     object-fit: contain;
     display: block;
-    border-radius: 7px;
+    border-radius: 8px;
 }
 
+/* Brand wordmark accent color */
 .footer-brand-wordmark span {
     color: var(--brand-primary);
 }
 
+/* Short footer brand tagline */
 .footer-tagline {
-    font-size: 14.5px;
-    line-height: 1.65;
+    font-size: 0.875rem;
+    line-height: 1.6;
     color: var(--text-secondary);
-    max-width: 340px;
+    max-width: 344px;
 }
 
-/* Link Columns */
+/* Footer link column heading */
 .footer-col-title {
-    font-size: 11px;
+    font-size: 0.75rem;
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--text-primary);
-    margin-bottom: 20px;
+    margin-bottom: 16px;
 }
 
+/* Vertical footer link list */
 .footer-link-list {
     list-style: none;
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 12px;
 }
 
+/* Individual footer navigation link */
 .footer-link {
     display: inline-block;
     color: var(--text-secondary);
-    font-size: 14px;
+    font-size: 0.875rem;
     font-weight: 500;
     text-decoration: none;
     transition: color 0.2s ease;
 }
 
+/* Footer link hover state */
 .footer-link:hover {
     color: var(--text-primary);
 }
 
-/* Bottom Copyright Row */
+/* Bottom copyright meta row */
 .footer-meta {
     display: flex;
     align-items: center;
     justify-content: space-between;
     flex-wrap: wrap;
-    gap: 12px;
-    padding: 26px 0 36px;
+    gap: 16px;
+    padding: 24px 0 32px;
 }
 
+/* Copyright text color style */
 .footer-copy {
-    font-size: 13px;
+    font-size: 0.8125rem;
     color: var(--text-secondary);
 }
 
+/* Secondary footer note text */
 .footer-note {
-    font-size: 13px;
+    font-size: 0.8125rem;
     color: var(--text-muted);
 }
 
+/* Full width watermark wrapper */
 .footer-watermark-wrap {
     width: 100vw;
     position: relative;
@@ -118,14 +128,16 @@
     mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.9) 25%, rgba(0, 0, 0, 0.08) 100%);
 }
 
+/* Scalable watermark SVG element */
 .footer-watermark-svg {
     display: block;
     width: 100%;
     height: auto;
 }
 
+/* Giant faded brand wordmark */
 .footer-watermark-text {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: var(--font-sans);
     font-weight: 800;
     font-size: 165px;
     letter-spacing: -0.04em;
@@ -133,16 +145,16 @@
     opacity: 0.07;
 }
 
-/* RESPONSIVE BREAKPOINTS */
+/* Tablet footer grid layout */
 @media (max-width: 1024px) {
     .footer-inner {
-        padding: 64px clamp(20px, 4vw, 48px) 0;
+        padding: 64px clamp(24px, 4vw, 48px) 0;
     }
 
     .footer-main {
         grid-template-columns: repeat(3, 1fr);
-        gap: 40px 28px;
-        padding-bottom: 52px;
+        gap: 40px 24px;
+        padding-bottom: 48px;
     }
 
     .footer-brand-col {
@@ -150,27 +162,27 @@
     }
 }
 
+/* Small tablet footer spacing */
 @media (max-width: 768px) {
     .footer-inner {
         padding: 56px 24px 0;
     }
 
-    /* Keep all 3 link columns in 1 equal row */
     .footer-main {
         grid-template-columns: repeat(3, 1fr);
-        gap: 32px 20px;
+        gap: 32px 24px;
     }
 }
 
+/* Mobile footer two columns */
 @media (max-width: 520px) {
     .footer-inner {
-        padding: 48px 20px 0;
+        padding: 48px 24px 0;
     }
 
-    /* Mobile: 2 columns */
     .footer-main {
         grid-template-columns: repeat(2, 1fr);
-        gap: auto auto;
+        gap: 24px 16px;
         padding-bottom: 40px;
     }
 
@@ -181,6 +193,6 @@
     .footer-meta {
         flex-direction: column;
         align-items: flex-start;
-        padding: 20px 0 26px;
+        padding: 24px 0;
     }
 }

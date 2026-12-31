@@ -1,98 +1,81 @@
+/* Light theme root variables */
 :root {
-    /* BASE & BRAND PALETTE */
+    /* Base neutral color palette */
     --color-black: #000000;
     --color-white: #FFFFFF;
     --color-charcoal: #1C1C1E;
     --color-slate: #4A5568;
 
-    /* Brand Emerald Scale */
+    /* Brand emerald color scale */
     --brand-primary: #067A55;
-    /* Main emerald (text, active states, accents) */
-    --brand-primary-hover: #1d895f;
-    /* Darker emerald for button hovers */
-    --brand-primary-dark: #1a422e;
-    /* Deep forest emerald (stamps, high contrast) */
-    --brand-accent: #28b278;
-    /* Bright emerald (marquee labels, highlights) */
+    --brand-primary-hover: #1D895F;
+    --brand-primary-dark: #1A422E;
+    --brand-accent: #28B278;
     --brand-accent-muted: #289972;
-    /* Mid-tone emerald (chart bars) */
 
-    /* Semantic Status Colors */
+    /* Semantic status feedback colors */
     --status-danger: #C93B2B;
     --status-danger-bg: rgba(201, 59, 43, 0.08);
+    --status-warning: #D97706;
+    --status-warning-bg: rgba(217, 119, 6, 0.10);
 
-    /* TYPOGRAPHY & TEXT COLORS */
+    /* Typography and text hierarchy */
     --text-primary: #0D0D0D;
-    /* Headings & primary labels */
     --text-body: #262626;
-    /* Secondary headings & ledger items */
     --text-secondary: #6E6E6E;
-    /* Subtitles & descriptions */
     --text-muted: #949494;
-    /* Timestamps & placeholder hints */
     --text-subtle: #999999;
-    /* Step indices & inactive chevrons */
     --text-brand: #067A55;
-    /* Emerald text highlights */
 
-    /* BACKGROUNDS & SURFACES */
+    /* Background and surface layers */
     --bg-page: #F5F6F8;
-    /* Main page canvas */
     --bg-surface: #FFFFFF;
-    /* Cards, receipt, & primary containers */
     --bg-surface-alt: #F8F9F8;
-    /* Subtle inset panels & table headers */
     --bg-surface-muted: #F6F6F6;
-    /* Hover states & secondary pills */
     --bg-surface-warm: #F6F5F2;
-    /* "Old Way" paper receipt surface */
     --bg-control-muted: #E8E8E8;
-    /* Inactive pills & subtle controls */
     --bg-control-track: #EFEFEF;
-    /* Progress bar tracks */
     --bg-control-disabled: #D8D8D8;
-    /* Disabled submit buttons */
-    --bg-pill-muted: #d5dbd7;
-    /* Unsettled debt segments */
+    --bg-pill-muted: #D5DBD7;
 
-    /* Brand Tinted Backgrounds */
+    /* Brand tinted background layers */
     --bg-brand-whisper: rgba(40, 178, 120, 0.03);
     --bg-brand-subtle: rgba(6, 122, 85, 0.07);
     --bg-brand-soft: rgba(6, 122, 85, 0.08);
 
-    /* Translucent & Glass Surfaces */
+    /* Translucent glass surface overlays */
     --glass-white-strong: rgba(255, 255, 255, 0.9);
     --glass-white-subtle: rgba(250, 250, 250, 0.65);
     --glass-white-tint: rgba(255, 255, 255, 0.25);
 
-    /* BORDERS & DIVIDERS */
+    /* Neutral border and dividers */
     --border-subtle: rgba(0, 0, 0, 0.08);
-    --border-hairline: #e4e8e5;
+    --border-hairline: #E4E8E5;
     --border-default: #E8E8E8;
     --border-medium: #D2D2D2;
     --border-strong: #CFCFCF;
 
-    /* Brand Borders */
+    /* Brand accent border tokens */
     --border-brand-subtle: rgba(6, 122, 85, 0.24);
     --border-brand-soft: rgba(6, 122, 85, 0.25);
-    --border-brand-accent: #59b58c;
+    --border-brand-accent: #59B58C;
 
-    /* SHADOWS & ELEVATION */
-    --shadow-card-subtle: 0 10px 30px rgba(13, 13, 13, 0.04);
-    --shadow-card-elevated: 0 24px 60px -15px rgba(13, 13, 13, 0.07), 0 4px 16px -4px rgba(13, 13, 13, 0.03);
-    --shadow-receipt: 0 16px 28px rgba(28, 31, 36, 0.16);
-    --shadow-pill: 0 3px 10px rgba(13, 13, 13, 0.2);
+    /* Neutral elevation shadow tokens */
+    --shadow-card-subtle: 0 8px 32px rgba(13, 13, 13, 0.04);
+    --shadow-card-elevated: 0 24px 64px -16px rgba(13, 13, 13, 0.07), 0 4px 16px -4px rgba(13, 13, 13, 0.03);
+    --shadow-receipt: 0 16px 32px rgba(28, 31, 36, 0.16);
+    --shadow-pill: 0 4px 12px rgba(13, 13, 13, 0.2);
     --shadow-modal: 0 4px 20px rgba(28, 31, 36, 0.3);
 
-    /* Brand Glows & Shadows */
-    --shadow-brand-soft: 0 12px 30px -10px rgba(6, 122, 85, 0.16);
+    /* Brand glow shadow tokens */
+    --shadow-brand-soft: 0 12px 32px -8px rgba(6, 122, 85, 0.16);
     --shadow-brand-medium: 0 12px 28px -12px rgba(6, 122, 85, 0.22);
     --shadow-brand-button: 0 8px 24px rgba(6, 122, 85, 0.28);
-    --shadow-brand-glow: 0 8px 32px rgba(16, 185, 129, 1);
+    --shadow-brand-glow: 0 8px 32px rgba(6, 122, 85, 0.35);
 
-    /* COMPONENT ACCENTS (AVATARS) */
-    --avatar-charcoal: #3b423e;
-    --avatar-sage: #74847b;
-    --avatar-terracotta: #9b5b3c;
-    --avatar-obsidian: #1e2421;
+    /* Member avatar accent colors */
+    --avatar-charcoal: #3B423E;
+    --avatar-sage: #74847B;
+    --avatar-terracotta: #9B5B3C;
+    --avatar-obsidian: #1E2421;
 }

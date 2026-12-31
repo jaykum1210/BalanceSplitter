@@ -1,3 +1,11 @@
+/* Global root design tokens */
+:root {
+    --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+    --font-sans: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+/* Global box model reset */
 *,
 *::before,
 *::after {
@@ -6,28 +14,27 @@
     box-sizing: border-box;
 }
 
+/* Smooth scrolling root setup */
 html {
     scroll-behavior: smooth;
     max-width: 100%;
     overflow-x: clip;
 }
 
+/* Base page body defaults */
 body {
     width: 100%;
     max-width: 100%;
     margin: 0;
-    font-family: var(--font-sans, 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif);
+    font-family: var(--font-sans);
     background-color: var(--bg-page);
     color: var(--text-primary);
     overflow-x: clip;
     -webkit-font-smoothing: antialiased;
 }
 
+/* Centered main content column */
 main {
-    --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
-    --font-sans: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
-    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-
     width: 85vw;
     max-width: 1320px;
     margin: 0 auto;
@@ -36,13 +43,14 @@ main {
     align-items: center;
 }
 
-/* Responsive Main Container */
+/* Tablet main container width */
 @media (max-width: 1024px) {
     main {
         width: 92vw;
     }
 }
 
+/* Mobile main container width */
 @media (max-width: 900px) {
     main {
         width: 94vw;

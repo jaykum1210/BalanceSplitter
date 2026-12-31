@@ -1,22 +1,25 @@
-/* Section Vertical Spacing */
+/* Section vertical margin spacing */
 .section-space {
     margin: 80px auto;
 }
 
+/* Section top bottom padding */
 .section-pad {
-    padding-top: clamp(4rem, 7vw, 6.5rem);
-    padding-bottom: clamp(4rem, 7vw, 6.5rem);
+    padding-top: clamp(4rem, 7vw, 6rem);
+    padding-bottom: clamp(4rem, 7vw, 6rem);
 }
 
+/* Section top padding helper */
 .section-pad-top {
-    padding-top: clamp(3.5rem, 6vw, 5.5rem);
+    padding-top: clamp(3rem, 6vw, 5rem);
 }
 
+/* Section bottom padding helper */
 .section-pad-bottom {
-    padding-bottom: clamp(4rem, 7vw, 6.5rem);
+    padding-bottom: clamp(4rem, 7vw, 6rem);
 }
 
-/* Margin Bottom */
+/* Bottom margin scale helpers */
 .mb-xs {
     margin-bottom: 0.5rem;
 }
@@ -30,37 +33,37 @@
 }
 
 .mb-lg {
-    margin-bottom: 2.25rem;
+    margin-bottom: 2rem;
 }
 
 .mb-xl {
-    margin-bottom: 3.25rem;
+    margin-bottom: 3rem;
 }
 
-/* Padding Helpers */
+/* 8-point padding helpers */
 .p-sm {
-    padding: 12px;
+    padding: 8px;
 }
 
 .p-md {
-    padding: 20px;
+    padding: 16px;
 }
 
 .p-lg {
-    padding: 28px;
+    padding: 24px;
 }
 
-/* Flex Grid Gaps */
+/* 8-point gap helpers */
 .gap-xs {
-    gap: 6px;
+    gap: 8px;
 }
 
 .gap-sm {
-    gap: 12px;
+    gap: 16px;
 }
 
 .gap-md {
-    gap: 20px;
+    gap: 24px;
 }
 
 .gap-lg {
@@ -68,10 +71,10 @@
 }
 
 .gap-xl {
-    gap: clamp(2rem, 5vw, 4.5rem);
+    gap: clamp(2rem, 5vw, 4rem);
 }
 
-/* Responsive Adjustments */
+/* Tablet spacing adjustments */
 @media (max-width: 1024px) {
     .section-space {
         margin: 56px auto;
@@ -87,6 +90,7 @@
     }
 }
 
+/* Small tablet spacing rules */
 @media (max-width: 768px) {
     .section-space {
         margin: 40px auto;
@@ -98,7 +102,7 @@
     }
 
     .mb-lg {
-        margin-bottom: 1.75rem;
+        margin-bottom: 1.5rem;
     }
 
     .mb-xl {
@@ -110,9 +114,10 @@
     }
 }
 
+/* Mobile spacing adjustments */
 @media (max-width: 480px) {
     .section-space {
-        margin: 28px auto;
+        margin: 32px auto;
     }
 
     .section-pad {
@@ -121,10 +126,10 @@
     }
 
     .p-md {
-        padding: 12px;
+        padding: 16px;
     }
 
     .p-lg {
-        padding: 12px;
+        padding: 16px;
     }
 }

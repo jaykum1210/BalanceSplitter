@@ -1,79 +1,83 @@
-/* Top Eyebrow Bar */
+/* Top eyebrow bar */
 .section-eyebrow {
     width: 100%;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding-top: 20px;
+    padding-top: 16px;
     border-top: 1.5px solid var(--text-primary);
     font-family: var(--font-mono);
-    font-size: 0.72rem;
+    font-size: 0.75rem;
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--text-secondary);
-    margin-bottom: 36px;
+    margin-bottom: 32px;
 }
 
-/* Highlighted Section Number */
+/* Highlighted section number */
 .section-eyebrow strong {
     color: var(--text-brand);
     font-weight: 700;
 }
 
-/* Eyebrow Without Top Border */
+/* Eyebrow without border */
 .section-eyebrow-plain {
     padding-top: 0;
     border-top: none;
 }
 
-/* Extra Bottom Spacing */
+/* Extra bottom spacing */
 .section-eyebrow-lg {
     margin-bottom: clamp(3rem, 6vw, 5rem);
 }
 
-/* Responsive Eyebrow */
+/* Tablet eyebrow spacing */
 @media (max-width: 1024px) {
     .section-eyebrow-lg {
-        margin-bottom: 2.75rem;
+        margin-bottom: 2.5rem;
     }
 }
 
+/* Small tablet eyebrow */
 @media (max-width: 900px) {
     .section-eyebrow {
         padding-top: 16px;
-        font-size: 0.68rem;
-        margin-bottom: 2.25rem;
+        font-size: 0.6875rem;
+        margin-bottom: 2rem;
     }
 }
 
+/* Mobile landscape eyebrow */
 @media (max-width: 768px) {
     .section-eyebrow {
-        padding-top: 14px;
-        font-size: 0.64rem;
-        margin-bottom: 1.75rem;
+        padding-top: 12px;
+        font-size: 0.625rem;
+        margin-bottom: 1.5rem;
     }
 
     .section-eyebrow-lg {
-        margin-bottom: 2.25rem;
+        margin-bottom: 2rem;
     }
 }
 
+/* Mobile portrait eyebrow */
 @media (max-width: 480px) {
     .section-eyebrow {
-        padding-top: 10px;
-        font-size: 0.58rem;
+        padding-top: 8px;
+        font-size: 0.5625rem;
         letter-spacing: 0.1em;
         margin-bottom: 1.5rem;
     }
 
     .section-eyebrow-lg {
-        margin-bottom: 1.75rem;
+        margin-bottom: 1.5rem;
     }
 }
 
+/* Small phone eyebrow */
 @media (max-width: 360px) {
     .section-eyebrow {
-        font-size: 0.52rem;
+        font-size: 0.5rem;
         letter-spacing: 0.08em;
     }
 }

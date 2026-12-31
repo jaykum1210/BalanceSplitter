@@ -1,7 +1,4 @@
-/* =========================================================
-   SHARED HEADER COMPONENT (/CSS/Components/PaneHeader.css)
-   Uses theme tokens from LightTheme.css / DarkTheme.css
-   ========================================================= */
+/* Sticky auth pane header */
 .pane-header {
     position: sticky;
     top: 0;
@@ -11,17 +8,18 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
-    padding: 8px 20px;
+    gap: 16px;
+    padding: 8px 24px;
     background-color: var(--bg-surface);
     border-bottom: 1px solid var(--border-hairline);
     flex-shrink: 0;
 }
 
+/* Brand logo link row */
 .brand-link {
     display: inline-flex;
     align-items: center;
-    gap: 9px;
+    gap: 8px;
     text-decoration: none;
     color: var(--text-primary);
     font-weight: 800;
@@ -30,63 +28,70 @@
     flex-shrink: 0;
 }
 
+/* Header brand logo image */
 .brand-link img {
-    height: 36px;
+    height: 32px;
     width: auto;
-    max-width: 190px;
+    max-width: 192px;
     object-fit: contain;
     display: block;
     flex-shrink: 0;
 }
 
+/* Brand wordmark primary text */
 .brand-link .brand-name {
     color: var(--text-primary);
     white-space: nowrap;
 }
 
+/* Brand wordmark accent text */
 .brand-link .brand-accent {
     color: var(--text-brand);
 }
 
+/* Header right actions row */
 .header-actions {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
     flex-shrink: 0;
 }
 
+/* Header utility action button */
 .util-btn {
     height: 32px;
     box-sizing: border-box;
     padding: 0 12px;
-    border: 1px solid var(--border-hairline);
+    border: 1px solid var(--border-default);
     border-radius: 8px;
     background-color: var(--bg-surface);
     color: var(--text-primary);
     font-family: inherit;
-    font-size: 0.8rem;
+    font-size: 0.8125rem;
     font-weight: 600;
     text-decoration: none;
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: 8px;
     cursor: pointer;
     white-space: nowrap;
     transition: border-color 0.2s ease, color 0.2s ease;
 }
 
+/* Utility button hover state */
 .util-btn:hover {
     border-color: var(--brand-primary);
     color: var(--text-brand);
 }
 
-/* Responsive */
+/* Tablet header padding rule */
 @media (max-width: 820px) {
     .pane-header {
         padding: 8px 16px;
     }
 }
 
+/* Mobile hide brand name */
 @media (max-width: 600px) {
     .brand-link .brand-name {
         display: none;

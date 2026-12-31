@@ -1,17 +1,19 @@
-/* PAGE LOAD ANIMATIONS */
+/* Page load fade in */
 .page-fade-in {
-    animation: pageFadeIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: pageFadeIn 0.8s var(--ease-spring) both;
 }
 
+/* Page load fade up */
 .page-fade-up {
-    animation: pageFadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: pageFadeUp 0.8s var(--ease-spring) both;
 }
 
+/* Page load slide right */
 .page-slide-right {
-    animation: pageSlideRight 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: pageSlideRight 0.8s var(--ease-spring) both;
 }
 
-/* Page Load Keyframes */
+/* Fade in keyframe */
 @keyframes pageFadeIn {
     from {
         opacity: 0;
@@ -22,6 +24,7 @@
     }
 }
 
+/* Fade up keyframe */
 @keyframes pageFadeUp {
     from {
         opacity: 0;
@@ -34,6 +37,7 @@
     }
 }
 
+/* Slide right keyframe */
 @keyframes pageSlideRight {
     from {
         opacity: 0;
@@ -46,89 +50,100 @@
     }
 }
 
-/* COMMON SCROLL REVEAL */
+/* Base scroll reveal state */
 .scroll-reveal {
     opacity: 0;
     will-change: opacity, transform;
     transition:
-        opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
-        transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        opacity 0.7s var(--ease-spring),
+        transform 0.7s var(--ease-spring);
 }
 
+/* Reveal from bottom */
 .scroll-reveal-up {
     transform: translate3d(0, 40px, 0);
 }
 
+/* Reveal from top */
 .scroll-reveal-down {
     transform: translate3d(0, -40px, 0);
 }
 
+/* Reveal from left */
 .scroll-reveal-left {
     transform: translate3d(-40px, 0, 0);
 }
 
+/* Reveal from right */
 .scroll-reveal-right {
     transform: translate3d(40px, 0, 0);
 }
 
+/* Reveal zoom scale effect */
 .scroll-reveal-zoom {
     transform: scale(0.92);
 }
 
+/* Reveal fade only effect */
 .scroll-reveal-fade {
     transform: none;
 }
 
-/* DIRECTIONAL SCROLL REVEAL */
+/* Directional downward reveal */
 .scroll-reveal-directional[data-direction="down"] {
     transform: translate3d(0, 40px, 0);
 }
 
+/* Directional upward reveal */
 .scroll-reveal-directional[data-direction="up"] {
     transform: translate3d(0, -40px, 0);
 }
 
-/* ACTIVE STATE */
+/* Active revealed element state */
 .scroll-reveal.active {
     opacity: 1;
     transform: translate3d(0, 0, 0) scale(1);
     will-change: auto;
 }
 
-/* ANIMATION DELAYS */
+/* 100ms animation delay */
 .reveal-delay-100 {
     transition-delay: 0.1s;
     animation-delay: 0.1s;
 }
 
+/* 200ms animation delay */
 .reveal-delay-200 {
     transition-delay: 0.2s;
     animation-delay: 0.2s;
 }
 
+/* 300ms animation delay */
 .reveal-delay-300 {
     transition-delay: 0.3s;
     animation-delay: 0.3s;
 }
 
+/* 400ms animation delay */
 .reveal-delay-400 {
     transition-delay: 0.4s;
     animation-delay: 0.4s;
 }
 
+/* 500ms animation delay */
 .reveal-delay-500 {
     transition-delay: 0.5s;
     animation-delay: 0.5s;
 }
 
+/* 600ms animation delay */
 .reveal-delay-600 {
     transition-delay: 0.6s;
     animation-delay: 0.6s;
 }
 
-/* MOBILE OPTIMIZATION */
+/* Mobile reveal offset reduction */
 @media (max-width: 768px) {
-
     .scroll-reveal-up,
     .scroll-reveal-directional[data-direction="down"] {
         transform: translate3d(0, 24px, 0);

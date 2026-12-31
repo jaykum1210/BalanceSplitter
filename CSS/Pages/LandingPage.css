@@ -1,4 +1,4 @@
-/* Hero Layout */
+/* Hero section flex layout */
 #hero-section {
     width: 100%;
     display: flex;
@@ -8,34 +8,38 @@
     padding: 24px 4% 48px;
 }
 
+/* Hero left text column */
 .hero-left {
     flex: 1.15;
-    max-width: 580px;
+    max-width: 584px;
     align-items: flex-start;
     text-align: left;
 }
 
+/* Hero right receipt column */
 .hero-right {
     flex: 0.85;
     padding: 12px;
     max-width: 100%;
 }
 
+/* Hero heading stack wrapper */
 .hero-heading-box {
     align-items: flex-start;
-    gap: 18px;
+    gap: 16px;
 }
 
-/* Hero Typography */
+/* Hero eyebrow uppercase label */
 .hero-eyebrow,
 .hero-feature-heading {
-    font-size: 0.78rem;
+    font-size: 0.75rem;
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.14em;
     color: var(--text-secondary);
 }
 
+/* Main hero display heading */
 .hero-heading {
     font-size: clamp(3.25rem, 5.2vw, 4.75rem);
     font-weight: 800;
@@ -43,36 +47,40 @@
     letter-spacing: -0.03em;
 }
 
+/* Primary hero headline lines */
 .hero-heading-first,
 .hero-heading-second {
     color: var(--text-primary);
 }
 
+/* Accent hero headline line */
 .hero-heading-third {
     color: var(--text-brand);
 }
 
+/* Hero supporting subheading copy */
 .hero-subheading {
-    font-size: 1.05rem;
+    font-size: 1.0625rem;
     line-height: 1.65;
     color: var(--text-secondary);
-    max-width: 490px;
-    margin-top: 6px;
+    max-width: 488px;
+    margin-top: 8px;
 }
 
-/* Hero Actions */
+/* Hero primary action row */
 .hero-button-box {
     display: flex;
     align-items: center;
-    gap: 28px;
+    gap: 24px;
     margin-top: 32px;
 }
 
+/* Hero horizontal divider line */
 .horizontal-line {
-    margin: 44px 0 26px;
+    margin: 48px 0 24px;
 }
 
-/* Hero Features */
+/* Hero three column features */
 .hero-section-feature-box {
     width: 100%;
     display: grid;
@@ -80,19 +88,21 @@
     gap: 24px;
 }
 
+/* Individual hero feature item */
 .hero-section-features {
     align-items: flex-start;
     text-align: left;
     gap: 8px;
 }
 
+/* Hero feature description copy */
 .hero-section-description {
-    font-size: 0.88rem;
+    font-size: 0.875rem;
     line-height: 1.5;
     color: var(--text-primary);
 }
 
-/* Receipt Wrapper */
+/* Tilted paper receipt wrapper */
 .receipt-wrapper {
     position: relative;
     transform: rotate(-1.6deg);
@@ -100,17 +110,18 @@
     max-width: 100%;
 }
 
+/* Always white paper receipt */
 .receipt {
     position: relative;
-    width: clamp(280px, 28vw, 390px);
+    width: clamp(280px, 28vw, 392px);
     background-color: #FFFFFF;
     color: #0D0D0D;
-    padding: 34px 30px 36px;
+    padding: 32px 32px 36px;
     font-size: 11.5px;
     letter-spacing: 0.04em;
 }
 
-/* Zigzag Edges (Always White) */
+/* Receipt zigzag edge base */
 .receipt::before,
 .receipt::after {
     content: "";
@@ -118,38 +129,42 @@
     left: 0;
     right: 0;
     height: 8px;
-    background-size: 14px 8px;
+    background-size: 16px 8px;
     background-repeat: repeat-x;
-    background-position: 0 0, 7px 0;
+    background-position: 0 0, 8px 0;
 }
 
+/* Top receipt zigzag edge */
 .receipt::before {
     top: -8px;
     background-image: linear-gradient(135deg, transparent 50%, #FFFFFF 50%),
         linear-gradient(225deg, transparent 50%, #FFFFFF 50%);
 }
 
+/* Bottom receipt zigzag edge */
 .receipt::after {
     bottom: -8px;
     background-image: linear-gradient(45deg, transparent 50%, #FFFFFF 50%),
         linear-gradient(315deg, transparent 50%, #FFFFFF 50%);
 }
 
-/* Receipt Header */
+/* Receipt top brand header */
 .header {
     text-align: center;
     margin-bottom: 24px;
 }
 
+/* Receipt brand logo image */
 .logo-img {
     width: 36px;
     height: 36px;
     object-fit: contain;
     display: block;
     margin: 0 auto 12px;
-    border-radius: 7px;
+    border-radius: 8px;
 }
 
+/* Receipt uppercase brand title */
 .brand-title {
     font-size: 14px;
     font-weight: 800;
@@ -158,6 +173,7 @@
     color: #0D0D0D;
 }
 
+/* Receipt muted secondary labels */
 .brand-subtitle,
 .meta-row,
 .item-qty,
@@ -168,12 +184,13 @@
     color: #6E6E6E;
 }
 
+/* Receipt subtitle caption text */
 .brand-subtitle {
     font-size: 10.5px;
     letter-spacing: 0.08em;
 }
 
-/* Receipt Rows */
+/* Receipt flex line row */
 .row {
     display: flex;
     align-items: baseline;
@@ -181,24 +198,28 @@
     margin-bottom: 8px;
 }
 
+/* Receipt small metadata text */
 .meta-row,
 .paid-by,
 .member-info {
     font-size: 11px;
 }
 
+/* Receipt metadata row spacing */
 .meta-row {
-    margin-bottom: 6px;
+    margin-bottom: 8px;
 }
 
+/* Dotted leader line spacer */
 .leader {
     flex: 1;
     border-bottom: 1px dotted #D2D2D2;
     margin: 0 8px;
     position: relative;
-    top: -3px;
+    top: -4px;
 }
 
+/* Bold receipt primary text */
 .item-name,
 .split-title,
 .member-name,
@@ -207,34 +228,39 @@
     color: #0D0D0D;
 }
 
+/* Receipt item quantity label */
 .item-qty {
     font-weight: 400;
     margin-left: 4px;
 }
 
+/* Receipt item price value */
 .item-price,
 .member-amount {
     font-weight: 500;
     color: #1C1C1E;
 }
 
-/* Receipt Dividers */
+/* Receipt dashed section divider */
 .dashed-divider {
     margin: 16px 0;
     border-top-color: #CFCFCF;
 }
 
+/* Receipt double line divider */
 .double-divider {
     height: 4px;
     border-top: 1px solid #6E6E6E;
     border-bottom: 1px solid #6E6E6E;
-    margin: 16px 0 18px;
+    margin: 16px 0;
 }
 
+/* Receipt total line spacing */
 .total-row {
-    margin: 4px 0 6px;
+    margin: 4px 0 8px;
 }
 
+/* Receipt bold total amount */
 .total-label,
 .total-amount {
     font-size: 13px;
@@ -242,16 +268,18 @@
     color: #000000;
 }
 
-/* Split Controls */
+/* Receipt split header spacing */
 .split-header {
-    margin-bottom: 14px;
+    margin-bottom: 12px;
 }
 
+/* Receipt split tab group */
 .split-tabs {
     display: flex;
-    gap: 6px;
+    gap: 8px;
 }
 
+/* Receipt split mode button */
 .split-btn {
     font-family: inherit;
     font-size: 10.5px;
@@ -264,11 +292,13 @@
     transition: all 0.15s ease;
 }
 
+/* Receipt split button hover */
 .split-btn:hover:not(.active) {
     color: #0D0D0D;
     background-color: #F6F6F6;
 }
 
+/* Active receipt split button */
 .split-btn.active {
     background-color: #0D0D0D;
     color: #FFFFFF;
@@ -277,67 +307,76 @@
     outline-offset: 2px;
 }
 
+/* Receipt owed row spacing */
 .owed-row {
     margin-bottom: 4px;
 }
 
+/* Receipt owed highlight text */
 .owed-text {
     font-weight: 800;
     color: #067A55;
 }
 
+/* Receipt settlement subtext note */
 .settle-sub {
     font-size: 10.5px;
-    margin-bottom: 22px;
+    margin-bottom: 24px;
 }
 
-/* Barcode & Stamp */
+/* Receipt barcode section wrapper */
 .barcode-section {
     position: relative;
     text-align: center;
-    margin-top: 10px;
+    margin-top: 8px;
 }
 
+/* Receipt scannable barcode image */
 .barcode-img {
     display: block;
     width: 84%;
-    height: 38px;
+    height: 40px;
     object-fit: cover;
     object-position: top center;
     margin: 0 auto 8px;
     mix-blend-mode: multiply;
 }
 
+/* Receipt reference number text */
 .receipt-number {
     font-size: 11px;
     letter-spacing: 0.08em;
     margin-bottom: 16px;
 }
 
+/* Receipt closing thank you */
 .thank-you {
     font-size: 10.5px;
     letter-spacing: 0.08em;
 }
 
+/* Rotated balanced stamp badge */
 .stamp {
     position: absolute;
     right: -24px;
     bottom: 24px;
     transform: rotate(-10deg);
     border: 1.5px solid #1d895f;
-    border-radius: 6px;
+    border-radius: 8px;
     padding: 2px;
     background-color: rgba(255, 255, 255, 0.25);
     pointer-events: none;
 }
 
+/* Inner stamp border frame */
 .stamp-inner {
     border: 1px solid #59b58c;
     border-radius: 4px;
-    padding: 6px 20px 5px;
+    padding: 8px 20px 4px;
     text-align: center;
 }
 
+/* Stamp main bold word */
 .stamp-main {
     font-size: 17px;
     font-weight: 800;
@@ -346,6 +385,7 @@
     color: #067A55;
 }
 
+/* Stamp date caption text */
 .stamp-sub {
     font-size: 8px;
     font-weight: 700;
@@ -354,12 +394,12 @@
     color: #1a422e;
 }
 
-/* Dark Mode Pop-Out for White Receipt on pure #000000 background */
+/* Dark mode receipt shadow */
 [data-theme="dark"] .receipt-wrapper {
     filter: drop-shadow(var(--shadow-receipt));
 }
 
-/* Stats Strip */
+/* Stats strip section wrapper */
 .stats-strip-section {
     width: 100%;
     border-image-source: conic-gradient(var(--bg-surface-muted) 0 0);
@@ -369,9 +409,10 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 36px;
+    gap: 32px;
 }
 
+/* Four column stats grid */
 .stats-grid-box {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -380,72 +421,80 @@
     box-shadow: var(--shadow-card-subtle);
 }
 
+/* Individual stats grid card */
 .stats-card {
     position: relative;
-    padding: 32px 28px 34px;
+    padding: 32px;
     align-items: flex-start;
     text-align: left;
     transition: background-color 0.2s ease;
 }
 
+/* Stats card right divider */
 .stats-card:not(:last-child) {
     border-right: 1px solid var(--border-default);
 }
 
+/* Stats card corner dot */
 .stats-card::after {
     content: "";
     position: absolute;
-    top: 22px;
-    right: 22px;
+    top: 24px;
+    right: 24px;
     width: 6px;
     height: 6px;
     border-radius: 50%;
     background-color: var(--brand-primary);
 }
 
+/* Stats card hover tint */
 .stats-card:hover {
     background-color: var(--bg-brand-whisper);
 }
 
+/* Large stats display number */
 .stats-card-number {
     font-size: clamp(2.1rem, 3.2vw, 2.75rem);
     font-weight: 700;
     line-height: 1;
     letter-spacing: -0.03em;
-    margin-bottom: 12px;
+    margin-bottom: 8px;
 }
 
+/* Stats card heading text */
 .stats-card-heading {
-    font-size: 0.96rem;
+    font-size: 0.9375rem;
     font-weight: 600;
     line-height: 1.35;
-    margin-bottom: 6px;
+    margin-bottom: 8px;
 }
 
+/* Stats card supporting description */
 .stats-card-subheading {
-    font-size: 0.82rem;
+    font-size: 0.8125rem;
     line-height: 1.5;
     color: var(--text-secondary);
 }
 
-/* Marquee Strip */
+/* Full width marquee strip */
 .stats-marquee-strip {
     width: 100vw;
     margin-left: calc(50% - 50vw);
     margin-right: calc(50% - 50vw);
     overflow: hidden;
     background: var(--color-charcoal);
-    padding: 13px 0;
+    padding: 12px 0;
 }
 
+/* Scrolling marquee flex track */
 .stats-marquee-strip .marquee-track {
     display: flex;
     width: max-content;
     align-items: center;
-    gap: 28px;
-    padding-right: 28px;
+    gap: 24px;
+    padding-right: 24px;
     white-space: nowrap;
-    font-size: 0.72rem;
+    font-size: 0.75rem;
     font-weight: 500;
     letter-spacing: 0.1em;
     text-transform: uppercase;
@@ -453,21 +502,25 @@
     will-change: transform;
 }
 
+/* Marquee accent label text */
 .marquee-label {
     color: var(--brand-accent);
     font-weight: 700;
 }
 
+/* Marquee white feature text */
 .marquee-item {
     color: var(--color-white);
     opacity: 0.78;
 }
 
+/* Marquee faded dot separator */
 .marquee-separator {
     color: var(--color-white);
     opacity: 0.35;
 }
 
+/* Infinite marquee scroll keyframe */
 @keyframes balanceMarqueeLoop {
     0% {
         transform: translate3d(0, 0, 0);
@@ -478,29 +531,32 @@
     }
 }
 
-/* Core Features */
+/* Core features top margin */
 #feature.core-features-section {
     margin-top: clamp(72px, 8vw, 120px);
 }
 
+/* Two column feature showcase */
 #feature .cf-showcase-grid {
     display: grid;
-    grid-template-columns: clamp(290px, 26vw, 360px) minmax(0, 1fr);
-    gap: clamp(24px, 3vw, 44px);
+    grid-template-columns: clamp(288px, 26vw, 360px) minmax(0, 1fr);
+    gap: clamp(24px, 3vw, 48px);
     align-items: start;
 }
 
+/* Feature tabs vertical stack */
 #feature .cf-tabs-list {
-    gap: 10px;
+    gap: 8px;
 }
 
+/* Interactive feature tab button */
 #feature .cf-tab-item {
     width: 100%;
     text-align: left;
     background: transparent;
     border: 1px solid transparent;
     border-bottom-color: var(--border-default);
-    padding: 20px;
+    padding: 16px;
     cursor: pointer;
     font-family: inherit;
     transition: background-color 0.25s var(--ease-spring),
@@ -508,82 +564,93 @@
         box-shadow 0.25s var(--ease-spring);
 }
 
+/* Feature tab hover state */
 #feature .cf-tab-item:hover:not(.active) {
     background-color: var(--bg-surface-alt);
     border-color: var(--border-default);
 }
 
+/* Active selected feature tab */
 #feature .cf-tab-item.active {
     background-color: var(--bg-surface);
     border-color: var(--brand-primary);
     box-shadow: var(--shadow-brand-soft);
 }
 
+/* Feature tab header row */
 #feature .cf-tab-header {
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: 16px;
 }
 
+/* Feature tab index badge */
 #feature .cf-tab-number {
-    padding: 3px 8px;
-    border-radius: 6px;
+    padding: 4px 8px;
+    border-radius: 8px;
     background: var(--bg-surface-alt);
     transition: all 0.25s var(--ease-spring);
 }
 
+/* Active tab index badge */
 #feature .cf-tab-item.active .cf-tab-number {
     background: var(--bg-brand-subtle);
     color: var(--text-brand);
     font-weight: 700;
 }
 
+/* Feature tab title text */
 #feature .cf-tab-title {
-    font-size: 1.18rem;
+    font-size: 1.125rem;
     font-weight: 500;
     color: var(--text-secondary);
     letter-spacing: -0.02em;
     transition: color 0.25s ease;
 }
 
+/* Active tab title text */
 #feature .cf-tab-item.active .cf-tab-title {
     color: var(--text-primary);
     font-weight: 600;
 }
 
+/* Collapsible feature tab body */
 #feature .cf-tab-body {
     display: grid;
     grid-template-rows: 0fr;
     opacity: 0;
-    padding-left: 46px;
+    padding-left: 48px;
     transition: grid-template-rows 0.38s var(--ease-spring),
         opacity 0.28s ease,
         margin-top 0.38s var(--ease-spring);
 }
 
+/* Feature tab body text */
 #feature .cf-tab-body p {
     overflow: hidden;
-    font-size: 0.88rem;
+    font-size: 0.875rem;
     color: var(--text-secondary);
-    line-height: 1.62;
+    line-height: 1.6;
 }
 
+/* Expanded active tab body */
 #feature .cf-tab-item.active .cf-tab-body {
     grid-template-rows: 1fr;
     opacity: 1;
-    margin-top: 10px;
+    margin-top: 8px;
 }
 
-/* Preview Card */
+/* Right interactive preview card */
 #feature .cf-preview-card {
     position: relative;
     display: grid;
     background: var(--bg-surface);
     box-shadow: var(--shadow-card-elevated);
-    min-height: 540px;
+    min-height: 544px;
     overflow: hidden;
 }
 
+/* Crossfade feature preview panel */
 #feature .cf-panel {
     grid-area: 1 / 1;
     display: flex;
@@ -592,12 +659,13 @@
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
-    transform: translateY(14px) scale(0.992);
+    transform: translateY(16px) scale(0.992);
     transition: opacity 0.42s var(--ease-spring),
         transform 0.42s var(--ease-spring),
         visibility 0.42s;
 }
 
+/* Active visible preview panel */
 #feature .cf-panel.active {
     opacity: 1;
     visibility: visible;
@@ -605,24 +673,27 @@
     transform: translateY(0) scale(1);
 }
 
+/* Preview panel top bar */
 #feature .cf-panel-topbar {
-    padding: 18px 28px;
+    padding: 16px 24px;
     background: var(--glass-white-subtle);
 }
 
+/* Preview panel inner content */
 #feature .cf-panel-content {
-    padding: 28px;
+    padding: 24px;
     flex: 1;
     justify-content: space-between;
-    gap: 22px;
+    gap: 24px;
 }
 
-/* Split Screen */
+/* Split mode toolbar row */
 #feature .split-toolbar {
     flex-wrap: wrap;
     gap: 12px;
 }
 
+/* Segmented split mode pills */
 #feature .split-mode-pills {
     position: relative;
     display: inline-flex;
@@ -633,6 +704,7 @@
     flex-wrap: wrap;
 }
 
+/* Sliding active pill indicator */
 #feature .mode-pill-slider {
     position: absolute;
     top: 4px;
@@ -648,157 +720,181 @@
         height 0.36s var(--ease-spring);
 }
 
+/* Individual split mode button */
 #feature .mode-pill {
     position: relative;
     z-index: 2;
-    padding: 6px 15px;
+    padding: 8px 16px;
     border-radius: 999px;
     border: none;
     background: transparent;
     color: var(--text-secondary);
-    font-size: 0.8rem;
+    font-size: 0.8125rem;
     font-weight: 500;
     cursor: pointer;
     transition: color 0.28s var(--ease-spring);
 }
 
+/* Mode pill hover text */
 #feature .mode-pill:hover:not(.active) {
     color: var(--text-primary);
 }
 
+/* Active mode pill text */
 #feature .mode-pill.active {
     color: var(--color-white);
 }
 
+/* Bill metadata summary text */
 #feature .bill-meta {
-    font-size: 0.84rem;
+    font-size: 0.875rem;
     color: var(--text-secondary);
     display: flex;
     align-items: center;
     gap: 8px;
 }
 
+/* Bold bill total amount */
 #feature .bill-meta strong {
     color: var(--text-primary);
-    font-size: 0.92rem;
+    font-size: 0.9375rem;
 }
 
+/* Split items workspace grid */
 #feature .split-workspace {
     display: grid;
     grid-template-columns: 1.35fr 1fr;
-    gap: 20px;
+    gap: 24px;
 }
 
+/* Bill items container box */
 #feature .bill-items-box {
     overflow: hidden;
     background: var(--bg-surface);
 }
 
+/* Individual bill item row */
 #feature .bill-item-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 13px 16px;
+    padding: 12px 16px;
     border-bottom: 1px solid var(--border-default);
-    font-size: 0.86rem;
-    gap: 10px;
+    font-size: 0.875rem;
+    gap: 8px;
     transition: background-color 0.18s ease;
 }
 
+/* Bill row hover tint */
 #feature .bill-item-row:hover {
     background-color: var(--bg-surface-alt);
 }
 
+/* Last bill row border */
 #feature .bill-item-row:last-child {
     border-bottom: none;
 }
 
+/* Bill item name label */
 #feature .item-name-text {
     font-weight: 500;
     color: var(--text-body);
 }
 
+/* Item assignee toggle button */
 #feature .item-assignee-btn {
     margin-left: auto;
-    padding: 4px 11px;
+    padding: 4px 12px;
     border-radius: 999px;
     border: 1px solid var(--border-default);
     background: var(--bg-surface-alt);
     color: var(--text-body);
-    font-size: 0.72rem;
+    font-size: 0.75rem;
     font-weight: 500;
     cursor: pointer;
     transition: all 0.2s ease;
 }
 
+/* Clickable assignee hover state */
 #feature .item-assignee-btn.clickable:hover {
     border-color: var(--brand-primary);
     background: var(--bg-brand-subtle);
     color: var(--text-brand);
 }
 
+/* Monospace item cost value */
 #feature .item-cost {
     font-family: var(--font-mono);
     font-weight: 600;
-    min-width: 58px;
+    min-width: 56px;
     text-align: right;
 }
 
+/* Member share cards stack */
 #feature .member-cards-stack {
-    gap: 10px;
+    gap: 8px;
 }
 
+/* Individual member share card */
 #feature .member-share-card {
     border: 1px solid var(--border-default);
-    border-radius: 14px;
-    padding: 12px 16px;
+    border-radius: 12px;
+    padding: 16px;
     background: var(--bg-surface);
     transition: border-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
 }
 
+/* Member card hover lift */
 #feature .member-share-card:hover {
     border-color: var(--border-medium);
-    transform: translateY(-1px);
+    transform: translateY(-2px);
     box-shadow: var(--shadow-card-subtle);
 }
 
+/* Member card top row */
 #feature .member-card-top {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 10px;
+    margin-bottom: 8px;
 }
 
+/* Member name info group */
 #feature .member-info-left {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
 }
 
+/* Member card display name */
 #feature .member-name {
-    font-size: 0.86rem;
+    font-size: 0.875rem;
     font-weight: 600;
 }
 
+/* Member card subtitle text */
 #feature .member-sub {
-    font-size: 0.72rem;
+    font-size: 0.75rem;
     color: var(--text-secondary);
 }
 
+/* Member share currency amount */
 #feature .member-amount {
     font-family: var(--font-mono);
-    font-size: 0.98rem;
+    font-size: 1rem;
     font-weight: 700;
 }
 
+/* Member bar background track */
 #feature .member-bar-track {
     width: 100%;
-    height: 5px;
+    height: 4px;
     background: var(--bg-control-track);
     border-radius: 999px;
     overflow: hidden;
 }
 
+/* Member bar colored fill */
 #feature .member-bar-fill {
     height: 100%;
     background: var(--brand-primary);
@@ -806,42 +902,47 @@
     transition: width 0.38s var(--ease-spring);
 }
 
+/* Split footer status bar */
 #feature .split-footer-bar {
     display: flex;
     align-items: center;
-    gap: 18px;
+    gap: 16px;
     padding-top: 4px;
 }
 
+/* Segmented progress bar track */
 #feature .segmented-progress {
     flex: 1;
-    height: 7px;
+    height: 8px;
     overflow: hidden;
     display: flex;
     gap: 2px;
     background: var(--bg-control-track);
 }
 
+/* Individual progress segment fill */
 #feature .seg-fill {
     height: 100%;
     transition: width 0.38s var(--ease-spring);
 }
 
+/* Balanced checkmark status label */
 #feature .balanced-status {
-    font-size: 0.78rem;
+    font-size: 0.75rem;
     font-weight: 600;
     white-space: nowrap;
 }
 
-/* Debt Simplification */
+/* Net positions summary strip */
 #feature .net-positions-strip {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 10px;
+    gap: 8px;
 }
 
+/* Individual net user chip */
 #feature .net-user-chip {
-    padding: 11px 13px;
+    padding: 12px;
     background: var(--bg-surface-alt);
     display: flex;
     flex-direction: column;
@@ -849,51 +950,61 @@
     transition: border-color 0.2s ease, transform 0.2s ease;
 }
 
+/* Net chip hover border */
 #feature .net-user-chip:hover {
     border-color: var(--border-strong);
 }
 
+/* Creditor highlighted user chip */
 #feature .net-user-chip.creditor {
     background: var(--bg-brand-subtle);
     border: 1px solid var(--border-brand-subtle);
 }
 
+/* Net chip top row */
 #feature .net-chip-top {
-    font-size: 0.78rem;
+    font-size: 0.75rem;
     font-weight: 600;
 }
 
+/* Net chip status badge */
 #feature .net-chip-badge {
     font-family: var(--font-mono);
-    font-size: 0.64rem;
-    padding: 2px 6px;
+    font-size: 0.625rem;
+    padding: 2px 8px;
     border-radius: 999px;
     background: var(--bg-surface);
     color: var(--text-secondary);
     border: 1px solid var(--border-default);
 }
 
+/* Creditor badge accent color */
 #feature .net-user-chip.creditor .net-chip-badge {
     color: var(--text-brand);
     border-color: var(--border-brand-subtle);
 }
 
+/* Net chip balance figure */
 #feature .net-chip-val {
-    font-size: 0.96rem;
+    font-size: 0.9375rem;
 }
 
+/* Positive owed balance color */
 #feature .net-chip-val.pos {
     color: var(--text-brand);
 }
 
+/* Negative owing balance color */
 #feature .net-chip-val.neg {
     color: var(--text-primary);
 }
 
+/* Settled zero balance color */
 #feature .net-chip-val.zero {
     color: var(--text-muted);
 }
 
+/* Debt reconciliation three columns */
 #feature .reconcile-pipeline {
     display: grid;
     grid-template-columns: 1fr auto 1fr;
@@ -901,125 +1012,145 @@
     align-items: stretch;
 }
 
+/* Debt list container box */
 #feature .reconcile-box {
     padding: 16px;
     background: var(--bg-surface);
     justify-content: space-between;
 }
 
+/* Optimized payout box shadow */
 #feature .reconcile-box.optimized-box {
     box-shadow: var(--shadow-brand-medium);
 }
 
+/* Reconcile box header bar */
 #feature .reconcile-box-head {
-    padding-bottom: 10px;
-    margin-bottom: 10px;
+    padding-bottom: 8px;
+    margin-bottom: 8px;
 }
 
+/* Raw debt entries stack */
 #feature .raw-debt-list {
-    gap: 6px;
+    gap: 8px;
 }
 
+/* Individual raw debt row */
 #feature .raw-debt-item {
-    font-size: 0.8rem;
-    padding: 5px 8px;
+    font-size: 0.8125rem;
+    padding: 4px 8px;
     border-radius: 8px;
     color: var(--text-secondary);
     background: var(--bg-surface-alt);
     transition: all 0.2s ease;
 }
 
+/* Cancelled strikethrough debt item */
 #feature .raw-debt-item.is-cancelled {
     text-decoration: line-through;
     opacity: 0.55;
 }
 
+/* Center toggle button column */
 #feature .reconcile-center-bridge {
     gap: 8px;
 }
 
+/* Auto net toggle button */
 #feature .engine-pill-btn {
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     gap: 4px;
-    padding: 14px 12px;
+    padding: 16px 12px;
     border: 1px solid var(--border-brand-subtle);
     background: var(--bg-brand-subtle);
     color: var(--text-brand);
     cursor: pointer;
     font-family: var(--font-mono);
-    font-size: 0.68rem;
+    font-size: 0.6875rem;
     font-weight: 700;
     letter-spacing: 0.06em;
     transition: all 0.22s var(--ease-spring);
 }
 
+/* Auto net button hover */
 #feature .engine-pill-btn:hover {
     background: var(--brand-primary);
     color: var(--color-white);
     transform: scale(1.04);
 }
 
+/* Auto net lightning icon */
 #feature .engine-pill-btn .arrow-icon {
-    font-size: 1.1rem;
+    font-size: 1.125rem;
     line-height: 1;
 }
 
+/* Simplified payouts card stack */
 #feature .final-payouts-stack {
-    gap: 10px;
+    gap: 8px;
 }
 
+/* Individual simplified payout card */
 #feature .payout-action-card {
     border: 1px solid var(--border-brand-subtle);
     background: var(--bg-brand-subtle);
-    padding: 12px 14px;
+    padding: 12px 16px;
     transition: transform 0.2s var(--ease-spring);
 }
 
+/* Payout card hover nudge */
 #feature .payout-action-card:hover {
-    transform: translateX(3px);
+    transform: translateX(4px);
 }
 
+/* Payout route text stack */
 #feature .payout-route {
     gap: 2px;
 }
 
+/* Payout participant names text */
 #feature .payout-names {
-    font-size: 0.86rem;
+    font-size: 0.875rem;
     font-weight: 700;
 }
 
+/* Payout explanation subtext note */
 #feature .payout-note {
-    font-size: 0.72rem;
+    font-size: 0.75rem;
     color: var(--text-secondary);
 }
 
+/* Payout currency amount value */
 #feature .payout-value {
-    font-size: 1.02rem;
+    font-size: 1rem;
 }
 
+/* Reconcile box footer row */
 #feature .reconcile-box-foot {
     margin-top: 12px;
-    padding-top: 10px;
-    font-size: 0.76rem;
+    padding-top: 8px;
+    font-size: 0.75rem;
     color: var(--text-secondary);
 }
 
+/* Bottom savings summary banner */
 #feature .savings-strip-banner {
-    padding: 12px 18px;
+    padding: 12px 16px;
     background: var(--text-primary);
     color: var(--color-white);
-    font-size: 0.82rem;
+    font-size: 0.8125rem;
 }
 
+/* Savings banner highlight figure */
 #feature .savings-strip-banner strong {
     color: var(--brand-accent);
-    font-size: 0.96rem;
+    font-size: 0.9375rem;
 }
 
-/* Chat & Activity */
+/* Chat and activity grid */
 #feature .chat-activity-grid {
     display: grid;
     grid-template-columns: 1fr 1.15fr;
@@ -1027,85 +1158,100 @@
     align-items: stretch;
 }
 
+/* Subcolumn title header row */
 #feature .subcol-header {
-    margin-bottom: 14px;
-    font-size: 0.9rem;
+    margin-bottom: 16px;
+    font-size: 0.875rem;
 }
 
+/* Individual activity log item */
 #feature .activity-item {
     display: flex;
     align-items: center;
-    gap: 11px;
-    padding: 11px 6px;
+    gap: 12px;
+    padding: 12px 8px;
     border-bottom: 1px solid var(--border-default);
-    font-size: 0.83rem;
+    font-size: 0.8125rem;
     border-radius: 8px;
     transition: background-color 0.18s ease;
 }
 
+/* Activity item hover tint */
 #feature .activity-item:hover {
     background-color: var(--bg-surface-alt);
 }
 
+/* Activity text flex spacer */
 #feature .activity-info {
     flex: 1;
 }
 
+/* Activity primary bold title */
 #feature .activity-title {
     font-weight: 600;
 }
 
+/* Activity secondary detail text */
 #feature .activity-sub {
-    font-size: 0.74rem;
+    font-size: 0.75rem;
     color: var(--text-secondary);
 }
 
+/* Activity expense amount figure */
 #feature .activity-amount {
     font-weight: 600;
 }
 
+/* Activity relative timestamp label */
 #feature .activity-time {
-    font-size: 0.72rem;
+    font-size: 0.75rem;
     color: var(--text-muted);
-    min-width: 22px;
+    min-width: 24px;
     text-align: right;
 }
 
+/* Activity list footer note */
 #feature .activity-footer {
     margin-top: 12px;
-    font-size: 0.74rem;
+    font-size: 0.75rem;
     color: var(--text-secondary);
 }
 
+/* Group chat right column */
 #feature .group-chat-col {
     justify-content: space-between;
     border-left: 1px solid var(--border-default);
     padding-left: 24px;
 }
 
+/* Scrollable chat message list */
 #feature .chat-messages-box {
     gap: 12px;
-    max-height: 350px;
+    max-height: 352px;
     overflow-y: auto;
-    padding: 2px 6px 2px 0;
-    margin-bottom: 14px;
+    padding: 4px 8px 4px 0;
+    margin-bottom: 16px;
     scrollbar-width: thin;
 }
 
+/* Thin custom chat scrollbar */
 #feature .chat-messages-box::-webkit-scrollbar {
-    width: 5px;
+    width: 4px;
 }
 
+/* Custom chat scrollbar thumb */
 #feature .chat-messages-box::-webkit-scrollbar-thumb {
     background: var(--border-default);
     border-radius: 999px;
 }
 
+/* Incoming left message wrapper */
 #feature .chat-msg-left {
     align-self: flex-start;
     max-width: 85%;
 }
 
+/* Outgoing right message wrapper */
 #feature .chat-msg-right {
     align-self: flex-end;
     max-width: 88%;
@@ -1113,6 +1259,7 @@
     animation: cfMsgPopIn 0.28s var(--ease-spring);
 }
 
+/* Chat message pop keyframe */
 @keyframes cfMsgPopIn {
     from {
         opacity: 0;
@@ -1125,79 +1272,89 @@
     }
 }
 
+/* Light incoming chat bubble */
 #feature .chat-bubble-light {
     background: var(--bg-surface);
     border: 1px solid var(--border-default);
-    padding: 9px 14px;
+    padding: 8px 16px;
     border-radius: 16px 16px 16px 4px;
-    font-size: 0.82rem;
+    font-size: 0.8125rem;
 }
 
+/* Dark outgoing chat bubble */
 #feature .chat-bubble-dark {
     background: var(--text-primary);
     color: var(--color-white);
-    padding: 9px 14px;
+    padding: 8px 16px;
     border-radius: 16px 16px 4px 16px;
-    font-size: 0.82rem;
-    margin-bottom: 6px;
+    font-size: 0.8125rem;
+    margin-bottom: 8px;
 }
 
+/* Embedded chat receipt card */
 #feature .chat-receipt-card {
     width: 100%;
     border-radius: 12px;
-    padding: 10px 12px;
+    padding: 12px;
     background: var(--bg-surface-alt);
-    font-size: 0.76rem;
+    font-size: 0.75rem;
 }
 
+/* Chat receipt header row */
 #feature .receipt-card-head {
-    padding-bottom: 6px;
-    margin-bottom: 6px;
+    padding-bottom: 8px;
+    margin-bottom: 8px;
 }
 
+/* Chat receipt line item */
 #feature .receipt-card-line {
     color: var(--text-secondary);
     padding: 2px 0;
 }
 
+/* Chat message timestamp text */
 #feature .chat-meta {
-    font-size: 0.68rem;
+    font-size: 0.6875rem;
     color: var(--text-muted);
-    margin-top: 3px;
+    margin-top: 4px;
 }
 
+/* Chat message input pill */
 #feature .chat-input-form {
     margin-top: 8px;
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
     border: 1px solid var(--border-default);
     border-radius: 999px;
-    padding: 5px 6px 5px 16px;
+    padding: 4px 8px 4px 16px;
     background: var(--bg-surface-alt);
     transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 
+/* Focused chat input form */
 #feature .chat-input-form:focus-within {
     border-color: var(--brand-primary);
     background: var(--bg-surface);
 }
 
+/* Transparent chat text input */
 #feature .chat-input-form input {
     flex: 1 1 auto;
     min-width: 0;
     padding: 4px 0;
     border: none;
     outline: none;
-    font-size: 0.82rem;
+    font-size: 0.8125rem;
     font-family: inherit;
     background: transparent;
     color: var(--text-primary);
 }
 
+/* Disabled chat send button */
 #feature .chat-input-form button {
-    width: 30px;
-    height: 30px;
+    width: 32px;
+    height: 32px;
     flex-shrink: 0;
     border-radius: 50%;
     border: none;
@@ -1211,22 +1368,25 @@
     transition: background-color 0.22s ease, transform 0.15s ease;
 }
 
+/* Active chat send button */
 #feature .chat-input-form button.has-text {
     background: var(--text-primary);
     cursor: pointer;
 }
 
+/* Active send button hover */
 #feature .chat-input-form button.has-text:hover {
     background: var(--brand-primary);
     transform: scale(1.05);
 }
 
-/* Spending Analytics */
+/* Analytics panel content gap */
 #feature #panel-analytics .cf-panel-content {
     justify-content: flex-start;
     gap: 32px;
 }
 
+/* Three column KPI grid */
 #feature .analytics-kpi-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -1234,62 +1394,73 @@
     background: var(--bg-surface-alt);
 }
 
+/* Individual KPI metric cell */
 #feature .kpi-cell {
-    padding: 18px 20px;
+    padding: 16px 24px;
     background: var(--bg-surface);
 }
 
+/* KPI cell vertical divider */
 #feature .kpi-cell:not(:last-child) {
     border-right: 1px solid var(--border-default);
 }
 
+/* KPI metric label text */
 #feature .kpi-label {
-    font-size: 0.74rem;
+    font-size: 0.75rem;
     color: var(--text-secondary);
-    margin-bottom: 6px;
+    margin-bottom: 8px;
 }
 
+/* KPI primary metric figure */
 #feature .kpi-value {
-    font-size: 1.35rem;
+    font-size: 1.375rem;
 }
 
+/* Analytics charts split grid */
 #feature .analytics-charts-grid {
     display: grid;
     grid-template-columns: 1.05fr 1.15fr;
-    gap: 30px;
+    gap: 32px;
     align-items: center;
     padding-top: 12px;
     margin: auto 0;
 }
 
+/* Donut chart legend row */
 #feature .donut-widget {
     display: flex;
     align-items: center;
-    gap: 20px;
+    gap: 24px;
 }
 
+/* Donut SVG outer wrapper */
 #feature .donut-svg-wrap {
     position: relative;
-    width: 148px;
-    height: 148px;
+    width: 144px;
+    height: 144px;
     flex-shrink: 0;
 }
 
+/* Donut SVG full sizing */
 #feature .donut-svg {
     width: 100%;
     height: 100%;
 }
 
+/* Interactive donut ring segment */
 #feature .donut-seg {
     cursor: pointer;
     transition: stroke-width 0.25s var(--ease-spring), opacity 0.25s ease;
 }
 
+/* Active expanded donut segment */
 #feature .donut-seg:hover,
 #feature .donut-seg.active {
     stroke-width: 19;
 }
 
+/* Centered donut total label */
 #feature .donut-center-text {
     position: absolute;
     inset: 0;
@@ -1297,104 +1468,119 @@
     text-align: center;
 }
 
+/* Donut center bold value */
 #feature .donut-center-text strong {
-    font-size: 1.08rem;
+    font-size: 1.0625rem;
 }
 
+/* Donut center month caption */
 #feature .donut-center-text span {
-    font-size: 0.7rem;
+    font-size: 0.6875rem;
     color: var(--text-secondary);
 }
 
+/* Donut legend vertical stack */
 #feature .donut-legend {
     gap: 8px;
     flex: 1;
 }
 
+/* Interactive donut legend row */
 #feature .legend-item {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
     background: transparent;
     border: 1px solid transparent;
     border-radius: 12px;
-    padding: 9px 12px;
+    padding: 8px 12px;
     cursor: pointer;
     text-align: left;
     font-family: inherit;
     transition: all 0.2s ease;
 }
 
+/* Active legend row background */
 #feature .legend-item:hover,
 #feature .legend-item.active {
     background: var(--bg-surface-alt);
     border-color: var(--border-default);
 }
 
+/* Legend category color dot */
 #feature .legend-dot {
-    width: 9px;
-    height: 9px;
+    width: 8px;
+    height: 8px;
     border-radius: 50%;
     flex-shrink: 0;
 }
 
+/* Legend text flex spacer */
 #feature .legend-text {
     flex: 1;
-    font-size: 0.82rem;
+    font-size: 0.8125rem;
 }
 
+/* Legend currency sublabel text */
 #feature .legend-text span {
-    font-size: 0.72rem;
+    font-size: 0.75rem;
     color: var(--text-secondary);
 }
 
+/* Legend percentage right figure */
 #feature .legend-pct {
-    font-size: 0.76rem;
+    font-size: 0.75rem;
     font-weight: 600;
     color: var(--text-secondary);
 }
 
+/* Monthly bar chart header */
 #feature .bar-widget-head {
-    font-size: 0.86rem;
-    margin-bottom: 18px;
+    font-size: 0.875rem;
+    margin-bottom: 16px;
 }
 
+/* Six month bar columns */
 #feature .bar-columns {
     display: grid;
     grid-template-columns: repeat(6, 1fr);
-    gap: 10px;
-    height: 175px;
+    gap: 8px;
+    height: 176px;
     align-items: end;
 }
 
+/* Individual monthly bar column */
 #feature .bar-col {
     height: 100%;
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
     align-items: center;
-    gap: 7px;
+    gap: 8px;
     background: transparent;
     border: none;
     cursor: pointer;
     font-family: inherit;
 }
 
+/* Bar column numeric value */
 #feature .bar-val {
-    font-size: 0.68rem;
+    font-size: 0.6875rem;
     color: var(--text-secondary);
     transition: color 0.2s ease;
 }
 
+/* Bar column colored fill */
 #feature .bar-fill {
     width: 100%;
     background: var(--brand-accent-muted);
-    border-radius: 6px;
+    border-radius: 8px;
     opacity: 0.7;
     transform-origin: bottom;
     transition: opacity 0.22s ease, background-color 0.22s ease, transform 0.22s var(--ease-spring);
 }
 
+/* Active hovered bar fill */
 #feature .bar-col:hover .bar-fill,
 #feature .bar-col.active .bar-fill {
     background: var(--brand-primary);
@@ -1402,150 +1588,172 @@
     transform: scaleY(1.04);
 }
 
+/* Active bar label highlight */
 #feature .bar-col.active .bar-val,
 #feature .bar-col.active .bar-lbl {
     color: var(--text-primary);
     font-weight: 700;
 }
 
+/* Bar column month label */
 #feature .bar-lbl {
-    font-size: 0.74rem;
+    font-size: 0.75rem;
     color: var(--text-secondary);
 }
 
-/* Old vs Balanced */
+/* Old vs balanced section */
 #old-vs-balanced.ovb-stage-section {
     margin-top: clamp(72px, 8vw, 120px);
 }
 
+/* Comparison workbench split grid */
 .ovb-workbench {
     display: grid;
-    grid-template-columns: 340px minmax(0, 1fr);
-    gap: 44px;
+    grid-template-columns: 344px minmax(0, 1fr);
+    gap: 48px;
     align-items: start;
 }
 
+/* Comparison left step button */
 .step-rail-btn {
     position: relative;
     width: 100%;
     text-align: left;
     background: transparent;
     border: none;
-    padding: 20px 18px 20px 24px;
+    padding: 16px 24px;
     cursor: pointer;
     font-family: inherit;
     transition: background-color 0.22s ease;
 }
 
+/* Active left indicator bar */
 .step-rail-btn::before {
     content: "";
     position: absolute;
     left: 0;
     top: 0;
     bottom: 0;
-    width: 3px;
+    width: 4px;
     background: var(--brand-primary);
     transform: scaleY(0);
     transition: transform 0.28s var(--ease-spring);
 }
 
+/* Step rail hover tint */
 .step-rail-btn:hover {
     background-color: var(--bg-surface-muted);
 }
 
+/* Active step rail background */
 .step-rail-btn.active {
     background-color: var(--bg-brand-soft);
 }
 
+/* Reveal active indicator bar */
 .step-rail-btn.active::before {
     transform: scaleY(1);
 }
 
+/* Step rail label group */
 .step-rail-left {
     display: flex;
     align-items: baseline;
-    gap: 14px;
+    gap: 16px;
 }
 
+/* Active step index number */
 .step-rail-btn.active .step-idx {
     color: var(--text-brand);
     font-weight: 700;
 }
 
+/* Step rail title text */
 .step-label {
-    font-size: 1.06rem;
+    font-size: 1.0625rem;
     font-weight: 500;
     color: var(--text-secondary);
     transition: color 0.2s ease;
 }
 
+/* Active step rail title */
 .step-rail-btn.active .step-label {
     color: var(--text-primary);
     font-weight: 700;
 }
 
+/* Step rail right arrow */
 .step-chevron {
-    font-size: 0.85rem;
+    font-size: 0.875rem;
     color: var(--text-subtle);
     transition: transform 0.25s var(--ease-spring), color 0.2s ease;
 }
 
+/* Active step arrow nudge */
 .step-rail-btn.active .step-chevron {
     color: var(--text-brand);
-    transform: translateX(3px);
+    transform: translateX(4px);
 }
 
-/* Comparison Canvas */
+/* Dual half comparison canvas */
 .comparison-canvas {
     display: grid;
     grid-template-columns: 1fr 1fr;
     border: 1.5px solid var(--text-primary);
     overflow: hidden;
     box-shadow: var(--shadow-card-elevated);
-    min-height: 430px;
+    min-height: 432px;
 }
 
+/* Comparison old way half */
 .canvas-old-half {
     background: var(--bg-surface-warm);
-    padding: 32px 28px;
+    padding: 32px;
     border-right: 1px dashed var(--border-strong);
     justify-content: space-between;
     gap: 24px;
 }
 
+/* Comparison balanced way half */
 .canvas-bal-half {
     background: var(--bg-surface);
-    padding: 32px 28px;
+    padding: 32px;
     justify-content: space-between;
     gap: 24px;
 }
 
+/* Comparison half top header */
 .half-header {
-    padding-bottom: 14px;
+    padding-bottom: 16px;
     border-bottom: 1px solid var(--border-subtle);
 }
 
+/* Comparison half uppercase tag */
 .half-tag {
-    font-size: 0.7rem;
+    font-size: 0.6875rem;
     font-weight: 700;
     letter-spacing: 0.1em;
     text-transform: uppercase;
 }
 
+/* Old way muted tag */
 .half-tag.old {
     color: var(--text-secondary);
 }
 
+/* Old way cross mark */
 .half-tag.old i {
     font-style: normal;
     color: var(--status-danger);
-    margin-right: 5px;
+    margin-right: 4px;
 }
 
+/* Panel swap fade animation */
 .half-content-fade {
     animation: ovbPanelReveal 0.34s var(--ease-spring);
 }
 
+/* Panel reveal upward keyframe */
 @keyframes ovbPanelReveal {
     from {
         opacity: 0;
@@ -1558,155 +1766,180 @@
     }
 }
 
+/* Comparison half main title */
 .half-title {
-    font-size: 1.32rem;
+    font-size: 1.375rem;
     font-weight: 700;
     letter-spacing: -0.025em;
     line-height: 1.22;
-    margin-bottom: 10px;
+    margin-bottom: 8px;
 }
 
+/* Old way dark title */
 .canvas-old-half .half-title {
     color: var(--color-charcoal);
 }
 
+/* Comparison half description copy */
 .half-desc {
-    font-size: 0.88rem;
+    font-size: 0.875rem;
     color: var(--text-secondary);
     line-height: 1.6;
-    margin-bottom: 20px;
+    margin-bottom: 24px;
 }
 
+/* Monospace receipt artifact box */
 .artifact-box {
-    border-radius: 14px;
+    border-radius: 12px;
     padding: 16px;
     font-family: var(--font-mono);
-    font-size: 0.78rem;
+    font-size: 0.75rem;
 }
 
+/* Old way dashed artifact */
 .canvas-old-half .artifact-box {
     background: var(--bg-surface);
     border: 1px dashed var(--border-strong);
     color: var(--text-secondary);
 }
 
+/* Balanced way tinted artifact */
 .canvas-bal-half .artifact-box {
     background: var(--bg-brand-soft);
     border: 1px solid var(--border-brand-soft);
 }
 
+/* Artifact key value row */
 .artifact-line {
     display: flex;
     justify-content: space-between;
-    padding: 5px 0;
+    padding: 4px 0;
     border-bottom: 1px solid var(--border-subtle);
 }
 
+/* Last artifact row border */
 .artifact-line:last-child {
     border-bottom: none;
 }
 
+/* Danger highlight text value */
 .err-highlight {
     color: var(--status-danger);
     font-weight: 700;
 }
 
+/* Brand success highlight value */
 .ok-highlight {
     color: var(--text-brand);
     font-weight: 700;
 }
 
+/* Comparison half footer bar */
 .half-footer {
-    padding-top: 14px;
+    padding-top: 16px;
     border-top: 1px solid var(--border-subtle);
-    font-size: 0.8rem;
+    font-size: 0.8125rem;
 }
 
+/* Old way footer label */
 .canvas-old-half .half-footer {
     color: var(--text-secondary);
 }
 
+/* Old way danger stat */
 .canvas-old-half .half-footer strong {
     color: var(--status-danger);
 }
 
+/* Balanced way footer label */
 .canvas-bal-half .half-footer {
     color: var(--text-brand);
     font-weight: 600;
 }
 
+/* Balanced way primary stat */
 .canvas-bal-half .half-footer strong {
     color: var(--text-primary);
 }
 
-/* How It Works */
+/* How it works section */
 #how-it-works.hiw-section {
     margin-top: clamp(72px, 8vw, 120px);
 }
 
+/* Four column steps grid */
 #how-it-works .hiw-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     width: 100%;
 }
 
+/* Individual step column wrapper */
 #how-it-works .hiw-col {
-    padding: 2.25rem 1.5rem 1.5rem;
+    padding: 2rem 1.5rem 1.5rem;
     border-right: 1px solid var(--border-hairline);
     justify-content: space-between;
     gap: 2rem;
 }
 
+/* First column left flush */
 #how-it-works .hiw-col:first-child {
     padding-left: 0;
 }
 
+/* Last column no divider */
 #how-it-works .hiw-col:last-child {
     border-right: none;
     padding-right: 0;
 }
 
+/* Step column metadata row */
 #how-it-works .hiw-col-meta {
-    margin-bottom: 1.35rem;
+    margin-bottom: 1.5rem;
 }
 
+/* Step column subtle icon */
 #how-it-works .hiw-col-icon {
-    font-size: 0.92rem;
+    font-size: 0.9375rem;
     color: var(--text-secondary);
 }
 
+/* Step column heading text */
 #how-it-works .hiw-col h3 {
-    font-size: 1.15rem;
+    font-size: 1.125rem;
     font-weight: 600;
     letter-spacing: -0.015em;
-    margin-bottom: 0.7rem;
+    margin-bottom: 0.5rem;
 }
 
+/* Step column body copy */
 #how-it-works .hiw-col p {
-    font-size: 0.9rem;
-    line-height: 1.62;
+    font-size: 0.875rem;
+    line-height: 1.6;
     color: var(--color-slate);
 }
 
+/* Step miniature preview widget */
 #how-it-works .hiw-widget {
     width: 100%;
     background: var(--bg-surface);
-    padding: 1.15rem 1.2rem;
+    padding: 1rem 1.25rem;
 }
 
-/* Stacked Avatars */
+/* Overlapping member avatars row */
 #how-it-works .w-avatars {
     display: flex;
     align-items: center;
-    margin-bottom: 0.85rem;
+    margin-bottom: 0.75rem;
 }
 
+/* Individual circular widget avatar */
 #how-it-works .w-av {
     width: 32px;
     height: 32px;
     border-radius: 50%;
     border: 2px solid var(--bg-surface);
-    font-size: 0.76rem;
+    font-size: 0.75rem;
     font-weight: 700;
     color: var(--color-white);
     display: inline-flex;
@@ -1715,52 +1948,63 @@
     margin-left: -8px;
 }
 
+/* First avatar zero margin */
 #how-it-works .w-av:first-child {
     margin-left: 0;
 }
 
+/* Charcoal widget avatar background */
 #how-it-works .w-av.c1 {
     background: var(--avatar-charcoal);
 }
 
+/* Sage widget avatar background */
 #how-it-works .w-av.c2 {
     background: var(--avatar-sage);
 }
 
+/* Terracotta widget avatar background */
 #how-it-works .w-av.c3 {
     background: var(--avatar-terracotta);
 }
 
+/* Obsidian widget avatar background */
 #how-it-works .w-av.c4 {
     background: var(--avatar-obsidian);
 }
 
+/* Widget group title label */
 #how-it-works .w-group-title {
-    font-size: 0.84rem;
+    font-size: 0.875rem;
     font-weight: 600;
-    margin-bottom: 0.2rem;
+    margin-bottom: 0.25rem;
 }
 
+/* Widget group member count */
 #how-it-works .w-group-sub {
     font-size: 0.75rem;
     color: var(--text-secondary);
 }
 
+/* Bill list widget wrapper */
 #how-it-works .w-bill-widget {
     padding: 0;
     overflow: hidden;
 }
 
+/* Bill widget line row */
 #how-it-works .w-bill-row {
-    padding: 0.85rem 1.1rem;
-    font-size: 0.82rem;
+    padding: 0.75rem 1rem;
+    font-size: 0.8125rem;
     gap: 0.5rem;
 }
 
+/* Bill widget row divider */
 #how-it-works .w-bill-row+.w-bill-row {
     border-top: 1px solid var(--border-hairline);
 }
 
+/* Bill row left label */
 #how-it-works .w-bill-left {
     display: inline-flex;
     align-items: center;
@@ -1772,104 +2016,120 @@
     white-space: nowrap;
 }
 
+/* Bill row file icon */
 #how-it-works .w-bill-left i {
     color: var(--text-secondary);
-    font-size: 0.82rem;
+    font-size: 0.8125rem;
 }
 
+/* Bill row monospace amount */
 #how-it-works .w-bill-amt {
-    font-size: 0.8rem;
+    font-size: 0.8125rem;
     font-weight: 600;
     flex-shrink: 0;
 }
 
+/* Net summary labels row */
 #how-it-works .w-net-row {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.45rem;
-    font-size: 0.78rem;
-    margin-bottom: 0.9rem;
+    gap: 0.5rem;
+    font-size: 0.75rem;
+    margin-bottom: 0.75rem;
 }
 
+/* Muted net label text */
 #how-it-works .w-net-muted {
     color: var(--text-secondary);
 }
 
+/* Stacked net progress bars */
 #how-it-works .w-net-bars {
     display: grid;
-    gap: 0.45rem;
+    gap: 0.5rem;
 }
 
+/* Six raw debt segments */
 #how-it-works .w-segments {
     display: grid;
     grid-template-columns: repeat(6, 1fr);
-    gap: 0.35rem;
+    gap: 0.25rem;
 }
 
+/* Individual muted debt segment */
 #how-it-works .w-seg {
-    height: 5px;
+    height: 4px;
     border-radius: 999px;
     background: var(--bg-pill-muted);
 }
 
+/* Two simplified payout bars */
 #how-it-works .w-payout-bars {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 0.35rem;
+    gap: 0.25rem;
 }
 
+/* Individual brand payout bar */
 #how-it-works .w-payout-bar {
-    height: 5px;
+    height: 4px;
     border-radius: 999px;
     background: var(--brand-primary);
 }
 
+/* Owe balance summary row */
 #how-it-works .w-owe-row {
-    margin-bottom: 0.9rem;
+    margin-bottom: 0.75rem;
 }
 
+/* Owe balance label text */
 #how-it-works .w-owe-label {
-    font-size: 0.8rem;
+    font-size: 0.8125rem;
     color: var(--color-slate);
 }
 
+/* Owe balance currency value */
 #how-it-works .w-owe-val {
-    font-size: 0.88rem;
+    font-size: 0.875rem;
     font-weight: 700;
 }
 
+/* Static record payment button */
 #how-it-works .w-settle-btn {
     width: 100%;
     background: var(--color-charcoal);
     color: var(--color-white);
-    padding: 0.72rem 1rem;
-    font-size: 0.8rem;
+    padding: 0.75rem 1rem;
+    font-size: 0.8125rem;
     font-weight: 600;
-    gap: 0.45rem;
+    gap: 0.5rem;
 }
 
-/* Use Cases */
+/* Use cases section wrapper */
 #use-cases.uc-section {
     width: 100%;
 }
 
+/* Accordion hairline directory list */
 #use-cases .uc-directory-list {
     width: 100%;
     border-top: 1px solid var(--color-charcoal);
 }
 
+/* Individual directory accordion item */
 #use-cases .uc-item {
     border-bottom: 1px solid var(--color-charcoal);
 }
 
+/* Directory item trigger button */
 #use-cases .uc-item-trigger {
     appearance: none;
     width: 100%;
     background: transparent;
     border: none;
-    padding: 1.85rem 0;
+    padding: 1.75rem 0;
     display: grid;
-    grid-template-columns: 44px minmax(0, 1fr) auto;
+    grid-template-columns: 48px minmax(0, 1fr) auto;
     align-items: center;
     gap: 1.25rem;
     text-align: left;
@@ -1877,96 +2137,110 @@
     cursor: pointer;
 }
 
+/* Directory interactive color transitions */
 #use-cases .uc-item-title,
 #use-cases .uc-item-index,
 #use-cases .uc-item-arrow {
     transition: color 0.25s ease, transform 0.25s ease;
 }
 
+/* Active directory item index */
 #use-cases .uc-item.active .uc-item-index {
     color: var(--text-brand);
     font-weight: 700;
 }
 
+/* Directory item heading title */
 #use-cases .uc-item-title {
-    font-size: clamp(1.6rem, 2.6vw, 2.25rem);
+    font-size: clamp(1.5rem, 2.6vw, 2.25rem);
     font-weight: 600;
     letter-spacing: -0.025em;
     line-height: 1.15;
 }
 
+/* Active directory item title */
 #use-cases .uc-item.active .uc-item-title {
     color: var(--text-brand);
 }
 
+/* Directory metadata right group */
 #use-cases .uc-item-meta {
     display: inline-flex;
     align-items: center;
     gap: 1.25rem;
 }
 
+/* Directory uppercase monospace tag */
 #use-cases .uc-item-tag {
-    font-size: 0.72rem;
+    font-size: 0.75rem;
     letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--text-secondary);
     white-space: nowrap;
 }
 
+/* Directory right indicator arrow */
 #use-cases .uc-item-arrow {
-    font-size: 1.15rem;
+    font-size: 1.125rem;
     line-height: 1;
 }
 
+/* Active directory arrow nudge */
 #use-cases .uc-item.active .uc-item-arrow {
     color: var(--text-brand);
     font-weight: 700;
-    transform: translateX(3px);
+    transform: translateX(4px);
 }
 
+/* Collapsible directory item body */
 #use-cases .uc-item-body {
     display: grid;
     grid-template-rows: 0fr;
     opacity: 0;
-    padding: 0 0 0 44px;
+    padding: 0 0 0 48px;
     transition: grid-template-rows 0.35s var(--ease-spring),
         opacity 0.28s ease,
         padding-bottom 0.35s var(--ease-spring);
 }
 
+/* Expanded active directory body */
 #use-cases .uc-item.active .uc-item-body {
     grid-template-rows: 1fr;
     opacity: 1;
-    padding-bottom: 1.85rem;
+    padding-bottom: 1.75rem;
 }
 
+/* Directory item description copy */
 #use-cases .uc-item-desc {
     overflow: hidden;
-    font-size: 0.95rem;
-    line-height: 1.62;
+    font-size: 0.9375rem;
+    line-height: 1.6;
     color: var(--color-slate);
     max-width: 520px;
 }
 
-/* FAQ Section */
+/* Sticky FAQ left column */
 #faq.faq-section .faq-left-col {
     position: sticky;
     top: 96px;
     gap: 2rem;
 }
 
+/* FAQ direct support box */
 #faq.faq-section .faq-contact-box {
-    max-width: 350px;
-    padding-top: 18px;
-    gap: 10px;
+    max-width: 352px;
+    padding-top: 16px;
+    gap: 8px;
 }
 
+/* Support box header row */
 #faq.faq-section .faq-contact-header {
     display: inline-flex;
     align-items: center;
     gap: 8px;
 }
 
+/* Support box status dot */
 #faq.faq-section .faq-contact-dot {
     width: 6px;
     height: 6px;
@@ -1974,66 +2248,74 @@
     background-color: var(--brand-primary);
 }
 
+/* Support box eyebrow label */
 #faq.faq-section .faq-contact-label {
-    font-size: 0.68rem;
+    font-size: 0.6875rem;
     font-weight: 700;
 }
 
+/* Support box description copy */
 #faq.faq-section .faq-contact-text {
-    font-size: 0.88rem;
+    font-size: 0.875rem;
     line-height: 1.5;
     color: var(--text-secondary);
 }
 
+/* Support email button link */
 #faq.faq-section .faq-contact-mail {
-    gap: 10px;
-    padding: 10px 14px;
+    gap: 8px;
+    padding: 12px 16px;
     background-color: var(--bg-surface);
-    font-size: 0.82rem;
+    font-size: 0.8125rem;
     font-weight: 700;
     color: var(--text-primary);
     text-decoration: none;
     word-break: break-all;
 }
 
+/* Support email arrow icon */
 #faq.faq-section .faq-contact-arrow {
-    font-size: 0.9rem;
+    font-size: 0.875rem;
     font-weight: 700;
     line-height: 1;
 }
 
-/* FAQ Accordion */
+/* FAQ accordion item wrapper */
 #faq.faq-section .faq-item {
     position: relative;
     overflow: hidden;
 }
 
+/* Active FAQ left accent */
 #faq.faq-section .faq-item::before {
     content: "";
     position: absolute;
     left: 0;
     top: 0;
     bottom: 0;
-    width: 3px;
+    width: 4px;
     background-color: var(--brand-primary);
     opacity: 0;
     transition: opacity 0.25s ease;
 }
 
+/* Active expanded FAQ item */
 #faq.faq-section .faq-item.active {
     background-color: var(--bg-brand-whisper);
-    padding: 0 12px 0 14px;
+    padding: 0 12px 0 16px;
 }
 
+/* Show active FAQ bar */
 #faq.faq-section .faq-item.active::before {
     opacity: 1;
 }
 
+/* FAQ question trigger button */
 #faq.faq-section .faq-question {
     width: 100%;
     background: none;
     border: none;
-    padding: 1.15rem 0;
+    padding: 1.25rem 0;
     text-align: left;
     font-family: inherit;
     color: var(--text-primary);
@@ -2045,58 +2327,68 @@
     -webkit-tap-highlight-color: transparent;
 }
 
+/* Active FAQ index color */
 #faq.faq-section .faq-item.active .faq-index {
     color: var(--text-brand);
     font-weight: 700;
 }
 
+/* FAQ question heading text */
 #faq.faq-section .faq-question-text {
-    font-size: clamp(0.98rem, 1.35vw, 1.12rem);
+    font-size: clamp(1rem, 1.35vw, 1.125rem);
     font-weight: 700;
     letter-spacing: -0.02em;
     line-height: 1.3;
 }
 
+/* Active FAQ question color */
 #faq.faq-section .faq-item.active .faq-question-text {
     color: var(--text-brand);
 }
 
-/* Toggle Icon */
+/* FAQ plus minus icon */
 #faq.faq-section .icon {
     position: relative;
     width: 24px;
     height: 24px;
 }
 
+/* FAQ toggle icon bars */
 #faq.faq-section .icon span {
     position: absolute;
-    width: 14px;
+    width: 16px;
     height: 1.5px;
     background-color: var(--text-primary);
     border-radius: 2px;
     transition: transform 0.3s ease;
 }
 
+/* Upper closed toggle bar */
 #faq.faq-section .icon span:nth-child(1) {
-    transform: translateY(-2.5px);
+    transform: translateY(-3px);
 }
 
+/* Lower closed toggle bar */
 #faq.faq-section .icon span:nth-child(2) {
-    transform: translateY(2.5px);
+    transform: translateY(3px);
 }
 
+/* Active icon bar color */
 #faq.faq-section .faq-item.active .icon span {
     background-color: var(--brand-primary);
 }
 
+/* Open cross first bar */
 #faq.faq-section .faq-item.active .icon span:nth-child(1) {
     transform: translateY(0) rotate(45deg);
 }
 
+/* Open cross second bar */
 #faq.faq-section .faq-item.active .icon span:nth-child(2) {
     transform: translateY(0) rotate(-45deg);
 }
 
+/* Collapsible FAQ answer wrapper */
 #faq.faq-section .faq-answer-wrapper {
     max-height: 0;
     opacity: 0;
@@ -2104,32 +2396,37 @@
     transition: max-height 0.35s ease, opacity 0.28s ease;
 }
 
+/* Visible expanded answer wrapper */
 #faq.faq-section .faq-item.active .faq-answer-wrapper {
     opacity: 1;
 }
 
+/* FAQ answer overflow clip */
 #faq.faq-section .faq-answer {
     overflow: hidden;
 }
 
+/* FAQ answer body text */
 #faq.faq-section .faq-answer p {
-    padding: 0 20px 1.15rem 44px;
-    font-size: 0.87rem;
+    padding: 0 24px 1.25rem 44px;
+    font-size: 0.875rem;
     color: var(--color-slate);
     line-height: 1.55;
 }
 
+/* FAQ answer bold emphasis */
 #faq.faq-section .faq-answer p strong {
     color: var(--text-primary);
     font-weight: 600;
 }
 
-/* Final CTA */
+/* Final CTA section padding */
 #get-started.gs-section {
     padding-top: 0;
     padding-bottom: clamp(48px, 5vw, 72px);
 }
 
+/* Final CTA eyebrow spacing */
 #get-started .section-eyebrow {
     margin-top: 0;
     margin-bottom: 1.5rem;
@@ -2137,51 +2434,61 @@
     padding-bottom: 0;
 }
 
+/* CTA left column gap */
 #get-started.gs-section .gs-left-col {
-    gap: 1.15rem;
+    gap: 1rem;
 }
 
+/* CTA main headline width */
 #get-started.gs-section .gs-main-heading {
     max-width: 560px;
 }
 
+/* CTA left caption note */
 #get-started.gs-section .gs-left-note {
     letter-spacing: 0.06em;
     font-weight: 600;
 }
 
+/* CTA right column alignment */
 #get-started.gs-section .gs-right-col {
     align-items: flex-start;
 }
 
+/* CTA steps list width */
 #get-started.gs-section .gs-steps-list {
     width: 100%;
 }
 
+/* Individual CTA step row */
 #get-started.gs-section .gs-step-item {
     gap: 1rem;
-    padding: 1.1rem 0;
+    padding: 1rem 0;
 }
 
+/* CTA step left group */
 #get-started.gs-section .gs-step-left {
     display: flex;
     align-items: center;
     gap: 1.25rem;
 }
 
+/* CTA step label text */
 #get-started.gs-section .gs-step-label {
-    font-size: clamp(0.96rem, 1.2vw, 1.06rem);
+    font-size: clamp(0.9375rem, 1.2vw, 1.0625rem);
     font-weight: 600;
     letter-spacing: -0.015em;
 }
 
+/* CTA step right metadata */
 #get-started.gs-section .gs-step-meta {
-    font-size: 0.66rem;
+    font-size: 0.6875rem;
     letter-spacing: 0.04em;
     color: var(--text-secondary);
     white-space: nowrap;
 }
 
+/* CTA button action row */
 #get-started.gs-section .gs-cta-row {
     display: flex;
     align-items: center;
@@ -2190,13 +2497,14 @@
     width: 100%;
 }
 
+/* CTA button helper note */
 #get-started.gs-section .gs-cta-sub {
-    font-size: 0.68rem;
+    font-size: 0.6875rem;
     color: var(--text-secondary);
     letter-spacing: 0.04em;
 }
 
-/* Breakpoint 1160px */
+/* Medium desktop breakpoint rules */
 @media (max-width: 1160px) {
     #feature .cf-showcase-grid {
         grid-template-columns: 1fr;
@@ -2210,16 +2518,16 @@
     }
 
     #feature .cf-tab-item {
-        padding: 16px 18px;
+        padding: 16px;
         border: 1px solid var(--border-default);
     }
 }
 
-/* Breakpoint 1024px */
+/* Tablet breakpoint layout rules */
 @media (max-width: 1024px) {
     #hero-section {
-        padding: 20px 2% 36px;
-        gap: 2.25rem;
+        padding: 24px 2% 32px;
+        gap: 2rem;
     }
 
     .hero-heading {
@@ -2227,11 +2535,11 @@
     }
 
     .hero-subheading {
-        font-size: 0.98rem;
+        font-size: 1rem;
     }
 
     .horizontal-line {
-        margin: 32px 0 20px;
+        margin: 32px 0 24px;
     }
 
     .hero-section-feature-box {
@@ -2242,10 +2550,10 @@
         padding: 8px;
     }
 
-    /* Compact Receipt */
+    /* Compact tablet receipt sizing */
     .receipt {
         width: 280px;
-        padding: 18px 16px 20px;
+        padding: 16px;
         font-size: 9.5px;
         letter-spacing: 0.02em;
     }
@@ -2257,7 +2565,7 @@
     .logo-img {
         width: 24px;
         height: 24px;
-        margin-bottom: 6px;
+        margin-bottom: 8px;
     }
 
     .brand-title {
@@ -2283,7 +2591,7 @@
     }
 
     .double-divider {
-        margin: 8px 0 10px;
+        margin: 8px 0;
     }
 
     .total-label,
@@ -2292,17 +2600,17 @@
     }
 
     .split-header {
-        margin-bottom: 7px;
+        margin-bottom: 8px;
     }
 
     .split-btn {
         font-size: 8.5px;
-        padding: 2px 5px;
+        padding: 2px 4px;
     }
 
     .settle-sub {
         font-size: 8.5px;
-        margin-bottom: 10px;
+        margin-bottom: 12px;
     }
 
     .barcode-img {
@@ -2325,7 +2633,7 @@
     }
 
     .stamp-inner {
-        padding: 3px 11px;
+        padding: 4px 12px;
     }
 
     .stamp-main {
@@ -2336,7 +2644,7 @@
         font-size: 6px;
     }
 
-    /* Stats Grid */
+    /* Two column stats grid */
     .stats-strip-section {
         padding-top: 40px;
         gap: 32px;
@@ -2347,7 +2655,7 @@
     }
 
     .stats-card {
-        padding: 26px 22px 28px;
+        padding: 24px;
     }
 
     .stats-card:not(:last-child) {
@@ -2362,7 +2670,7 @@
         border-bottom: 1px solid var(--border-default);
     }
 
-    /* Workbench Grid */
+    /* Stacked comparison workbench grid */
     .ovb-workbench {
         grid-template-columns: 1fr;
         gap: 24px;
@@ -2371,14 +2679,14 @@
     .step-rail-list {
         display: grid;
         grid-template-columns: repeat(2, 1fr);
-        gap: 10px;
+        gap: 8px;
         border-top: none;
     }
 
     .step-rail-btn {
         border: 1px solid var(--border-default);
         border-radius: 12px;
-        padding: 14px 16px 14px 18px;
+        padding: 16px;
         overflow: hidden;
     }
 
@@ -2386,7 +2694,7 @@
         border-color: var(--brand-primary);
     }
 
-    /* How It Works */
+    /* Two column steps grid */
     #how-it-works .hiw-grid {
         grid-template-columns: repeat(2, 1fr);
     }
@@ -2405,7 +2713,7 @@
         padding-left: 0;
     }
 
-    /* FAQ Static */
+    /* Unstick FAQ left column */
     #faq.faq-section .faq-left-col {
         position: static;
         flex-direction: row;
@@ -2416,23 +2724,23 @@
     }
 
     #faq.faq-section .faq-contact-box {
-        max-width: 340px;
+        max-width: 344px;
     }
 }
 
-/* Breakpoint 900px */
+/* Small tablet hero rules */
 @media (max-width: 900px) {
     #hero-section {
-        padding: 16px 1% 28px;
-        gap: 1.25rem;
+        padding: 16px 1% 24px;
+        gap: 1.5rem;
     }
 
     .hero-heading-box {
-        gap: 10px;
+        gap: 12px;
     }
 
     .hero-eyebrow {
-        font-size: 0.66rem;
+        font-size: 0.6875rem;
         letter-spacing: 0.1em;
     }
 
@@ -2441,31 +2749,31 @@
     }
 
     .hero-subheading {
-        font-size: 0.82rem;
+        font-size: 0.8125rem;
         line-height: 1.45;
-        margin-top: 2px;
+        margin-top: 4px;
     }
 
     .hero-button-box {
-        gap: 14px;
-        margin-top: 18px;
+        gap: 16px;
+        margin-top: 16px;
     }
 
     .horizontal-line {
-        margin: 20px 0 12px;
+        margin: 24px 0 12px;
     }
 
     .hero-section-feature-box {
-        gap: 10px;
+        gap: 12px;
     }
 
     .hero-feature-heading {
-        font-size: 0.64rem;
+        font-size: 0.625rem;
         letter-spacing: 0.08em;
     }
 
     .hero-section-description {
-        font-size: 0.72rem;
+        font-size: 0.75rem;
         line-height: 1.35;
     }
 
@@ -2475,8 +2783,8 @@
     }
 
     .receipt {
-        width: 235px;
-        padding: 14px 12px 16px;
+        width: 232px;
+        padding: 12px 12px 16px;
         font-size: 8.2px;
     }
 
@@ -2493,7 +2801,7 @@
 
     .stamp {
         right: -8px;
-        bottom: 10px;
+        bottom: 8px;
     }
 
     .stamp-inner {
@@ -2509,12 +2817,12 @@
     }
 }
 
-/* Breakpoint 768px */
+/* Portrait tablet breakpoint rules */
 @media (max-width: 768px) {
     #hero-section {
         flex-direction: column;
         align-items: flex-start;
-        padding: 12px 4px 28px;
+        padding: 12px 4px 24px;
         gap: 0;
     }
 
@@ -2531,47 +2839,47 @@
     }
 
     .hero-subheading {
-        font-size: 0.88rem;
+        font-size: 0.875rem;
     }
 
     .hero-button-box {
-        margin-top: 20px;
+        margin-top: 24px;
     }
 
     .horizontal-line {
-        margin: 22px 0 14px;
+        margin: 24px 0 16px;
     }
 
-    /* Compact Stats */
+    /* Compact mobile stats section */
     .stats-strip-section {
-        padding-top: 34px;
-        gap: 26px;
+        padding-top: 32px;
+        gap: 24px;
     }
 
     .stats-card {
-        padding: 20px 18px 22px;
+        padding: 16px;
     }
 
     .stats-card-number {
-        font-size: 1.95rem;
-        margin-bottom: 10px;
+        font-size: 2rem;
+        margin-bottom: 8px;
     }
 
     .stats-card-heading {
-        font-size: 0.88rem;
+        font-size: 0.875rem;
     }
 
     .stats-card-subheading {
-        font-size: 0.76rem;
+        font-size: 0.75rem;
     }
 
-    /* Compact Tabs */
+    /* Compact feature tabs grid */
     #feature .cf-tabs-list {
         gap: 8px;
     }
 
     #feature .cf-tab-item {
-        padding: 10px 12px;
+        padding: 12px;
         border-radius: 12px;
     }
 
@@ -2580,12 +2888,12 @@
     }
 
     #feature .cf-tab-number {
-        font-size: 0.62rem;
+        font-size: 0.625rem;
         padding: 2px 6px;
     }
 
     #feature .cf-tab-title {
-        font-size: 0.82rem;
+        font-size: 0.8125rem;
         line-height: 1.25;
     }
 
@@ -2598,54 +2906,54 @@
     }
 
     #feature .cf-panel-topbar {
-        padding: 10px 14px;
+        padding: 12px 16px;
     }
 
     #feature .cf-panel-content {
-        padding: 14px;
-        gap: 14px;
+        padding: 16px;
+        gap: 16px;
     }
 
-    /* Compact Split */
+    /* Compact split preview mode */
     #feature .mode-pill {
-        padding: 4px 9px;
-        font-size: 0.66rem;
+        padding: 4px 8px;
+        font-size: 0.6875rem;
     }
 
     #feature .split-workspace {
         grid-template-columns: 1.25fr 1fr;
-        gap: 10px;
+        gap: 8px;
     }
 
     #feature .bill-item-row {
-        padding: 8px 10px;
-        font-size: 0.7rem;
+        padding: 8px 12px;
+        font-size: 0.6875rem;
     }
 
     #feature .member-share-card {
-        padding: 8px 10px;
-        border-radius: 10px;
+        padding: 8px 12px;
+        border-radius: 8px;
     }
 
     #feature .member-name {
-        font-size: 0.7rem;
+        font-size: 0.6875rem;
     }
 
     #feature .member-amount {
-        font-size: 0.74rem;
+        font-size: 0.75rem;
     }
 
-    /* Compact Debt */
+    /* Compact debt simplification view */
     #feature .net-positions-strip {
-        gap: 6px;
+        gap: 8px;
     }
 
     #feature .net-user-chip {
-        padding: 7px 8px;
+        padding: 8px;
     }
 
     #feature .net-chip-val {
-        font-size: 0.76rem;
+        font-size: 0.75rem;
     }
 
     #feature .reconcile-pipeline {
@@ -2653,32 +2961,32 @@
     }
 
     #feature .reconcile-box {
-        padding: 10px;
+        padding: 12px;
     }
 
     #feature .raw-debt-item {
-        font-size: 0.66rem;
-        padding: 3px 6px;
+        font-size: 0.6875rem;
+        padding: 4px 8px;
     }
 
     #feature .payout-action-card {
-        padding: 8px 9px;
+        padding: 8px;
     }
 
     #feature .savings-strip-banner {
         padding: 8px 12px;
-        font-size: 0.68rem;
+        font-size: 0.6875rem;
     }
 
-    /* Compact Chat */
+    /* Compact chat activity view */
     #feature .chat-activity-grid {
         gap: 12px;
     }
 
     #feature .activity-item {
-        gap: 7px;
-        padding: 7px 4px;
-        font-size: 0.68rem;
+        gap: 8px;
+        padding: 8px 4px;
+        font-size: 0.6875rem;
     }
 
     #feature .group-chat-col {
@@ -2686,45 +2994,45 @@
     }
 
     #feature .chat-messages-box {
-        max-height: 215px;
+        max-height: 216px;
         gap: 8px;
         margin-bottom: 8px;
     }
 
     #feature .chat-bubble-light,
     #feature .chat-bubble-dark {
-        padding: 6px 9px;
-        font-size: 0.68rem;
+        padding: 8px;
+        font-size: 0.6875rem;
     }
 
-    /* Compact Analytics */
+    /* Compact spending analytics view */
     #feature .analytics-kpi-grid {
         border-radius: 12px;
     }
 
     #feature .kpi-cell {
-        padding: 10px 12px;
+        padding: 12px;
     }
 
     #feature .kpi-value {
-        font-size: 0.94rem;
+        font-size: 0.9375rem;
     }
 
     #feature .analytics-charts-grid {
-        gap: 14px;
+        gap: 16px;
     }
 
     #feature .donut-svg-wrap {
-        width: 92px;
-        height: 92px;
+        width: 96px;
+        height: 96px;
     }
 
     #feature .bar-columns {
-        height: 115px;
-        gap: 6px;
+        height: 112px;
+        gap: 4px;
     }
 
-    /* Comparison Stack */
+    /* Stacked comparison canvas halves */
     .comparison-canvas {
         grid-template-columns: 1fr;
     }
@@ -2734,7 +3042,7 @@
         border-bottom: 1px dashed var(--border-strong);
     }
 
-    /* How It Works */
+    /* Single column steps list */
     #how-it-works .hiw-grid {
         grid-template-columns: 1fr;
     }
@@ -2742,17 +3050,17 @@
     #how-it-works .hiw-col {
         border-right: none;
         border-bottom: 1px solid var(--border-hairline);
-        padding: 1.85rem 0;
+        padding: 1.75rem 0;
     }
 
     #how-it-works .hiw-col:last-child {
         border-bottom: none;
     }
 
-    /* Use Cases */
+    /* Compact use cases directory */
     #use-cases .uc-item-trigger {
         grid-template-columns: 32px minmax(0, 1fr) auto;
-        padding: 1.45rem 0;
+        padding: 1.5rem 0;
         gap: 0.75rem;
     }
 
@@ -2764,11 +3072,11 @@
         padding-left: 32px;
     }
 
-    /* FAQ Stack */
+    /* Stacked FAQ left column */
     #faq.faq-section .faq-left-col {
         flex-direction: column;
         align-items: flex-start;
-        gap: 1.35rem;
+        gap: 1.5rem;
     }
 
     #faq.faq-section .faq-contact-box {
@@ -2777,17 +3085,17 @@
     }
 
     #faq.faq-section .faq-question {
-        grid-template-columns: 28px minmax(0, 1fr) 22px;
+        grid-template-columns: 28px minmax(0, 1fr) 24px;
         padding: 1rem 0;
     }
 
     #faq.faq-section .faq-answer p {
-        padding: 0 0 1rem 38px;
-        font-size: 0.84rem;
+        padding: 0 0 1rem 36px;
+        font-size: 0.8125rem;
     }
 }
 
-/* Breakpoint 480px */
+/* Mobile portrait breakpoint rules */
 @media (max-width: 480px) {
     .hero-heading {
         font-size: clamp(2rem, 8.5vw, 2.45rem);
@@ -2798,7 +3106,7 @@
     }
 
     .stats-card {
-        padding: 16px 14px 18px;
+        padding: 16px;
     }
 
     .stats-card-number {
@@ -2806,16 +3114,16 @@
     }
 
     .stats-marquee-strip {
-        padding: 10px 0;
+        padding: 8px 0;
     }
 
     .stats-marquee-strip .marquee-track {
         gap: 16px;
         padding-right: 16px;
-        font-size: 0.62rem;
+        font-size: 0.625rem;
     }
 
-    /* Mobile Preview */
+    /* Mobile preview card flow */
     #feature .cf-preview-card {
         display: block;
         min-height: 0;
@@ -2841,7 +3149,7 @@
     #feature .raw-debt-list {
         display: grid;
         grid-template-columns: repeat(2, 1fr);
-        gap: 5px;
+        gap: 4px;
     }
 
     #feature .member-sub,
@@ -2857,7 +3165,7 @@
     #feature .engine-pill-btn {
         width: 100%;
         flex-direction: row;
-        padding: 5px 10px;
+        padding: 4px 8px;
     }
 
     #feature .engine-pill-btn .arrow-icon {
@@ -2872,57 +3180,57 @@
     }
 
     #feature .chat-messages-box {
-        max-height: 135px;
+        max-height: 136px;
     }
 
     #feature .bar-columns {
         height: 88px;
     }
 
-    /* Mobile Comparison */
+    /* Mobile comparison panel spacing */
     .canvas-old-half,
     .canvas-bal-half {
-        padding: 20px 16px;
+        padding: 24px 16px;
         gap: 16px;
     }
 
     .step-rail-btn {
-        padding: 10px 12px;
+        padding: 12px;
     }
 
     .step-label {
-        font-size: 0.8rem;
+        font-size: 0.8125rem;
     }
 
-    /* Mobile Directory */
+    /* Mobile directory item spacing */
     #use-cases .uc-item-trigger {
-        padding: 1.15rem 0;
+        padding: 1.25rem 0;
     }
 
     #use-cases .uc-item-title {
-        font-size: 1.3rem;
+        font-size: 1.25rem;
     }
 
-    /* Mobile FAQ */
+    /* Mobile FAQ accordion spacing */
     #faq.faq-section .faq-item.active {
-        padding: 0 8px 0 10px;
+        padding: 0 8px 0 12px;
     }
 
     #faq.faq-section .faq-question {
         grid-template-columns: 24px minmax(0, 1fr) 20px;
-        padding: 0.9rem 0;
+        padding: 1rem 0;
     }
 
     #faq.faq-section .faq-question-text {
-        font-size: 0.92rem;
+        font-size: 0.9375rem;
     }
 
     #faq.faq-section .faq-answer p {
-        padding: 0 0 0.9rem 32px;
-        font-size: 0.79rem;
+        padding: 0 0 1rem 32px;
+        font-size: 0.8125rem;
     }
 
-    /* Mobile CTA */
+    /* Mobile CTA stacked layout */
     #get-started.gs-section .gs-step-meta {
         display: none;
     }
@@ -2938,19 +3246,19 @@
     }
 }
 
-/* Breakpoint 360px */
+/* Small phone FAQ sizing */
 @media (max-width: 360px) {
     #faq.faq-section .faq-question {
-        grid-template-columns: 22px minmax(0, 1fr) 18px;
-        padding: 0.82rem 0;
+        grid-template-columns: 24px minmax(0, 1fr) 20px;
+        padding: 0.75rem 0;
     }
 
     #faq.faq-section .faq-question-text {
-        font-size: 0.86rem;
+        font-size: 0.875rem;
     }
 
     #faq.faq-section .faq-answer p {
-        padding: 0 0 0.82rem 28px;
-        font-size: 0.76rem;
+        padding: 0 0 0.75rem 28px;
+        font-size: 0.75rem;
     }
 }

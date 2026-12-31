@@ -1,64 +1,68 @@
-/* Live Status Badge */
+/* Live status badge */
 .badge-live {
     display: inline-flex;
     align-items: center;
-    gap: 7px;
-    font-size: 0.74rem;
+    gap: 8px;
+    font-size: 0.75rem;
     font-weight: 500;
     color: var(--text-secondary);
     background: var(--bg-surface);
     border: 1px solid var(--border-default);
-    padding: 4px 10px;
+    padding: 4px 12px;
     border-radius: 999px;
 }
 
+/* Live indicator dot */
 .badge-dot {
-    width: 6px;
-    height: 6px;
+    width: 8px;
+    height: 8px;
     border-radius: 50%;
     background-color: var(--brand-primary);
-    box-shadow: 0 0 0 3px var(--bg-brand-subtle);
+    box-shadow: 0 0 0 4px var(--bg-brand-subtle);
 }
 
-/* Status Pill */
+/* Generic status pill */
 .badge-pill {
     display: inline-flex;
     align-items: center;
-    padding: 3px 10px;
+    padding: 4px 12px;
     border-radius: 999px;
-    font-size: 0.7rem;
+    font-size: 0.75rem;
     font-weight: 600;
 }
 
+/* Brand status pill */
 .badge-pill-brand {
     background: var(--bg-brand-subtle);
     color: var(--text-brand);
 }
 
+/* Danger status pill */
 .badge-pill-danger {
     background: var(--status-danger-bg);
     color: var(--status-danger);
 }
 
-/* Step Index Label */
+/* Step index label */
 .badge-index {
     font-family: var(--font-mono);
-    font-size: 0.72rem;
+    font-size: 0.75rem;
     font-weight: 600;
     color: var(--text-secondary);
     letter-spacing: 0.04em;
     flex-shrink: 0;
 }
 
+/* Brand index accent */
 .badge-index-brand {
     color: var(--text-brand);
     font-weight: 700;
 }
 
-/* Avatar Circle */
+/* Circular user avatar */
 .avatar {
-    width: 30px;
-    height: 30px;
+    width: 32px;
+    height: 32px;
     border-radius: 50%;
     display: inline-flex;
     align-items: center;
@@ -69,61 +73,66 @@
     flex-shrink: 0;
 }
 
+/* Charcoal avatar background */
 .avatar-a {
     background: var(--color-charcoal);
 }
 
+/* Primary avatar background */
 .avatar-b {
     background: var(--brand-primary);
 }
 
+/* Slate avatar background */
 .avatar-c {
     background: var(--color-slate);
 }
 
+/* Hover avatar background */
 .avatar-d {
     background: var(--brand-primary-hover);
 }
 
-/* Responsive Badges */
+/* Tablet badge adjustments */
 @media (max-width: 768px) {
     .badge-live {
-        font-size: 0.62rem;
-        padding: 2px 8px;
-        gap: 5px;
+        font-size: 0.625rem;
+        padding: 4px 8px;
+        gap: 4px;
     }
 
     .badge-dot {
-        width: 5px;
-        height: 5px;
+        width: 6px;
+        height: 6px;
     }
 
     .badge-pill {
-        padding: 2px 6px;
-        font-size: 0.58rem;
+        padding: 2px 8px;
+        font-size: 0.625rem;
     }
 
     .avatar {
-        width: 22px;
-        height: 22px;
-        font-size: 0.62rem;
+        width: 24px;
+        height: 24px;
+        font-size: 0.625rem;
     }
 }
 
+/* Mobile badge adjustments */
 @media (max-width: 480px) {
     .badge-live {
-        font-size: 0.54rem;
-        padding: 2px 6px;
+        font-size: 0.5625rem;
+        padding: 2px 8px;
         gap: 4px;
     }
 
     .badge-index {
-        font-size: 0.62rem;
+        font-size: 0.625rem;
     }
 
     .avatar {
-        width: 18px;
-        height: 18px;
-        font-size: 0.54rem;
+        width: 20px;
+        height: 20px;
+        font-size: 0.5625rem;
     }
 }

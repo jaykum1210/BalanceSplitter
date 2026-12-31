@@ -3,7 +3,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const ringProgress = document.getElementById("ringProgress");
     const backTop = document.getElementById("backTop");
 
-    const CIRCUMFERENCE = 2 * Math.PI * 18;
+    const CIRCUMFERENCE = 2 * Math.PI * 20;
 
     // Configure circular progress ring
     if (ringProgress) {

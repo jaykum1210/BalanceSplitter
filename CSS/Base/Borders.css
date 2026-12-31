@@ -1,4 +1,4 @@
-/* Top Borders */
+/* Top border utilities */
 .border-top-strong {
     border-top: 1.5px solid var(--text-primary);
 }
@@ -15,7 +15,7 @@
     border-top: 1px solid var(--border-hairline);
 }
 
-/* Bottom Borders */
+/* Bottom border utilities */
 .border-bottom-default {
     border-bottom: 1px solid var(--border-default);
 }
@@ -32,7 +32,7 @@
     border-bottom: 1px solid var(--border-hairline);
 }
 
-/* Full Borders */
+/* Full border utilities */
 .border-default {
     border: 1px solid var(--border-default);
 }
@@ -41,7 +41,7 @@
     border: 1px solid var(--brand-primary);
 }
 
-/* Dashed Dividers */
+/* Horizontal divider lines */
 .divider-dashed {
     border: none;
     border-top: 1px dashed var(--border-default);
@@ -53,13 +53,13 @@
     border-top: 1px solid var(--text-secondary);
 }
 
-/* Border Radius */
+/* 8-point border radius */
 .radius-sm {
-    border-radius: 10px;
+    border-radius: 8px;
 }
 
 .radius-md {
-    border-radius: 14px;
+    border-radius: 12px;
 }
 
 .radius-lg {
@@ -74,10 +74,10 @@
     border-radius: 999px;
 }
 
-/* Responsive Radius */
+/* Tablet radius adjustments */
 @media (max-width: 768px) {
     .radius-xl {
-        border-radius: 18px;
+        border-radius: 16px;
     }
 
     .radius-lg {
@@ -85,12 +85,13 @@
     }
 }
 
+/* Mobile radius adjustments */
 @media (max-width: 480px) {
     .radius-xl {
-        border-radius: 14px;
+        border-radius: 12px;
     }
 
     .radius-lg {
-        border-radius: 10px;
+        border-radius: 8px;
     }
 }

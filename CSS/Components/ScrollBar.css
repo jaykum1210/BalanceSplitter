@@ -1,70 +1,55 @@
-/* Light Theme */
+/* Fixed scroll progress bar */
 #scroll-progress {
     position: fixed !important;
     top: 0;
     left: 0;
-
     width: 0%;
-    height: 3px;
-
+    height: 4px;
     background: linear-gradient(90deg,
             var(--brand-accent) 0%,
             var(--brand-primary-hover) 35%,
             var(--brand-primary) 70%,
             var(--brand-primary-dark) 100%) !important;
-
     z-index: 99999;
     pointer-events: none;
 }
 
-/* Dark Theme */
-[data-theme="dark"] #scroll-progress {
-    background: linear-gradient(90deg,
-            var(--brand-accent) 0%,
-            var(--brand-primary-hover) 35%,
-            var(--brand-primary) 70%,
-            var(--brand-primary-dark) 100%) !important;
-}
-
-/* RESPONSIVE DESIGN */
-
-/* Portrait Tablets & Large Phones (max-width: 768px) */
+/* Tablet back top sizing */
 @media (max-width: 768px) {
     .back-top {
         right: 24px;
         bottom: 24px;
-        width: 44px;
-        height: 44px;
+        width: 40px;
+        height: 40px;
     }
 
     .back-top-arrow {
-        width: 15px;
-        height: 15px;
+        width: 16px;
+        height: 16px;
     }
 }
 
-/* Standard & Small Smartphones (max-width: 480px) */
+/* Mobile scroll bar sizing */
 @media (max-width: 480px) {
     #scroll-progress {
-        height: 2.5px;
+        height: 2px;
     }
 
     .back-top {
-        right: 18px;
-        bottom: 18px;
-        width: 42px;
-        height: 42px;
+        right: 16px;
+        bottom: 16px;
+        width: 40px;
+        height: 40px;
     }
 
     .back-top-arrow {
-        width: 14px;
-        height: 14px;
+        width: 12px;
+        height: 12px;
     }
 }
 
-/* REDUCED MOTION ACCESSIBILITY */
+/* Reduced motion accessibility rule */
 @media (prefers-reduced-motion: reduce) {
-
     .back-top,
     .back-top.visible,
     .ring-progress,

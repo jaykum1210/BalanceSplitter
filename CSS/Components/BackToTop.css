@@ -1,4 +1,4 @@
-/* BACK TO TOP */
+/* Fixed back to top */
 .back-top {
     position: fixed;
     bottom: 32px;
@@ -25,35 +25,39 @@
     box-shadow: var(--shadow-modal);
 }
 
+/* Visible scroll button state */
 .back-top.visible {
     opacity: 1;
     transform: translateY(0);
 }
 
-/* Hover effect */
+/* Hover button glow effect */
 .back-top:hover {
     transform: scale(1.08);
     border-color: var(--brand-accent);
     box-shadow: var(--shadow-brand-glow);
 }
 
+/* Active button press state */
 .back-top:active {
     transform: translateY(-2px) scale(0.98);
 }
 
-/* CIRCULAR PROGRESS RING */
+/* Circular progress ring wrapper */
 .back-top-ring {
     position: absolute;
     inset: 0;
     transform: rotate(-90deg);
 }
 
+/* Background ring track stroke */
 .ring-track {
     fill: none;
     stroke: var(--border-default);
     stroke-width: 1.5;
 }
 
+/* Animated ring progress stroke */
 .ring-progress {
     fill: none;
     stroke: var(--brand-accent);
@@ -66,7 +70,7 @@
         stroke 0.4s ease;
 }
 
-/* BACK TO TOP ARROW */
+/* Centered upward arrow icon */
 .back-top-arrow {
     width: 16px;
     height: 16px;

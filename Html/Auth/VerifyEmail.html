@@ -2,19 +2,20 @@
 <html lang="en">
 
 <head>
+    <!-- Viewport and page metadata -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Verify your email | BalanceSplitter</title>
     <link rel="icon" type="image/png" href="/Assets/Logos/Icon.png" />
 
-    <!-- Shared Base, Theme, Component & Page Stylesheets -->
+    <!-- Base and theme stylesheets -->
     <link rel="stylesheet" href="/CSS/Base/Reset.css" />
     <link id="theme-stylesheet" rel="stylesheet" href="/CSS/Themes/LightTheme.css" />
     <link rel="stylesheet" href="/CSS/Components/Reveal.css" />
     <link rel="stylesheet" href="/CSS/Pages/Auth/AuthHeader.css" />
     <link rel="stylesheet" href="/CSS/Pages/Auth/VerifyEmail.css" />
 
-    <!-- Match Auth.html / LandingPage theme before first paint (zero flash) -->
+    <!-- Preload resolved color theme -->
     <script>
         (() => {
             const params = new URLSearchParams(window.location.search);
@@ -46,9 +47,11 @@
 </head>
 
 <body>
+    <!-- Split verify email shell -->
     <div class="shell">
-        <!-- Left Column: AuthHeader (No Theme Toggle) + Verification Form -->
+        <!-- Left verification form column -->
         <main class="left-col">
+            <!-- Sticky auth top header -->
             <header class="pane-header border-bottom-hairline page-fade-in">
                 <a href="/Html/PublicPages/LandingPage.html" class="brand-link page-fade-up reveal-delay-100"
                     aria-label="BalanceSplitter Home">
@@ -61,14 +64,18 @@
                 </div>
             </header>
 
+            <!-- Centered OTP form wrapper -->
             <div class="form-wrap">
                 <section class="form-box" aria-labelledby="verifyTitle">
+                    <!-- Verification heading and subtitle -->
                     <h1 id="verifyTitle">Verify your email</h1>
                     <p class="subtitle">
                         Enter the 6-digit code sent to <strong id="userEmail">you@example.com</strong>
                     </p>
 
+                    <!-- Six digit OTP form -->
                     <form id="otpForm" novalidate>
+                        <!-- Grouped OTP input boxes -->
                         <div class="otp-row" id="otpRow" role="group" aria-label="6-digit verification code">
                             <div class="otp-group">
                                 <input class="otp-input" type="text" inputmode="numeric" maxlength="1"
@@ -89,39 +96,46 @@
                             </div>
                         </div>
 
+                        <!-- Validation status message line -->
                         <p class="status" id="status" aria-live="polite"></p>
 
+                        <!-- Remember this device checkbox -->
                         <label class="remember-label">
                             <input type="checkbox" id="rememberDevice" checked />
                             <span>Remember this device for 30 days</span>
                         </label>
 
+                        <!-- Submit verification code button -->
                         <button type="submit" class="btn btn-primary" id="verifyBtn" disabled>
                             Verify
                         </button>
 
+                        <!-- Resend OTP countdown button -->
                         <button type="button" class="btn btn-secondary" id="resendBtn" disabled>
                             Resend code in <span id="timerCount">30</span>s
                         </button>
                     </form>
 
+                    <!-- Return to login link -->
                     <a href="/Html/Auth/Auth.html?mode=login" class="back-link">Back to Login</a>
                 </section>
             </div>
         </main>
 
-        <!-- Right Column: Geometric Grid + Concentric Circles + Prompt Bar -->
+        <!-- Right decorative visual panel -->
         <aside class="right-col" aria-hidden="true">
+            <!-- Concentric geometric grid SVG -->
             <svg class="geo-svg" viewBox="0 0 800 800" preserveAspectRatio="xMidYMid slice" fill="none"
                 xmlns="http://www.w3.org/2000/svg">
                 <circle cx="400" cy="400" r="200" stroke="var(--border-hairline)" stroke-width="1" />
                 <circle cx="400" cy="400" r="300" stroke="var(--border-brand-subtle)" stroke-width="1.2"
-                    stroke-dasharray="4 7" />
-                <circle cx="400" cy="400" r="410" stroke="var(--border-hairline)" stroke-width="1" />
+                    stroke-dasharray="4 8" />
+                <circle cx="400" cy="400" r="408" stroke="var(--border-hairline)" stroke-width="1" />
                 <line x1="0" y1="0" x2="800" y2="800" stroke="var(--border-hairline)" stroke-width="1" />
                 <line x1="800" y1="0" x2="0" y2="800" stroke="var(--border-hairline)" stroke-width="1" />
             </svg>
 
+            <!-- Floating animated prompt bar -->
             <div class="prompt-bar">
                 <span class="typing-text"><span id="typedPhrase">Split your bills effortlessly</span><span
                         class="caret"></span></span>
@@ -136,7 +150,7 @@
         </aside>
     </div>
 
-    <!-- Page & Component Scripts -->
+    <!-- Page and component scripts -->
     <script src="/JS/Pages/Auth/VerifyEmail.js"></script>
     <script src="/JS/Components/Reveal.js"></script>
 </body>
