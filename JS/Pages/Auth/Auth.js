@@ -126,14 +126,47 @@ function getGoogleButtonWidth(slot) {
     return Math.max(220, Math.min(372, Math.floor(parentWidth)));
 }
 
+function renderGoogleFallbackButton(slot) {
+    if (!slot) return;
+    slot.textContent = "";
+
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "google-fallback-btn";
+    btn.innerHTML = `
+        <svg class="google-icon" width="18" height="18" viewBox="0 0 48 48" aria-hidden="true">
+            <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+            <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+            <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+            <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+        </svg>
+        <span>Continue with Google</span>
+    `;
+
+    btn.addEventListener("click", () => {
+        const container = document.getElementById("authContainer");
+        const isSignup = container && container.classList.contains("is-signup");
+        const statusEl = document.getElementById(isSignup ? "signupStatus" : "loginStatus");
+        if (statusEl) {
+            statusEl.className = "status-msg error";
+            statusEl.textContent = "Google Sign-In isn't configured yet. Add your GOOGLE_CLIENT_ID in Auth.js to enable it.";
+        }
+    });
+
+    slot.appendChild(btn);
+}
+
 function initGoogleButtons() {
     if (!isConfiguredGoogleClientId()) {
         if (!hasWarnedMissingClientId) {
             console.warn(
-                "Google Sign-In paused: replace GOOGLE_CLIENT_ID in Auth.js with your real OAuth Client ID."
+                "Google Sign-In preview mode: replace GOOGLE_CLIENT_ID in Auth.js with your real OAuth Client ID."
             );
             hasWarnedMissingClientId = true;
         }
+        ["googleBtnLogin", "googleBtnSignup"].forEach((id) => {
+            renderGoogleFallbackButton(document.getElementById(id));
+        });
         return;
     }
 
@@ -186,7 +219,7 @@ window.addEventListener("load", () => {
     }
 });
 
-// VALIDATION RULES & SECURITY HELPERS
+// VALIDATION RULES & SANITIZATION HELPERS
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const NAME_REGEX = /^[a-zA-Z\s.'-]{2,80}$/;
 const HAS_LOWER_REGEX = /[a-z]/;
@@ -198,8 +231,16 @@ const REPEATED_DIGITS_REGEX = /(\d)\1{2,}/;
 // Blocks obvious sequential digit patterns of length 4+ like "1234", "2345", "4321"
 const SEQUENTIAL_DIGITS_REGEX = /(0123|1234|2345|3456|4567|5678|6789|9876|8765|7654|6543|5432|4321|3210)/;
 
+function normalizeFullName(rawName) {
+    return (rawName || "").trim().replace(/\s+/g, " ");
+}
+
+function normalizeEmail(rawEmail) {
+    return (rawEmail || "").trim().toLowerCase();
+}
+
 function validateFullName(rawName) {
-    const name = rawName.trim();
+    const name = normalizeFullName(rawName);
     if (!name) return "Please enter your full name.";
     if (name.length < 2) return "Full name must be at least 2 characters.";
     if (name.length > 80) return "Full name must be 80 characters or fewer.";
@@ -210,7 +251,7 @@ function validateFullName(rawName) {
 }
 
 function validateEmail(rawEmail) {
-    const email = rawEmail.trim().toLowerCase();
+    const email = normalizeEmail(rawEmail);
     if (!email) return "Please enter your email address.";
     if (email.length > 254) return "Email address is too long (max 254 characters).";
     if (!EMAIL_REGEX.test(email)) return "Please enter a valid email address (e.g., you@example.com).";
@@ -249,6 +290,45 @@ function validateSignupPassword(password) {
     return "";
 }
 
+function evaluatePasswordStrength(password) {
+    if (!password) {
+        return {
+            level: 0,
+            message: "Use 8–15 chars with A–Z, a–z, 0–9 & symbol"
+        };
+    }
+
+    const error = validateSignupPassword(password);
+    if (!error) {
+        return { level: 4, message: "Strong password" };
+    }
+
+    // Hard blockers cap score at Weak (1)
+    if (
+        password.trim().length === 0 ||
+        /^\s|\s$/.test(password) ||
+        password.length > 15 ||
+        REPEATED_DIGITS_REGEX.test(password) ||
+        SEQUENTIAL_DIGITS_REGEX.test(password)
+    ) {
+        return { level: 1, message: error };
+    }
+
+    // Count satisfied core rules (max 3 while any rule is still missing)
+    let passed = 0;
+    if (password.length >= 8) passed += 1;
+    if (HAS_LOWER_REGEX.test(password)) passed += 1;
+    if (HAS_UPPER_REGEX.test(password)) passed += 1;
+    if (HAS_NUMBER_REGEX.test(password)) passed += 1;
+    if (HAS_SPECIAL_REGEX.test(password)) passed += 1;
+
+    let level = 1;
+    if (passed >= 4) level = 3;
+    else if (passed >= 2) level = 2;
+
+    return { level, message: error };
+}
+
 function setFieldError(inputEl, hasError) {
     if (!inputEl) return;
     inputEl.classList.toggle("is-invalid", hasError);
@@ -271,6 +351,14 @@ document.addEventListener("DOMContentLoaded", () => {
     const loginStatus = document.getElementById("loginStatus");
     const signupStatus = document.getElementById("signupStatus");
 
+    const loginEmailInput = document.getElementById("loginEmail");
+    const signupNameInput = document.getElementById("signupName");
+    const signupEmailInput = document.getElementById("signupEmail");
+    const signupPasswordInput = document.getElementById("signupPassword");
+    const signupTermsInput = document.getElementById("signupTerms");
+    const pwStrength = document.getElementById("pwStrength");
+    const pwStrengthLabel = document.getElementById("pwStrengthLabel");
+
     function clearStatus(statusEl) {
         if (!statusEl) return;
         statusEl.className = "status-msg";
@@ -281,6 +369,18 @@ document.addEventListener("DOMContentLoaded", () => {
         if (!statusEl) return;
         statusEl.className = `status-msg ${type}`;
         statusEl.textContent = message;
+    }
+
+    function updatePasswordStrength(password) {
+        if (!pwStrength || !pwStrengthLabel) return;
+        const { level, message } = evaluatePasswordStrength(password);
+
+        if (level === 0) {
+            pwStrength.removeAttribute("data-level");
+        } else {
+            pwStrength.setAttribute("data-level", String(level));
+        }
+        pwStrengthLabel.textContent = message;
     }
 
     function setSubmitting(btn, isLoading, loadingText, defaultText) {
@@ -371,6 +471,7 @@ document.addEventListener("DOMContentLoaded", () => {
         clearFormErrors(document.getElementById("loginForm"));
         clearFormErrors(document.getElementById("signupForm"));
         resetPasswordToggles();
+        updatePasswordStrength(signupPasswordInput?.value || "");
 
         const incomingPane = isSignup ? signupPane : loginPane;
         const scrollWrap = incomingPane?.querySelector(".form-center-wrap");
@@ -412,6 +513,30 @@ document.addEventListener("DOMContentLoaded", () => {
             if (container) container.classList.remove("is-initializing");
         });
     });
+
+    // Auto-trim on blur for name & email fields
+    if (signupNameInput) {
+        signupNameInput.addEventListener("blur", () => {
+            signupNameInput.value = normalizeFullName(signupNameInput.value);
+        });
+    }
+    if (signupEmailInput) {
+        signupEmailInput.addEventListener("blur", () => {
+            signupEmailInput.value = normalizeEmail(signupEmailInput.value);
+        });
+    }
+    if (loginEmailInput) {
+        loginEmailInput.addEventListener("blur", () => {
+            loginEmailInput.value = normalizeEmail(loginEmailInput.value);
+        });
+    }
+
+    // Live password strength updates synced with validateSignupPassword()
+    if (signupPasswordInput) {
+        signupPasswordInput.addEventListener("input", () => {
+            updatePasswordStrength(signupPasswordInput.value);
+        });
+    }
 
     // Delegated click & focus handlers
     if (!window.__bsAuthEventsBound) {
@@ -464,13 +589,20 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // Clear stale error messages and invalid borders while typing
+    // Clear stale error messages and invalid borders while typing / toggling checkbox
     document.addEventListener("input", (e) => {
         if (!(e.target instanceof Element)) return;
         if (e.target.matches("input")) setFieldError(e.target, false);
         if (e.target.closest("#loginForm")) clearStatus(loginStatus);
         if (e.target.closest("#signupForm")) clearStatus(signupStatus);
     });
+
+    if (signupTermsInput) {
+        signupTermsInput.addEventListener("change", () => {
+            setFieldError(signupTermsInput, false);
+            clearStatus(signupStatus);
+        });
+    }
 
     // Security: Prevent saving passwords in browser storage on page hide
     window.addEventListener("pagehide", () => {
@@ -490,7 +622,8 @@ document.addEventListener("DOMContentLoaded", () => {
             const emailInput = document.getElementById("loginEmail");
             const passwordInput = document.getElementById("loginPassword");
 
-            const email = (emailInput?.value || "").trim().toLowerCase();
+            const email = normalizeEmail(emailInput?.value);
+            if (emailInput) emailInput.value = email;
             const password = passwordInput?.value || "";
 
             const emailError = validateEmail(email);
@@ -505,6 +638,13 @@ document.addEventListener("DOMContentLoaded", () => {
                 setFieldError(passwordInput, true);
                 passwordInput?.focus();
                 showStatus(loginStatus, "error", "Please enter your password.");
+                return;
+            }
+
+            if (password.trim().length === 0 || /^\s|\s$/.test(password)) {
+                setFieldError(passwordInput, true);
+                passwordInput?.focus();
+                showStatus(loginStatus, "error", "Password cannot start or end with a space.");
                 return;
             }
 
@@ -541,8 +681,12 @@ document.addEventListener("DOMContentLoaded", () => {
             const emailInput = document.getElementById("signupEmail");
             const passwordInput = document.getElementById("signupPassword");
 
-            const fullName = (nameInput?.value || "").trim();
-            const email = (emailInput?.value || "").trim().toLowerCase();
+            const fullName = normalizeFullName(nameInput?.value);
+            if (nameInput) nameInput.value = fullName;
+
+            const email = normalizeEmail(emailInput?.value);
+            if (emailInput) emailInput.value = email;
+
             const password = passwordInput?.value || "";
 
             const nameError = validateFullName(fullName);
@@ -565,7 +709,15 @@ document.addEventListener("DOMContentLoaded", () => {
             if (passwordError) {
                 setFieldError(passwordInput, true);
                 passwordInput?.focus();
+                updatePasswordStrength(password);
                 showStatus(signupStatus, "error", passwordError);
+                return;
+            }
+
+            if (signupTermsInput && !signupTermsInput.checked) {
+                setFieldError(signupTermsInput, true);
+                signupTermsInput.focus();
+                showStatus(signupStatus, "error", "Please agree to the Terms of Service and Privacy Policy.");
                 return;
             }
 
@@ -574,6 +726,7 @@ document.addEventListener("DOMContentLoaded", () => {
             // Demo delay — replace with your fetch("/api/auth/signup", ...) call
             setTimeout(() => {
                 if (passwordInput) passwordInput.value = "";
+                updatePasswordStrength("");
                 setSubmitting(signupSubmitBtn, false, "Creating account...", "Create Account");
                 showStatus(signupStatus, "success", "Account validated! Redirecting to email verification...");
 
