@@ -1,5 +1,27 @@
 /* =========================================================
-1.  (Google Identity Services)
+0. THEME SYNC (Inherits theme from LandingPage / redirecting page)
+   ========================================================= */
+function applyAuthTheme(theme) {
+    const resolvedTheme = theme === "dark" ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", resolvedTheme);
+
+    const themeLink = document.getElementById("theme-stylesheet");
+    if (themeLink) {
+        themeLink.href =
+            resolvedTheme === "dark"
+                ? "/CSS/Themes/DarkTheme.css"
+                : "/CSS/Themes/LightTheme.css";
+    }
+}
+
+window.addEventListener("storage", (e) => {
+    if (e.key === "bs-theme" && (e.newValue === "light" || e.newValue === "dark")) {
+        applyAuthTheme(e.newValue);
+    }
+});
+
+/* =========================================================
+1. GOOGLE SIGN-IN (Google Identity Services)
    Replace YOUR_GOOGLE_CLIENT_ID below with your real ID
    from Google Cloud Console -> APIs & Services -> Credentials
    ========================================================= */
@@ -554,8 +576,14 @@ document.addEventListener("DOMContentLoaded", () => {
                 if (passwordInput) passwordInput.value = "";
                 setSubmitting(signupSubmitBtn, false, "Creating account...", "Create Account");
                 showStatus(signupStatus, "success", "Account validated! Redirecting to email verification...");
-                // Redirect to your verify-email.html page:
-                // window.location.href = `verify-email.html?email=${encodeURIComponent(email)}`;
+
+                setTimeout(() => {
+                    const currentTheme =
+                        document.documentElement.getAttribute("data-theme") ||
+                        localStorage.getItem("bs-theme") ||
+                        "light";
+                    window.location.href = `VerifyEmail.html?email=${encodeURIComponent(email)}&theme=${encodeURIComponent(currentTheme)}`;
+                }, 500);
             }, 900);
         });
     }

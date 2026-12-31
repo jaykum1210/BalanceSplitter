@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Verify your email | BalanceSplitter</title>
+    <link rel="icon" type="image/png" href="/Assets/Logos/Icon.png" />
+
+    <!-- Shared Base, Theme, Component & Page Stylesheets -->
+    <link rel="stylesheet" href="/CSS/Base/Reset.css" />
+    <link id="theme-stylesheet" rel="stylesheet" href="/CSS/Themes/LightTheme.css" />
+    <link rel="stylesheet" href="/CSS/Components/Reveal.css" />
+    <link rel="stylesheet" href="/CSS/Pages/Auth/AuthHeader.css" />
+    <link rel="stylesheet" href="/CSS/Pages/Auth/VerifyEmail.css" />
+
+    <!-- Match Auth.html / LandingPage theme before first paint (zero flash) -->
+    <script>
+        (() => {
+            const params = new URLSearchParams(window.location.search);
+            const urlTheme = params.get("theme");
+            const storedTheme = localStorage.getItem("bs-theme");
+            const prefersDark =
+                window.matchMedia &&
+                window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+            const resolvedTheme =
+                urlTheme === "light" || urlTheme === "dark"
+                    ? urlTheme
+                    : storedTheme === "light" || storedTheme === "dark"
+                        ? storedTheme
+                        : prefersDark
+                            ? "dark"
+                            : "light";
+
+            document.documentElement.setAttribute("data-theme", resolvedTheme);
+            const themeLink = document.getElementById("theme-stylesheet");
+            if (themeLink) {
+                themeLink.href =
+                    resolvedTheme === "dark"
+                        ? "/CSS/Themes/DarkTheme.css"
+                        : "/CSS/Themes/LightTheme.css";
+            }
+        })();
+    </script>
+</head>
+
+<body>
+    <div class="shell">
+        <!-- Left Column: AuthHeader (No Theme Toggle) + Verification Form -->
+        <main class="left-col">
+            <header class="pane-header border-bottom-hairline page-fade-in">
+                <a href="/Html/PublicPages/LandingPage.html" class="brand-link page-fade-up reveal-delay-100"
+                    aria-label="BalanceSplitter Home">
+                    <img src="/Assets/Logos/Icon.png" alt="BalanceSplitter Logo" />
+                    <span class="brand-name">Balance<span class="brand-accent">Splitter</span></span>
+                </a>
+
+                <div class="header-actions page-fade-up reveal-delay-200">
+                    <a href="/Html/PublicPages/LandingPage.html" class="util-btn">Home</a>
+                </div>
+            </header>
+
+            <div class="form-wrap">
+                <section class="form-box" aria-labelledby="verifyTitle">
+                    <h1 id="verifyTitle">Verify your email</h1>
+                    <p class="subtitle">
+                        Enter the 6-digit code sent to <strong id="userEmail">you@example.com</strong>
+                    </p>
+
+                    <form id="otpForm" novalidate>
+                        <div class="otp-row" id="otpRow" role="group" aria-label="6-digit verification code">
+                            <div class="otp-group">
+                                <input class="otp-input" type="text" inputmode="numeric" maxlength="1"
+                                    autocomplete="one-time-code" aria-label="Digit 1" />
+                                <input class="otp-input" type="text" inputmode="numeric" maxlength="1"
+                                    aria-label="Digit 2" />
+                                <input class="otp-input" type="text" inputmode="numeric" maxlength="1"
+                                    aria-label="Digit 3" />
+                            </div>
+                            <span class="otp-dash" aria-hidden="true"></span>
+                            <div class="otp-group">
+                                <input class="otp-input" type="text" inputmode="numeric" maxlength="1"
+                                    aria-label="Digit 4" />
+                                <input class="otp-input" type="text" inputmode="numeric" maxlength="1"
+                                    aria-label="Digit 5" />
+                                <input class="otp-input" type="text" inputmode="numeric" maxlength="1"
+                                    aria-label="Digit 6" />
+                            </div>
+                        </div>
+
+                        <p class="status" id="status" aria-live="polite"></p>
+
+                        <label class="remember-label">
+                            <input type="checkbox" id="rememberDevice" checked />
+                            <span>Remember this device for 30 days</span>
+                        </label>
+
+                        <button type="submit" class="btn btn-primary" id="verifyBtn" disabled>
+                            Verify
+                        </button>
+
+                        <button type="button" class="btn btn-secondary" id="resendBtn" disabled>
+                            Resend code in <span id="timerCount">30</span>s
+                        </button>
+                    </form>
+
+                    <a href="/Html/Auth/Auth.html?mode=login" class="back-link">Back to Login</a>
+                </section>
+            </div>
+        </main>
+
+        <!-- Right Column: Geometric Grid + Concentric Circles + Prompt Bar -->
+        <aside class="right-col" aria-hidden="true">
+            <svg class="geo-svg" viewBox="0 0 800 800" preserveAspectRatio="xMidYMid slice" fill="none"
+                xmlns="http://www.w3.org/2000/svg">
+                <circle cx="400" cy="400" r="200" stroke="var(--border-hairline)" stroke-width="1" />
+                <circle cx="400" cy="400" r="300" stroke="var(--border-brand-subtle)" stroke-width="1.2"
+                    stroke-dasharray="4 7" />
+                <circle cx="400" cy="400" r="410" stroke="var(--border-hairline)" stroke-width="1" />
+                <line x1="0" y1="0" x2="800" y2="800" stroke="var(--border-hairline)" stroke-width="1" />
+                <line x1="800" y1="0" x2="0" y2="800" stroke="var(--border-hairline)" stroke-width="1" />
+            </svg>
+
+            <div class="prompt-bar">
+                <span class="typing-text"><span id="typedPhrase">Split your bills effortlessly</span><span
+                        class="caret"></span></span>
+                <span class="send-pill">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="12" y1="19" x2="12" y2="5"></line>
+                        <polyline points="5 12 12 5 19 12"></polyline>
+                    </svg>
+                </span>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Page & Component Scripts -->
+    <script src="/JS/Pages/Auth/VerifyEmail.js"></script>
+    <script src="/JS/Components/Reveal.js"></script>
+</body>
+
+</html>

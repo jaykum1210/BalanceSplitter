@@ -7,14 +7,45 @@
     <title>Log In | BalanceSplitter</title>
     <link rel="icon" type="image/png" href="/Assets/Logos/Icon.png">
 
-    <!-- Official Google Identity Services (GIS) SDK -->
-    <script src="https://accounts.google.com/gsi/client" async defer></script>
-
     <!-- Theme, Component & Page Stylesheets -->
     <link id="theme-stylesheet" rel="stylesheet" href="/CSS/Themes/LightTheme.css">
     <link rel="stylesheet" href="/CSS/Components/Reveal.css">
-    <link rel="stylesheet" href="/CSS/Components/ToggleButton.css">
+    <link rel="stylesheet" href="/CSS/Pages/Auth/AuthHeader.css">
     <link rel="stylesheet" href="/CSS/Pages/Auth/Auth.css">
+    <!-- <link rel="stylesheet" href="/CSS/Base/Reset.css"> -->
+
+    <!-- Apply theme from LandingPage / redirecting page before first paint -->
+    <script>
+        (() => {
+            const params = new URLSearchParams(window.location.search);
+            const urlTheme = params.get("theme");
+            const storedTheme = localStorage.getItem("bs-theme");
+            const prefersDark =
+                window.matchMedia &&
+                window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+            const resolvedTheme =
+                urlTheme === "light" || urlTheme === "dark"
+                    ? urlTheme
+                    : storedTheme === "light" || storedTheme === "dark"
+                        ? storedTheme
+                        : prefersDark
+                            ? "dark"
+                            : "light";
+
+            document.documentElement.setAttribute("data-theme", resolvedTheme);
+            const themeLink = document.getElementById("theme-stylesheet");
+            if (themeLink) {
+                themeLink.href =
+                    resolvedTheme === "dark"
+                        ? "/CSS/Themes/DarkTheme.css"
+                        : "/CSS/Themes/LightTheme.css";
+            }
+        })();
+    </script>
+
+    <!-- Official Google Identity Services (GIS) SDK -->
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
 
 <body>
@@ -24,41 +55,13 @@
         <!-- LEFT SIDE: LOGIN FORM -->
         <section class="form-pane login-pane" aria-label="Log In Form">
             <header class="pane-header border-bottom-hairline page-fade-in">
-                <a href="/Html/PublicPages/LandingPage.html" class="brand-link page-fade-up reveal-delay-100" aria-label="BalanceSplitter Home">
+                <a href="/Html/PublicPages/LandingPage.html" class="brand-link page-fade-up reveal-delay-100"
+                    aria-label="BalanceSplitter Home">
                     <img src="/Assets/Logos/Icon.png" alt="BalanceSplitter Logo">
                     <span class="brand-name">Balance<span class="brand-accent">Splitter</span></span>
                 </a>
 
                 <div class="header-actions page-fade-up reveal-delay-200">
-                    <label class="switch">
-                        <input class="switch__input" type="checkbox" role="switch">
-                        <svg class="switch__icon switch__icon--light" viewBox="0 0 12 12" width="12px" height="12px"
-                            aria-hidden="true">
-                            <g fill="none" stroke="#fff" stroke-width="1" stroke-linecap="round">
-                                <circle cx="6" cy="6" r="2" />
-                                <g stroke-dasharray="1.5 1.5">
-                                    <polyline points="6 10,6 11.5" transform="rotate(0,6,6)" />
-                                    <polyline points="6 10,6 11.5" transform="rotate(45,6,6)" />
-                                    <polyline points="6 10,6 11.5" transform="rotate(90,6,6)" />
-                                    <polyline points="6 10,6 11.5" transform="rotate(135,6,6)" />
-                                    <polyline points="6 10,6 11.5" transform="rotate(180,6,6)" />
-                                    <polyline points="6 10,6 11.5" transform="rotate(225,6,6)" />
-                                    <polyline points="6 10,6 11.5" transform="rotate(270,6,6)" />
-                                    <polyline points="6 10,6 11.5" transform="rotate(315,6,6)" />
-                                </g>
-                            </g>
-                        </svg>
-                        <svg class="switch__icon switch__icon--dark" viewBox="0 0 12 12" width="12px" height="12px"
-                            aria-hidden="true">
-                            <g fill="none" stroke="#fff" stroke-width="1" stroke-linejoin="round"
-                                transform="rotate(-45,6,6)">
-                                <path
-                                    d="m9,10c-2.209,0-4-1.791-4-4s1.791-4,4-4c.304,0,.598.041.883.105-.995-.992-2.367-1.605-3.883-1.605C2.962.5.5,2.962.5,6s2.462,5.5,5.5,5.5c1.516,0,2.888-.613,3.883-1.605-.285.064-.578.105-.883.105Z" />
-                            </g>
-                        </svg>
-                        <span class="switch__sr">Dark Mode</span>
-                    </label>
-
                     <a href="/Html/PublicPages/LandingPage.html" class="util-btn">Home</a>
                 </div>
             </header>
@@ -67,7 +70,8 @@
                 <form class="auth-form" id="loginForm" novalidate>
                     <span class="form-step page-fade-up reveal-delay-100">Welcome Back</span>
                     <h1 class="page-fade-up reveal-delay-100">Log in</h1>
-                    <p class="form-sub page-fade-up reveal-delay-200">Enter your details to access your shared expenses.</p>
+                    <p class="form-sub page-fade-up reveal-delay-200">Enter your details to access your shared expenses.
+                    </p>
 
                     <div class="google-btn-slot page-fade-up reveal-delay-200" id="googleBtnLogin"></div>
 
@@ -96,15 +100,15 @@
                                     autocomplete="current-password">
                                 <button type="button" class="pw-toggle" data-pw="loginPassword"
                                     aria-label="Show password" aria-pressed="false" title="Show password">
-                                    <svg class="icon-eye" width="18" height="18" viewBox="0 0 24 24"
-                                        fill="none" stroke="currentColor" stroke-width="2"
-                                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <svg class="icon-eye" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                                        stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round" aria-hidden="true">
                                         <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
                                         <circle cx="12" cy="12" r="3" />
                                     </svg>
-                                    <svg class="icon-eye-off" width="18" height="18" viewBox="0 0 24 24"
-                                        fill="none" stroke="currentColor" stroke-width="2"
-                                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+                                    <svg class="icon-eye-off" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                                        stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round" aria-hidden="true" hidden>
                                         <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24" />
                                         <path
                                             d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68" />
@@ -133,41 +137,13 @@
         <!-- RIGHT SIDE: SIGN UP FORM -->
         <section class="form-pane signup-pane" aria-label="Sign Up Form" aria-hidden="true" inert>
             <header class="pane-header border-bottom-hairline page-fade-in">
-                <a href="/Html/PublicPages/LandingPage.html" class="brand-link page-fade-up reveal-delay-100" aria-label="BalanceSplitter Home">
+                <a href="/Html/PublicPages/LandingPage.html" class="brand-link page-fade-up reveal-delay-100"
+                    aria-label="BalanceSplitter Home">
                     <img src="/Assets/Logos/Icon.png" alt="BalanceSplitter Logo">
                     <span class="brand-name">Balance<span class="brand-accent">Splitter</span></span>
                 </a>
 
                 <div class="header-actions page-fade-up reveal-delay-200">
-                    <label class="switch">
-                        <input class="switch__input" type="checkbox" role="switch">
-                        <svg class="switch__icon switch__icon--light" viewBox="0 0 12 12" width="12px" height="12px"
-                            aria-hidden="true">
-                            <g fill="none" stroke="#fff" stroke-width="1" stroke-linecap="round">
-                                <circle cx="6" cy="6" r="2" />
-                                <g stroke-dasharray="1.5 1.5">
-                                    <polyline points="6 10,6 11.5" transform="rotate(0,6,6)" />
-                                    <polyline points="6 10,6 11.5" transform="rotate(45,6,6)" />
-                                    <polyline points="6 10,6 11.5" transform="rotate(90,6,6)" />
-                                    <polyline points="6 10,6 11.5" transform="rotate(135,6,6)" />
-                                    <polyline points="6 10,6 11.5" transform="rotate(180,6,6)" />
-                                    <polyline points="6 10,6 11.5" transform="rotate(225,6,6)" />
-                                    <polyline points="6 10,6 11.5" transform="rotate(270,6,6)" />
-                                    <polyline points="6 10,6 11.5" transform="rotate(315,6,6)" />
-                                </g>
-                            </g>
-                        </svg>
-                        <svg class="switch__icon switch__icon--dark" viewBox="0 0 12 12" width="12px" height="12px"
-                            aria-hidden="true">
-                            <g fill="none" stroke="#fff" stroke-width="1" stroke-linejoin="round"
-                                transform="rotate(-45,6,6)">
-                                <path
-                                    d="m9,10c-2.209,0-4-1.791-4-4s1.791-4,4-4c.304,0,.598.041.883.105-.995-.992-2.367-1.605-3.883-1.605C2.962.5.5,2.962.5,6s2.462,5.5,5.5,5.5c1.516,0,2.888-.613,3.883-1.605-.285.064-.578.105-.883.105Z" />
-                            </g>
-                        </svg>
-                        <span class="switch__sr">Dark Mode</span>
-                    </label>
-
                     <a href="/Html/PublicPages/LandingPage.html" class="util-btn">Home</a>
                 </div>
             </header>
@@ -176,7 +152,8 @@
                 <form class="auth-form" id="signupForm" novalidate>
                     <span class="form-step page-fade-up reveal-delay-100">Get Started</span>
                     <h1 class="page-fade-up reveal-delay-100">Create an account</h1>
-                    <p class="form-sub page-fade-up reveal-delay-200">Enter your details to start splitting expenses effortlessly.</p>
+                    <p class="form-sub page-fade-up reveal-delay-200">Enter your details to start splitting expenses
+                        effortlessly.</p>
 
                     <div class="google-btn-slot page-fade-up reveal-delay-200" id="googleBtnSignup"></div>
 
@@ -210,15 +187,15 @@
                                     autocomplete="new-password">
                                 <button type="button" class="pw-toggle" data-pw="signupPassword"
                                     aria-label="Show password" aria-pressed="false" title="Show password">
-                                    <svg class="icon-eye" width="18" height="18" viewBox="0 0 24 24"
-                                        fill="none" stroke="currentColor" stroke-width="2"
-                                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <svg class="icon-eye" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                                        stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round" aria-hidden="true">
                                         <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
                                         <circle cx="12" cy="12" r="3" />
                                     </svg>
-                                    <svg class="icon-eye-off" width="18" height="18" viewBox="0 0 24 24"
-                                        fill="none" stroke="currentColor" stroke-width="2"
-                                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+                                    <svg class="icon-eye-off" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                                        stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round" aria-hidden="true" hidden>
                                         <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24" />
                                         <path
                                             d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68" />
@@ -247,12 +224,14 @@
         <!-- SINGLE SHARED SLIDING VISUAL PANEL (Desktop > 820px only) -->
         <aside class="shared-visual-panel" aria-live="polite">
             <div class="visual-inner">
-                <img src="/Assets/Logos/Name-And-Icon.png" alt="BalanceSplitter" class="visual-logo page-fade-up reveal-delay-100">
+                <img src="/Assets/Logos/Name-And-Icon.png" alt="BalanceSplitter"
+                    class="visual-logo page-fade-up reveal-delay-100">
                 <div class="visual-slogan page-fade-up reveal-delay-200">Together. Settled. Transparent.</div>
                 <div class="visual-divider page-fade-in reveal-delay-200"></div>
 
                 <h2 id="visualHeading" class="page-fade-up reveal-delay-300">Welcome back.</h2>
-                <p id="visualDesc" class="page-fade-up reveal-delay-400">Log back in to view your shared groups, track expenses, and settle balances.</p>
+                <p id="visualDesc" class="page-fade-up reveal-delay-400">Log back in to view your shared groups, track
+                    expenses, and settle balances.</p>
 
                 <button type="button" class="visual-switch-btn page-fade-up reveal-delay-500" id="visualSwitchBtn">
                     Log In
@@ -263,7 +242,6 @@
     </main>
 
     <!-- Component & Page Scripts -->
-    <script src="/JS/Components/ThemeToggle.js"></script>
     <script src="/JS/Pages/Auth/Auth.js"></script>
     <script src="/JS/Components/Reveal.js"></script>
 </body>
